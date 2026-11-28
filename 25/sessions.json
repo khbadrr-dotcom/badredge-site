@@ -1,0 +1,4 @@
+{
+  "note": "One entry per traded session, oldest first. balance = closing balance from the broker statement.",
+  "sessions": []
+}

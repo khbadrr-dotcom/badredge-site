@@ -1428,6 +1428,74 @@ def statics(paths):
         "<circle cx='38' cy='37' r='3' fill='#6e5226' opacity='.35'/><circle cx='27' cy='40' r='2' fill='#6e5226' opacity='.28'/><circle cx='39' cy='25' r='1.8' fill='#6e5226' opacity='.25'/></svg>\n")
 
 
+def challenge():
+    body = """
+<style>
+.c25{--e:#ff8a1f;--t:#4fb8a0;--r:#d0574f;--k:#0b0c0e;--l:#24252a;--m:#a19d96;--w:#f6f4f0}
+.c25-panel{background:var(--k);color:var(--w);border:1px solid var(--l);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.c25-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--e)}
+.c25-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.c25-kpis div{background:var(--k);border:1px solid var(--l);border-radius:12px;padding:14px 16px;color:var(--m);font-size:13px}
+.c25-kpis b{display:block;color:var(--w);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.c25-kpis b.e{color:var(--e)}
+.c25-lad{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;align-items:end;height:220px;margin-top:26px}
+.c25-lad i{display:block;background:#ff8a1f26;border-top:2px solid #ff8a1f80;border-radius:2px 2px 0 0;position:relative}
+.c25-lad i.done{background:var(--e);border-top-color:var(--e)}.c25-lad i.red{background:transparent;border:2px solid var(--r)}
+.c25-lad i.m:after{content:attr(data-l);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--w);white-space:nowrap}
+.c25-x{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;font-size:10px;color:var(--m);text-align:center;margin-top:4px}
+.c25 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.c25 th,.c25 td{padding:8px 10px;border-bottom:1px solid var(--l);text-align:right;font-variant-numeric:tabular-nums}
+.c25 th:first-child,.c25 td:first-child{text-align:left}.c25 th{color:var(--m);font-weight:600;font-size:12px}
+.c25 .up{color:var(--t)}.c25 .dn{color:var(--r)}
+@media(max-width:700px){.c25-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.c25-lad{height:150px;gap:1px}.c25-x{gap:1px}.c25-x span:nth-child(odd):not(:last-child){visibility:hidden}.c25-lad i.m:after{display:none}}
+</style>
+<section class="page-head"><div class="wrap c25">
+  <h1><span style="color:#d0574f">$10K</span> &rarr; <span style="color:#4fb8a0">$300K</span> in 25 sessions.</h1>
+  <p class="lede">Badr's own money, starting Tuesday 1 December 2026. A session counts only on a day he trades. Every session ends with the broker statement, green or red.</p>
+  <div class="c25-kpis">
+    <div>Session<b class="e" id="k-s">00/25</b></div>
+    <div>Balance<b id="k-b">$10,000</b></div>
+    <div>Ladder says<b id="k-l">$10,000</b></div>
+    <div>Needed per session<b id="k-n">+14.6%</b></div>
+  </div>
+</div></section>
+<section style="padding:28px 0 0"><div class="wrap c25">
+  <div class="c25-panel">
+    <h2 style="margin:0 0 6px">The ladder</h2>
+    <p style="color:var(--m);margin:0">30 times the start in 25 equal steps: +14.6% a session, compounded. Filled rungs are sessions traded; a red outline is a red session.</p>
+    <div class="c25-lad" id="lad"></div><div class="c25-x" id="ladx"></div>
+  </div>
+  <div class="c25-panel" style="margin-top:16px">
+    <h2 style="margin:0 0 6px">Sessions</h2>
+    <p id="c25-empty" style="color:var(--m);margin:0">Session 1 is on Tuesday 1 December. Results appear here after each session.</p>
+    <table id="c25-t" hidden><thead><tr><th>Session</th><th>Date</th><th>Result</th><th>Balance</th><th>Ladder</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="note" style="margin-top:18px">A personal challenge with Badr's own money, shown in public. Closed results only, no signals, no entries, not financial advice. CFDs are complex instruments and carry a high risk of losing money. Past results do not predict future results. See the <a href="/legal/disclaimer/">disclaimer</a>.</p>
+</div></section>
+<script>
+(function(){
+  var L=[];for(var k=0;k<=25;k++)L.push(10000*Math.pow(30,k/25));
+  var f=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+  var M={5:'$20K',12:'$50K',17:'$100K',20:'$150K',25:'$300K'};
+  function draw(S){
+    var n=S.length,bal=n?S[n-1].balance:10000,red={};S.forEach(function(s){if(s.balance<(s.prev||0))red[s.n]=1});
+    document.getElementById('lad').innerHTML=L.slice(1).map(function(v,i){var k=i+1;return '<i class="'+(k<=n?(red[k]?'red':'done'):'')+(M[k]?' m':'')+'" data-l="'+(M[k]||'')+'" style="height:'+Math.max(2,v/3000)+'%"></i>'}).join('');
+    document.getElementById('ladx').innerHTML=L.slice(1).map(function(v,i){return '<span>'+(i+1)+'</span>'}).join('');
+    document.getElementById('k-s').textContent=(n<10?'0':'')+n+'/25';
+    document.getElementById('k-b').textContent=f(bal);
+    document.getElementById('k-l').textContent=f(L[n]);
+    document.getElementById('k-n').textContent=n<25?'+'+((Math.pow(300000/bal,1/(25-n))-1)*100).toFixed(1)+'%':'Done';
+    if(n){document.getElementById('c25-empty').hidden=true;var t=document.getElementById('c25-t');t.hidden=false;
+      t.querySelector('tbody').innerHTML=S.slice().reverse().map(function(s){var p=(s.balance/s.prev-1)*100;return '<tr><td>'+(s.n<10?'0':'')+s.n+'</td><td>'+s.date+'</td><td class="'+(p>=0?'up':'dn')+'">'+(p>=0?'+':'')+p.toFixed(1)+'%</td><td>'+f(s.balance)+'</td><td>'+f(L[s.n])+'</td></tr>'}).join('')}
+  }
+  draw([]);
+  fetch('/25/sessions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var p=10000;draw((d.sessions||[]).map(function(s){s.prev=p;p=s.balance;return s}))}).catch(function(){});
+})();
+</script>
+"""
+    return page("/25/", "$10K to $300K in 25 sessions", "Badr's live 25-session challenge with his own money: $10K to $300K, one broker statement per session, green or red.", "/25/", body)
+
+
 if __name__ == "__main__":
     built = [
         home(), tools_index(), guides_index(),
@@ -1438,7 +1506,7 @@ if __name__ == "__main__":
                 cta='The range height is your risk. The <a href="/tools/sizing/">Contract Sizing tool</a> turns a stop in points into a contract size your cushion can carry.'),
         article("/guides/initial-balance/", GUIDES[4][1], GUIDES[4][2], GUIDES[4][3], ARTICLE_IB, "/tools/sizing/", "Contract Sizing tool",
                 cta='A wide IB means a wide stop. The <a href="/tools/sizing/">Contract Sizing tool</a> shows how many contracts that stop allows under your max loss.'),
-        pine(), about(), about_videos(), indicators(), legal_disclaimer(), legal_privacy(),
+        pine(), about(), about_videos(), challenge(), indicators(), legal_disclaimer(), legal_privacy(),
     ] + research.build_all(page, ICONS)
     not_found()
     statics(built)
