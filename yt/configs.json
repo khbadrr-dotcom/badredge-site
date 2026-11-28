@@ -961,5 +961,14 @@
   "title": "Your gold stop 2 dollars past a round number #gold #trading #shorts",
   "desc": "When gold touched a round number, how far past did it go in that candle?\n\nMiddle overshoot: about $6.30 (about $5 at other prices). Three in four round touches went less than $14 past.\n\nSo a stop just beyond a round number sits inside the normal overshoot. A stop $2 past 5,000 is likely to be in the way.\n\nPast data, not advice. Research, not advice. Free tools: https://badredge.com.\n\n#goldtrading #stoploss #roundnumbers #xauusd #riskmanagement",
   "thumb": "cov/rd-short-C.jpg"
+ },
+ "fa-main": {
+  "video": "fa-main.mp4",
+  "fname": "prop-firm-files-5-copied-funded-accounts-4k.mp4",
+  "title": "Prop Firm Files: I Simulated 5 Copied Funded Accounts",
+  "desc": "What happens when you copy one trade onto five funded accounts? One stop hits all five at once. I simulated a pack of five copied accounts 10,000 times to see how often all five go down together, and what a smaller daily stop changes.\n\nFive copied funded accounts: the payout requests are in Prop Firm Files Ep1: https://youtu.be/_DBMuPecMI0\n\n0:00 One minute, five losses\n0:46 What copying is\n1:16 Why five\n1:50 The five payouts\n2:11 What it cost to get here\n2:58 One trade, five times\n3:37 The same gust\n4:12 The test\n4:56 All or nothing\n5:38 Same average, different result\n6:31 When the copier slips\n7:45 The daily stop\n9:20 What the payout means\n10:02 Limits\n10:29 The next step\n\nFree indicators and tools: https://badredge.com\n\nExample trades: Nasdaq futures 30-minute candles, 13 Nov 2026 and 28 Jul 2026, shown as examples. Example pack: five $50K accounts with a fixed $2,000 line, real Nasdaq New York sessions (21 Nov 2025 to 19 Nov 2026), one micro each, $300 or $150 daily stop, right side on 52% of days (assumption), 10,000 runs of 60 trading days. Found after looking: needs forward testing. Rule types only; no firm is named.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#propfirm #fundedtrader #futurestrading",
+  "thumb": "thumb-fa-main.jpg",
+  "tags": "prop firm, funded account, copy trading, trade copier, prop firm payout, daily loss limit, risk management, nasdaq futures, futures trading, funded trader, prop firm challenge, monte carlo simulation,",
+  "pinned": "Do you copy trades across accounts? What daily stop do you use on each one?"
  }
 }
