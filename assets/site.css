@@ -1107,6 +1107,8 @@ h3.grp { margin: 32px 0 14px; font-size: 13px; font-weight: 500; font-family: va
 .pine-soon { min-height: 52vh; }
 
 /* ---------- Daily results calendar (tracker.js) ---------- */
+/* Hidden on Khaled's request (30 Nov 2026). Delete the next line to bring the calendar back. */
+.trk .cal { display: none !important; }
 .trk .cal { margin-top: 22px; padding-top: 4px; }
 .trk .cal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
 .trk .cal-head .sec-t { margin: 0 0 6px; }
