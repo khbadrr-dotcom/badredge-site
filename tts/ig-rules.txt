@@ -1,0 +1,13 @@
+Same trader, same trades. Which rule passes most?
+
+Sixty-five percent against forty-three. Only the rule changed.
+
+I ran one example trader through three rule books, twenty thousand times each.
+
+With a fixed floor, about sixty-five percent passed.
+
+With a floor that trails every tick, forty-three.
+
+Same trader. The rule did that.
+
+Follow for one tested number every day.
