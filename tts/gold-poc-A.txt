@@ -1,0 +1,139 @@
+Yesterday, more gold changed hands at one price than at any other. About four thousand four hundred and three dollars.
+
+This morning, price came straight back to it.
+
+Traders call that level the point of control, and many of them treat it like a magnet. Price comes back, it holds, you trade the bounce.
+
+So I tested it on a full year of gold. Every day, every return, and every outcome after costs. And I tested it against a line that means nothing at all.
+
+Here is how the level is built.
+
+Take every candle from yesterday's session. Spread each candle's volume across the prices it traded through. Stack it all up, and you get this shape on the right.
+
+The widest part is the busiest price. That is where buyers and sellers agreed most often.
+
+One honest note. Proper volume profiles use every single trade. I built this one from thirty minute candles, so it is an estimate. Close enough to find the busy area, not exact to the cent.
+
+And notice something. The busiest price is not the middle of the day. On a typical day in this year, it sat about one and a quarter average candles away from it. So they are two different lines, and I can test both.
+
+The idea goes like this.
+
+Price spent the most time at that level yesterday, so traders remember it. When price comes back, buyers and sellers who agreed there before step in again.
+
+So the claim has two parts. First, price comes back to it more often than to other prices. Second, when it comes back, it holds.
+
+Both parts can be counted. That is the whole point of this channel.
+
+And there is a third part people rarely say out loud. If the level is special, it should do better than an ordinary price nearby. Otherwise it is just a price.
+
+Here is what that looked like on the morning of the eleventh of September.
+
+Price spent the early hours below the line, drifting lower. At eight thirty New York time, one candle moved about a hundred dollars from top to bottom, and went straight through yesterday's busiest price on its way up. No pause at all.
+
+Two hours later, price drifted back down to the line from above. This time it stopped about two dollars under it and bounced, but only about fifteen dollars. Not enough to call it a clean hold.
+
+So on one morning, the famous level was crossed like it was not there, and then gave a small, hesitant reaction. Is that typical, or did I pick a strange day? That is why one chart is never enough. Let us count every day.
+
+Here is the rule, written down before I looked at any result.
+
+For each of about two hundred and fifty five days, I took yesterday's busiest price and watched the next day only.
+
+A touch counts when price reaches the line after two closes on one side. Only the first touch of the day counts.
+
+A bounce means price moves one average candle away in the direction it came from, before any candle closes half a candle through the line. A cut is the opposite. I gave each touch four hours.
+
+And I ran the same rule on two other lines. Yesterday's middle, which uses no volume at all. And a random line, the busiest price simply moved one average candle up or down. That line means nothing. If the busiest price is special, it should beat it easily.
+
+First question. Does price come back to yesterday's busiest price?
+
+Yes. On about sixty eight days out of a hundred, the next day traded through it.
+
+That sounds like a magnet. Until you check the random line.
+
+The random line, which means nothing, was also revisited on about sixty nine days out of a hundred.
+
+And yesterday's middle, about sixty seven.
+
+So price comes back to all of them at the same rate. The reason is simple. All three lines sit inside or close to yesterday's range, and the next day usually overlaps yesterday. Price does not come back because the level is special. It comes back because it is nearby.
+
+If closeness is the reason, distance should decide everything. So I split the days by how far the next day opened from the line.
+
+When the day opened close to yesterday's busiest price, within about two thirds of an average candle, price traded through it on about ninety five days out of a hundred.
+
+When it opened far away, more than about two and a half average candles, it came back on only about thirty seven.
+
+And the random line? About ninety four near, about thirty seven far. The same curve.
+
+So if you want to know whether price will revisit yesterday's busiest price, do not ask how busy it was. Ask how far away it is. That single question explained almost all of it.
+
+Second question, the one that matters for a trade. When price touches the busiest price, does it hold?
+
+Out of about a hundred and sixty touches, it bounced about forty eight percent of the time. It cut straight through about forty eight percent of the time.
+
+That is a coin flip.
+
+Yesterday's middle bounced about forty seven percent of the time. The random line, about forty four.
+
+So the busiest price did a little better than a line with no meaning. A few touches better, out of a hundred and sixty. That gap is small enough to come from luck.
+
+Here is something I did not expect. When did those touches happen?
+
+About four out of five of them came in the Asian evening, within a few hours of the six PM open in New York. Only about seven came in London, and about twenty six in New York.
+
+That is simple when you think about it. The new day starts right next to yesterday's close, and the busiest price is often not far from it. So the first test usually happens while most New York traders are asleep.
+
+If you only look at the chart from nine thirty, the level you are planning to trade has often been touched already. The first touch is gone.
+
+And did it matter whether price came from above or below? From above, about fifty one percent bounced. From below, about forty five. The random line did the opposite, about forty two from above and forty seven from below. Small samples, no steady pattern. I would not build anything on either side.
+
+Whenever a gap is that small, I split the year in half and look again.
+
+From November to May, the busiest price bounced about fifty two percent of the time, and the random line about forty four. That looks like something.
+
+From May to November, the busiest price bounced about forty four percent. The random line, also about forty four.
+
+So whatever the level had in the first half, it did not carry into the second. And yesterday's middle, with no volume at all, did better than the busiest price in the first half and worse in the second.
+
+When a result changes sides like that, I do not build a strategy on it.
+
+Now the version a trader actually feels.
+
+Buy or sell at the line on the touch, a stop half an average candle beyond it, a target one average candle away. One full gold contract, with about twenty four dollars of costs each time.
+
+With that target twice the size of the stop, you need to win about one trade in three to break even before costs.
+
+The busiest price won about thirty one percent. After costs, that is about a hundred and twenty seven dollars lost per trade, on average.
+
+The random line lost about a hundred and forty four. Yesterday's middle came out about twenty eight dollars ahead per trade.
+
+That last number was found after looking, it is tiny, and it needs forward testing before anyone takes it seriously. I am not telling you to trade the middle. I am telling you the famous level did not earn its fame here.
+
+So is the busiest price useless?
+
+Not as a map. It tells you where most of yesterday's business happened. If price is far above it, yesterday's buyers are sitting on gains. If price is below it, yesterday's buyers are holding losses. That is useful context.
+
+But context is not an entry. In this year of gold, touching that level told you almost nothing about the next few hours.
+
+If you use it in your plan, treat it as a place to pay attention, then let your own tested rule decide. Not the line.
+
+Three questions I would ask before trading any level like this. How far away is it right now? Has it already been touched since the open? And does my rule beat a random line drawn next to it? If the answer to the last one is no, the level is decoration.
+
+A few honest limits.
+
+The profile is estimated from thirty minute candles. A tick level profile could put the busiest price a few dollars away on some days.
+
+It is one year of gold, with one definition of a bounce and a cut. Other definitions could give other numbers.
+
+And I only tested the first touch on the next day. Older levels, and second touches, are a different question.
+
+Last, this was a year when gold moved more than in almost any year before it. In a quieter year, the busiest price might sit closer to the action and get touched more. The comparison with the random line is the part I would expect to travel best.
+
+So, yesterday's busiest price. Price comes back to it about two days out of three, but it comes back to a random nearby line just as often. And when it gets there, it holds about half the time.
+
+If a level only works as well as a coin, the level is not your edge. Your rules for size and exit are.
+
+Take a level you love, and before you trade it, test it against a line that means nothing. It is one of the fastest checks you can do.
+
+My free tools and research are on our website. The link is in the description.
+
+Research, not advice. I will see you on the next chart.

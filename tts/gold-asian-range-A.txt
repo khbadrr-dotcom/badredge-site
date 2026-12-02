@@ -1,0 +1,135 @@
+Every night, gold draws a box. From the evening open in New York until London wakes up, price moves inside a range. Traders call it the Asian range.
+
+Then London opens, and on this morning, the very first half hour went straight through the bottom of the box.
+
+Across a full year of gold, at least one side of that box broke on about ninety three days out of a hundred.
+
+So the question is not whether it breaks. It is which side, who breaks it, and whether the break holds. I measured all three.
+
+First, what exactly I measured.
+
+The Asian range here is the highest and lowest price from the six PM open in New York until three AM, which is eight in the morning in London.
+
+On a typical day in this year, that box was about fifty six dollars tall.
+
+Then I watched the rest of the day, from London's open to the five PM close. London from three to eight in the morning, New York after that.
+
+Why three AM? Because that is when London starts its day. And the box is built in a thin market. In a typical half hour of the Asian evening, about sixteen hundred to twenty two hundred contracts traded. In London's first half hour, about twenty five hundred. At nine thirty in New York, about eight thousand.
+
+So the night's range is drawn by fewer traders, and then tested by more of them. Keep that in mind for everything that follows.
+
+In an earlier video I measured where gold sets its high of the day by session. This one asks a different question. Not where the extremes are, but what the rest of the day does with the night's box.
+
+Here is the first answer.
+
+On about ninety three days out of a hundred, price broke at least one side of the Asian range before the close.
+
+On about eighteen days, it broke both sides. Up and down in the same day.
+
+And on only about seven days, price stayed inside the box all day.
+
+So a box that holds all day is rare. If your plan assumes the Asian range will contain the day, it is fighting about nine days out of ten.
+
+Which side goes first?
+
+Up first on about forty seven days out of a hundred. Down first on about forty five.
+
+That is even. In a year when gold made huge moves in both directions, the box gave no hint of the side in advance.
+
+So the useful part is not guessing the side. It is what happens after the first break.
+
+Who does the breaking?
+
+London broke the box first about two times out of three. New York got there first only about one time in three.
+
+That makes sense. London opens right on top of the box, with fresh volume, while New York arrives five hours later, often after London has already picked a side.
+
+On the twenty third of September, the first London candle went through the low. By the close, price was about forty dollars below the box.
+
+And the timing is tight. About thirty seven percent of all first breaks happened in London's very first hour, between three and four in the morning New York time. Within ninety minutes of London's open, it was close to half.
+
+The New York open, the hour most traders watch, delivered the first break only about eleven percent of the time. By nine thirty, the box had usually been decided.
+
+Now the question that matters for a trade. When the first side breaks, does it hold?
+
+On about fifty five days out of a hundred, the day closed beyond that side.
+
+On about nineteen, price turned around and broke the other side of the box too.
+
+The rest closed back inside the box.
+
+So the first break held a bit more than half the time. Better than a coin, not by much. And about one day in five, it trapped whoever followed it.
+
+When the box broke, how far did price go past the line?
+
+The typical run was about thirty one dollars beyond the first broken side, about half the height of the box.
+
+But that middle number hides two different days. On days when the break held to the close, price ran about the full height of the box past the line. On days when it failed, it went only about a quarter of the box before turning.
+
+So a break that stalls after a quarter of the box has looked, in this year, a lot more like the failed days than the good ones. That is not a rule. It is a picture of what the two kinds of days looked like.
+
+Two more kinds of day are worth knowing.
+
+The days when the box never broke at all were only about eighteen of them in the year. And they were mostly nights with a very wide box, about eighty six dollars tall. The night had already done the day's work.
+
+Then the messy days, where price broke both sides. About forty five of those. On half of them, price ended the day back inside the box, as if the whole day had been a round trip.
+
+If you ever wonder why a day felt like it took your money in both directions, it was probably one of those forty five.
+
+Here is the part that surprised me. The size of the box changes the story.
+
+I split the days into three groups by how tall the Asian range was.
+
+When the box was narrow, under about forty seven dollars, the first break reversed through the other side about one day in three.
+
+When the box was wide, the reversal happened only about one day in sixteen.
+
+A narrow night leaves both sides close to price. London can poke one side and then the other. A wide night has already done a lot of moving, and a break of it was much harder to undo.
+
+But wide boxes ran less far past the line. About forty percent of the box, against about eighty percent for the narrow ones.
+
+One more split, and I mark it clearly as found after looking. By day of the week, Friday's first break reversed through the other side about thirty percent of the time, and Monday's only about seven. About forty five days each, so this could easily be luck. I mention it only because Friday traps are something many traders say they feel.
+
+So what if you simply follow the first break?
+
+Enter at the side that breaks, stop at the middle of the box, and get out at the close. One full gold contract, about twenty four dollars of costs.
+
+Over about two hundred and thirty seven days, it won about forty four percent of the time. The average trade came out about five hundred and fifty dollars ahead.
+
+Before anyone gets excited, look at the typical trade. More than half lost, and the middle trade lost about a thousand dollars. The average was carried by a handful of very big days in a very wild year for gold.
+
+And the risk per trade was large. The middle of the box sat about twenty seven hundred dollars away on one contract.
+
+Two checks I always run. First, the two halves of the year. The first break held about fifty three percent of the time in the first half, and about fifty six in the second. The reversal rate stayed near one in five in both. So the basic shape was steady.
+
+Second, the direction. In a year when gold rose a lot, you would expect only the upside breaks to work. They did not carry it alone. The downside breaks actually averaged more, about eight hundred and eighty dollars against about two hundred and forty for the upside ones.
+
+So this was found after looking, on one year, and it needs forward testing. What it does show is that following the box was not the trap many traders say it is, in this year at least.
+
+Here is what I take from it.
+
+Measure the box before London opens. Its size tells you more than its shape. A narrow box warned of traps on both sides. A wide box broke less often back the other way.
+
+Watch London's first hour. That is when the box was broken most often.
+
+And if the first break stalls early, remember what the failed days looked like: about a quarter of the box, then back. That is the moment to check your plan, not to add.
+
+And size for the real risk. A stop at the middle of a fifty dollar box is already five thousand dollars away on two contracts. That number should decide your size, not the excitement of the break.
+
+A few honest limits.
+
+This is one year of gold on thirty minute candles. A wild year, with very wide days.
+
+The box is defined from six PM to three AM New York. Some traders use other hours, and they would get other numbers.
+
+And the trade figures were found after looking. They need forward testing before they mean anything for your account.
+
+So, gold's Asian range. It broke on about ninety three days out of a hundred, London usually did it, and the first break held a little more than half the time.
+
+A narrow box set traps on both sides. A wide box broke less, but ran less.
+
+If you trade the London open, measure the night's box first and size from its middle, not from your hopes. There is no prize for being early.
+
+My free tools and research are on our website. The link is in the description.
+
+Research, not advice. I will see you on the next chart.
