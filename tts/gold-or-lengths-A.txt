@@ -1,0 +1,155 @@
+Nine thirty in New York. Some traders mark the first five minutes and trade the break. Some wait fifteen. Some wait a full hour.
+
+Everyone has a favourite length, and almost nobody has counted what the length actually changes.
+
+So I measured every length on gold, from five minutes to sixty, across about two hundred and thirty sessions.
+
+And one number barely moved at all. The break held to the close about half the time, whatever the length. What changed was everything around it.
+
+Here is the method, so you can check it.
+
+The opening range starts at nine thirty New York time. I built four boxes. The high and low of the first fifteen minutes, the first thirty, forty five, and the full first hour.
+
+Then I followed each day to four in the afternoon and asked the same questions. Did price break the box? Which side first? Was it still out there at the close? And did it break back through the other side?
+
+The main data is fifteen minute candles of gold futures, from early January to the first of December this year. About two hundred and thirty full sessions.
+
+For five and ten minute boxes I needed finer candles, and my five minute history only covers about seventy four sessions since August. So those two are a side check, and I will say so each time.
+
+In an earlier video I measured the first thirty minutes on gold and the Nasdaq. This one asks a different question. Not whether the thirty minute break works, but what changes when you change the clock.
+
+Start with size.
+
+A typical fifteen minute box was about eighteen dollars tall. Thirty minutes, about twenty four. Forty five, about twenty eight. A full hour, about thirty two.
+
+Now compare that with the whole New York session.
+
+The fifteen minute box already held about a third of the day's range. The one hour box held about fifty nine percent.
+
+So by the time the hour is over, more than half of the day's move has usually happened. Waiting buys you information, and it costs you room.
+
+Does price leave the box?
+
+Almost always. The fifteen minute box broke on about ninety five days out of a hundred. The full hour box on about ninety three.
+
+Even a sixty minute box only held the whole afternoon on about seven days in a hundred.
+
+So length does not decide whether you get a break. You nearly always get one. The question is what kind.
+
+This is the number that surprised me.
+
+If price broke out of the fifteen minute box, it was still beyond that side at the close about fifty two percent of the time.
+
+Thirty minutes, about fifty. Forty five, about fifty one. The full hour, about forty nine.
+
+On the five minute candles, the five and ten minute boxes came out about forty six and fifty, on a much smaller sample.
+
+Flat. Waiting an hour did not make the first break more likely to last until the close. Not on this data.
+
+So if the reason you wait is to get a more reliable direction, the clock alone did not deliver it here.
+
+Upside and downside breaks were close too. Downside breaks held a little more often, about fifty two to fifty five percent, against about forty six to forty eight for upside breaks, in eleven months when gold fell a long way from its highs. That gap is small, found after looking, and not something to lean on.
+
+But something else changed a lot.
+
+How often did price break one side, then come back and break the other side too?
+
+With the fifteen minute box, about fifty five percent of breaks did exactly that. More than half.
+
+Thirty minutes, about forty. Forty five, about thirty one. The full hour, about twenty four.
+
+And on the short side check, the five minute box was broken on both sides about seventy one percent of the time.
+
+That is the real difference between lengths. A short box gets broken in both directions most days. A long box gets broken once, and more often that is the only break.
+
+So a short box does not give you a worse direction. It gives you more chances to be shaken out.
+
+Here is what that looks like on one day. The fourth of November.
+
+The fifteen minute box ran from about four thousand and forty two to four thousand and sixty two. About twenty dollars.
+
+At ten o'clock price broke the low. A fifteen minute trader is short.
+
+Then price turned and climbed back through the top of the same box. Both sides broken before lunch.
+
+The one hour box was a little wider, about twenty four dollars, because it included that drop.
+
+Its first break came at eleven thirty, upward. And price closed about twelve dollars above it.
+
+Same morning, same market. The short box sent you one way, the long box sent you the other.
+
+And this was not rare. On about forty three of the two hundred and thirty days, the fifteen minute break reversed while the hour break held the opposite way.
+
+Overall, the first break of the fifteen minute box and the first break of the hour box pointed the same way on only about fifty six days in a hundred.
+
+Here is another way to see what the hour buys you.
+
+How often was the day's high or the day's low already inside the opening box?
+
+For the fifteen minute box, about forty two days in a hundred. For the full hour, about seventy eight.
+
+On the five minute side check, only about twenty seven.
+
+So by the end of the first hour, one end of the day is usually already printed. That is useful. It also means one side of your box is very often the extreme you will not see again.
+
+Think about what that does to a breakout trade. If the low of the day is already inside your box, an upside break is running away from a level that held. If it is the high, a downside break is. Either way, one wall of your box is doing real work, and the other is where the trade has to prove itself.
+
+Waiting has a price, and you can see it in two places.
+
+First, timing. The fifteen minute box usually broke on the very next candle. About ninety four percent of its breaks came within thirty minutes.
+
+The hour box took longer. The typical first break came about fifteen minutes after it closed, and only about sixty percent within half an hour.
+
+Second, distance. If you place a stop at the middle of the box, the typical risk on one full gold contract was about nine hundred dollars for the fifteen minute box, and about fifteen hundred for the hour.
+
+There is a quieter cost too. By the time the hour is done, it is half past ten in New York. A lot of traders have already taken their first trade and their first loss.
+
+So the long box fakes you out less, but every trade starts further away, later in the day, with less of the range left to run.
+
+So let me put a trade on it. A simple one, so the comparison is fair.
+
+Enter where the first break happens. Stop at the middle of the box. Exit at four PM. One gold contract, twenty four dollars fifty in costs. And if a single candle touched both the entry and the stop, I counted the loss.
+
+Over the eleven months, every length lost money on average.
+
+The fifteen minute version won only about thirteen percent of the time, and the average trade lost about five hundred dollars.
+
+Thirty minutes, about twenty one percent winners, about minus three hundred and seventy.
+
+Forty five minutes and the full hour came out closest to flat. About minus one hundred and fifteen, and about minus one hundred and thirty. Winners about twenty nine and thirty two percent.
+
+The median trade lost at every length, which tells you the averages lean on a few big days.
+
+On the shorter five minute candle history, the forty five and sixty minute versions came out slightly positive. But that is about seventy four days, found after looking, and it needs forward testing before it means anything.
+
+The honest reading is this. Longer boxes lost less. None of them turned a break into an edge on its own.
+
+So what do you do with this?
+
+If you trade a short opening range, expect it to be broken both ways most days. Plan for that, rather than treating the first break as the direction.
+
+If you wait for the hour, you get fewer fake-outs, but you are trading a market that has often already printed one end of its day, with a wider stop.
+
+And whatever length you use, the first break held to the close about half the time. The length is a choice about risk and patience, not about direction.
+
+If you already have a favourite length, run your own numbers on it. Count the breaks that came back through the other side. That one number tells you more than the win rate does.
+
+The limits, plainly.
+
+This is eleven months of one market, starting at nine thirty New York time. Other starts, like the eight twenty metals open, could behave differently.
+
+The five and ten minute boxes rest on about seventy four sessions, which is thin.
+
+The trade is one simple version with one stop and one exit. Different stops change the money numbers a lot.
+
+And it is last year's data. Nothing here says what the next session will do.
+
+What stays with me is how flat that one number was. About half, at every length.
+
+Most of us pick an opening range length because it feels right, then judge it by the days it worked. Measured over a year, the clock did not decide the direction. It decided how many times you get shaken out before you find out.
+
+That is worth knowing before you pick your next box.
+
+My free tools and research are on our website. The link is in the description.
+
+Research, not advice. I will see you on the next chart.
