@@ -1,10 +1,8 @@
-Every night, gold draws a box. From the evening open in New York until London wakes up, price moves inside a range. Traders call it the Asian range.
+On about ninety three days out of a hundred, gold broke its Asian range before the close.
 
-Then London opens, and on this morning, the very first half hour went straight through the bottom of the box.
+This was one of them. London opened, and the very first half hour went straight through the bottom of the box.
 
-Across a full year of gold, at least one side of that box broke on about ninety three days out of a hundred.
-
-So the question is not whether it breaks. It is which side, who breaks it, and whether the break holds. I measured all three.
+So breaking is not the question. Which side goes, who breaks it, and whether the break lasts. I measured all three on a full year of gold.
 
 First, what exactly I measured.
 
@@ -130,6 +128,6 @@ A narrow box set traps on both sides. A wide box broke less, but ran less.
 
 If you trade the London open, measure the night's box first and size from its middle, not from your hopes. There is no prize for being early.
 
-My free tools and research are on our website. The link is in the description.
+The Asian Range Breakout indicator that drew these boxes is free on our website, so you can check tonight's box on your own chart. The link is in the description.
 
 Research, not advice. I will see you on the next chart.
