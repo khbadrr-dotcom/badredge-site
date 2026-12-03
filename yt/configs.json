@@ -986,5 +986,33 @@
   "title": "Backtesting Gold Futures: The Candle Mistake (229 Trades)",
   "desc": "Rule: COMEX gold futures 30-minute opening range from 09:30 New York; from 10:00 buy one tick above or sell one tick below, first touch, stop at the range middle, target 2x risk, else exit 16:00; one contract, $24.50 per trade (commission + one tick per fill). 2 Jan to 1 Dec 2026, 229 sessions (15-minute candles, also combined to 30-minute); 5-minute check 10 Aug to 1 Dec 2026, 74 sessions; 2025 on 30-minute candles, 246 sessions. In-sample, after costs, requires forward testing. Research, not advice.\n\nChapters\n0:00 Plus forty eight or minus six hundred?\n0:27 What I tested\n0:55 The rule\n1:33 The lie\n2:53 One morning, up close\n3:44 Smaller candles, smaller lie\n4:23 Check two: double the slippage\n4:54 Check three: another year\n5:28 Check four: take away the best days\n6:15 How to read a backtest\n6:48 The next step",
   "tags": "gold futures,backtesting,opening range breakout,gold trading,backtest mistakes,futures trading"
+ },
+ "st-short-A": {
+  "video": "st-short-A.mp4",
+  "fname": "short-A-which-came-first-1080.mp4",
+  "title": "Gold backtest: same rule, +$48 or \u2212$619 a trade #gold #backtesting #shorts",
+  "desc": "Same gold rule, same 229 days, after costs.\n\nOne backtest says about +$48 a trade. The other says about \u2212$619.\n\nThe difference is one guess. A 30-minute candle gives four prices, not their order. When a candle touches your stop and your target, the tester has to guess which came first.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingstrategy\n\nResearch and education only. Not financial advice.",
+  "thumb": "cov/st-short-A.png"
+ },
+ "st-short-B": {
+  "video": "st-short-B.mp4",
+  "fname": "short-B-13-november-1080.mp4",
+  "title": "Gold backtest said +$1,336. The real order lost $705 #gold #backtesting #shorts",
+  "desc": "13 Nov 2026, gold. On 30-minute candles, a friendly backtest reads the trade as a winner: about +$1,300.\n\nOn 5-minute candles, the sell filled at 10:05 and was stopped at 10:10. The target came at 10:55, 45 minutes too late.\n\nReal result: about \u2212$700. A $2,000 swing from one guess.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingview\n\nResearch and education only. Not financial advice.",
+  "thumb": "cov/st-short-B.png"
+ },
+ "st-short-C": {
+  "video": "st-short-C.mp4",
+  "fname": "short-C-two-ticks-1080.mp4",
+  "title": "Double the slippage on a gold backtest: $48 becomes $28 #gold #backtesting #shorts",
+  "desc": "Fast breakout fills are rarely clean, so I charged two ticks per fill instead of one.\n\nThat costs about $20 more per trade. The friendly gold result drops from about $48 to $28 a trade. On 5-minute days, +$69 becomes +$49.\n\nA result that only works with perfect fills is not one you can trust.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #slippage #futurestrading #goldtrading\n\nResearch and education only. Not financial advice.",
+  "thumb": "cov/st-short-C.png"
+ },
+ "st-short-D": {
+  "video": "st-short-D.mp4",
+  "fname": "short-D-best-five-days-1080.mp4",
+  "title": "5 days made the whole gold backtest year #gold #backtesting #shorts",
+  "desc": "In the friendly gold backtest, the five best days added up to about $32,000. The whole year made about $11,000.\n\nWithout those five days, the year is negative. And even the friendly version fell about $32,000 from February to May.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #drawdown #futurestrading #goldtrading\n\nResearch and education only. Not financial advice.",
+  "thumb": "cov/st-short-D.png"
  }
 }
