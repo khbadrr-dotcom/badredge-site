@@ -1,0 +1,127 @@
+Same rule on gold, same two hundred and twenty nine days, after costs. One backtest says about plus forty eight dollars a trade. The other says about minus six hundred and nineteen.
+
+I did not change the rule. I changed one guess about what happened inside a candle.
+
+By the end you will know which guess your backtest is making, and four checks I now run before I believe any result.
+
+Here is the setup, so you can check it.
+
+The market is gold futures, the New York session, every full day from early January to the first of December this year. About two hundred and thirty days.
+
+Each trade pays about twenty four dollars fifty. That is commission plus one tick of slippage on the way in and one on the way out.
+
+And everything you see is in sample. I wrote the rule first, but it still needs forward testing before it means anything.
+
+The rule is a plain opening range breakout.
+
+Mark the high and low of the first thirty minutes, nine thirty to ten New York time.
+
+After ten, buy one tick above the range or sell one tick below it. First touch only, one trade a day.
+
+The stop goes at the middle of the range. The target is twice the risk. If neither is hit, the trade closes at four in the afternoon.
+
+Nothing clever. Which is exactly why it is a good one to stress test.
+
+If a plain rule can look good or terrible depending on how you test it, a complicated one can hide much more.
+
+Here is the problem. A thirty minute candle tells you four prices. Open, high, low, close. It does not tell you which came first.
+
+So when one candle touches both your stop and your target, the backtest has to guess.
+
+Guess the friendly way, target first, and the year finishes about eleven thousand dollars up. That is the plus forty eight a trade.
+
+Guess the unfriendly way, stop first, and the same year finishes about one hundred and forty one thousand down.
+
+And this was not a rare case. About one hundred and twenty eight of the two hundred and twenty nine trades hit at least one candle that touched two of its levels.
+
+Most backtesting tools pick one of these guesses for you. If you never looked at the setting, you do not know which year you are looking at.
+
+It is not only stop and target. Sometimes one candle breaks both the top and the bottom of the range. Did the rule buy or sell first? The candle cannot say.
+
+And sometimes the candle that fills your entry also crosses your stop. Did price hit the stop before you were in, or after? Same problem.
+
+On TradingView, the strategy tester has a setting called bar magnifier that checks a smaller timeframe inside each candle. If it is off, the tester is guessing from the shape of the candle.
+
+Take the thirteenth of November.
+
+The range ran from about three thousand eight hundred and ninety to three thousand nine hundred and three. Price broke the bottom right after ten, so the rule sells.
+
+The ten o'clock candle touched the entry and the stop. The next candle reached the target.
+
+A friendly backtest reads that as a winner. About plus one thousand three hundred dollars.
+
+Now the same morning on five minute candles.
+
+The sell filled at five past ten. Five minutes later price bounced through the middle of the range and took the stop.
+
+Price did reach the target. At five to eleven. Forty five minutes after this trade was already closed.
+
+Real result, about minus seven hundred dollars. Same rule, same morning, a two thousand dollar swing from one guess.
+
+The fix is simple to say. Use smaller candles, so fewer of them hold both levels.
+
+My five minute history only goes back to August, so I ran this on those seventy four days.
+
+On thirty minute candles, the two guesses sit about five hundred and eighty dollars a trade apart.
+
+On fifteen minute candles, about two hundred and eighty.
+
+On five minute candles, about one hundred and thirty. Plus sixty nine against minus fifty eight.
+
+Look where it lands. Once the guess mostly goes away, the gap closes to almost nothing around zero. The big plus number came from the guess, not from the rule.
+
+Check two. Double the slippage.
+
+Fast breakout fills are rarely clean. So instead of one tick each way, I charged two.
+
+That costs about twenty dollars more per trade, every trade.
+
+The friendly thirty minute version drops from about forty eight to about twenty eight. On the five minute days, plus sixty nine becomes plus forty nine, and minus fifty eight becomes minus seventy eight.
+
+A result that only works with perfect fills is not a result you can trade.
+
+Check three. Run it on a year you did not look at.
+
+I only have thirty minute candles for twenty twenty five, so the candle guess is still in there.
+
+Read friendly, last year shows about plus one hundred and sixty five a trade. This year, about plus forty eight.
+
+Read unfriendly, about minus one hundred and fifteen, then about minus six hundred and nineteen.
+
+The friendly number shrank by about two thirds from one year to the next. A rule with a real edge should not need the kind reading in both years to stay positive.
+
+Check four. Take away the best days.
+
+In the friendly version, the five best days add up to about thirty two thousand dollars.
+
+The whole year made about eleven thousand. So without those five days, the year is negative.
+
+Remove just the best three, and it is about minus fifty two dollars a trade.
+
+And this is the part people skip. Even the friendly version fell about thirty two thousand dollars from early February to the middle of May.
+
+Three and a half months of losing, on the version that flatters the rule.
+
+Month by month, about five of the twelve months finished negative. July alone gave back about ten thousand dollars.
+
+If you only saw the final number, you would never know you had to sit through that.
+
+So here is the card I keep next to every backtest.
+
+One. Which order does it assume inside a candle? If you do not know, run it both ways.
+
+Two. Does it survive two ticks of slippage per fill?
+
+Three. Does it hold in a year you did not look at?
+
+Four. What is left without the best five days?
+
+This breakout passed none of the four. That does not make breakouts useless. It means this version, tested this way, is not evidence of anything yet.
+
+In the next Stress Test I will take one rule through all four checks from the start, and show what survives.
+
+If you want to run these checks yourself, start with the range itself.
+
+The Session Opening Range indicator draws the range and its middle on any timeframe, so you can step through the candles and see the order for yourself. It is free on our website. The link is in the description.
+
+Research, not advice. I will see you on the next chart.

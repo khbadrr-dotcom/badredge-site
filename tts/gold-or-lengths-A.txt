@@ -1,10 +1,8 @@
-Nine thirty in New York. Some traders mark the first five minutes and trade the break. Some wait fifteen. Some wait a full hour.
+Fifteen minutes or a full hour. Whichever opening range you use on gold, the first break held to the close about half the time.
 
-Everyone has a favourite length, and almost nobody has counted what the length actually changes.
+What the length really changes is how often you get faked out. With a fifteen minute box, price broke both sides on about fifty five days in a hundred. With the hour, about twenty four.
 
-So I measured every length on gold, from five minutes to sixty, across about two hundred and thirty sessions.
-
-And one number barely moved at all. The break held to the close about half the time, whatever the length. What changed was everything around it.
+I measured every length from five minutes to sixty, across about two hundred and thirty sessions. Here is what each one costs you.
 
 Here is the method, so you can check it.
 
@@ -150,6 +148,6 @@ Most of us pick an opening range length because it feels right, then judge it by
 
 That is worth knowing before you pick your next box.
 
-My free tools and research are on our website. The link is in the description.
+The Session Opening Range indicator that drew these boxes is free on our website. Set it to fifteen or sixty minutes and count the fake-outs on your own chart. The link is in the description.
 
 Research, not advice. I will see you on the next chart.
