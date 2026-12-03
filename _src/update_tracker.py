@@ -10,7 +10,9 @@ Usage:
 
 SOURCES.json is kept outside this public repo (it holds the private script ids and
 settings). Each entry needs: name (as in tracker.json), script_id, version, symbol;
-optional: warmup (days of history the run needs before "thru", default --warmup).
+optional: warmup (days of history the run needs before "thru", default --warmup);
+cost_included (true when the strategy() call already charges commission and slippage,
+so no base cost is taken off again).
 
 Where the runs come from:
   --transcript  a Claude Code session log (.jsonl). Default: the newest log under
@@ -140,7 +142,8 @@ def main():
         if (dt.date.fromisoformat(thru) - dt.date.fromisoformat(start)).days < warmup:
             errors.append(f"{src['name']}: run starts {start}, needs {warmup}+ days before {thru}"); continue
         ends.add(end)
-        rows = rows_for(trades, COST[s["mkt"]])
+        # cost_included: the strategy() call already charges commission and slippage.
+        rows = rows_for(trades, 0.0 if src.get("cost_included") else COST[s["mkt"]])
         new = [rows[d] for d in sorted(rows) if thru < d <= end]
         old = {x[0]: x for x in s["days"]}
         lo = max(start, (dt.date.fromisoformat(thru) - dt.timedelta(days=14)).isoformat())
