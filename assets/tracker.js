@@ -137,7 +137,7 @@
       const days = combine(sel), ins = days.filter(d => d[0] < FZ);
       const box = sec.querySelector('.trk-chart'), cw = Math.max(300, box.clientWidth || 900);
       box.innerHTML = chart(days, cw, cw < 600 ? Math.round(cw * .62) : 250);
-      sec.querySelector('.trk-sel').textContent = sel.length === 1 ? sel[0].name : (k === '*' ? `${sel.length} strategies combined` : `${nameOf(k)} · ${sel.length} ${sel.length === 1 ? 'strategy' : 'strategies'}`);
+      sec.querySelector('.trk-sel').textContent = sel.length === 1 ? sel[0].name : (k === '*' ? 'All combined' : `${nameOf(k)}, combined`);
       setRow(sec.querySelector('.isk'), stats(ins), animate);
       cal.set(days);
     }
@@ -146,7 +146,7 @@
       chips.innerHTML = ['*', ...keys].map(k => `<button type="button" class="chip${k === '*' ? ' on' : ''}" data-k="${k.replace(/"/g, '&quot;')}" aria-pressed="${k === '*'}"></button>`).join('');
       chips.querySelectorAll('.chip').forEach(c => {
         const k = c.dataset.k;
-        c.textContent = k === '*' ? `All ${pool.length}` : nameOf(k);
+        c.textContent = k === '*' ? 'All' : nameOf(k);
         if (k !== '*' && nameOf(k) !== k) c.title = k;
         c.onclick = () => { chips.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); }); render(k, true); };
       });
