@@ -581,7 +581,7 @@ def picks_overview():
     nd = sorted(PICKS, key=lambda p: -p[7])
     return f"""
   <div class="stats reveal">
-    <div><b>{len(PICKS)}</b><span>strategies with last year's results</span></div>
+    <div><b>{len({p[1] for p in PICKS})}</b><span>futures markets with last year's results</span></div>
     <div><b>{t[0]:,}</b><span>trades across all of them, last year</span></div>
     <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
     <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
@@ -721,7 +721,7 @@ def research_index(page):
 
 <section style="padding-top:12px"><div class="wrap">
   <div class="stats reveal">
-    <div><b>{len(PICKS)}</b><span>strategies with last year's results</span></div>
+    <div><b>1</b><span>contract per backtest, after fees and slippage</span></div>
     <div><b>{len(FAMILIES)}</b><span>strategy families written up here</span></div>
     <div><b>10</b><span>futures markets, 1-minute data</span></div>
     <div><b>1</b><span>idea in forward testing</span></div>
