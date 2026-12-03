@@ -975,7 +975,7 @@
   "video": "25s-intro.mp4",
   "fname": "25-sessions-intro.mp4",
   "thumb": "thumb-25s-intro.jpg",
-  "title": "$10K \u2192 $300K With My Own Money (25 Sessions)",
+  "title": "$10K → $300K With My Own Money (25 Sessions)",
   "desc": "Prop firms paid me $300K+. This time it's my own money: $10,000, 25 sessions, target $300,000.\n\nSessions aren't consecutive. A session only counts on a day I trade. Session one is Tuesday, 1 December.\n\nAfter every session I publish the broker statement, green or red. The ladder needs +14.6% a session, compounded. Rungs at $20K, $50K, $100K and $150K, then $300K.\n\nWhich session do I pass $50K? Guess in the comments.\n\nbadredge.com\n\nPersonal challenge, not financial advice. CFDs are high risk.\n\n#25Sessions",
   "tags": "25 sessions, trading challenge, small account challenge, compounding, compound interest trading, live trading, own money trading, prop firm trader, gold trading, trading journey,"
  },
@@ -990,15 +990,15 @@
  "st-short-A": {
   "video": "st-short-A.mp4",
   "fname": "short-A-which-came-first-1080.mp4",
-  "title": "Gold backtest: same rule, +$48 or \u2212$619 a trade #gold #backtesting #shorts",
-  "desc": "Same gold rule, same 229 days, after costs.\n\nOne backtest says about +$48 a trade. The other says about \u2212$619.\n\nThe difference is one guess. A 30-minute candle gives four prices, not their order. When a candle touches your stop and your target, the tester has to guess which came first.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingstrategy\n\nResearch and education only. Not financial advice.",
+  "title": "Gold backtest: same rule, +$48 or −$619 a trade #gold #backtesting #shorts",
+  "desc": "Same gold rule, same 229 days, after costs.\n\nOne backtest says about +$48 a trade. The other says about −$619.\n\nThe difference is one guess. A 30-minute candle gives four prices, not their order. When a candle touches your stop and your target, the tester has to guess which came first.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingstrategy\n\nResearch and education only. Not financial advice.",
   "thumb": "cov/st-short-A.png"
  },
  "st-short-B": {
   "video": "st-short-B.mp4",
   "fname": "short-B-13-november-1080.mp4",
   "title": "Gold backtest said +$1,336. The real order lost $705 #gold #backtesting #shorts",
-  "desc": "13 Nov 2026, gold. On 30-minute candles, a friendly backtest reads the trade as a winner: about +$1,300.\n\nOn 5-minute candles, the sell filled at 10:05 and was stopped at 10:10. The target came at 10:55, 45 minutes too late.\n\nReal result: about \u2212$700. A $2,000 swing from one guess.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingview\n\nResearch and education only. Not financial advice.",
+  "desc": "13 Nov 2026, gold. On 30-minute candles, a friendly backtest reads the trade as a winner: about +$1,300.\n\nOn 5-minute candles, the sell filled at 10:05 and was stopped at 10:10. The target came at 10:55, 45 minutes too late.\n\nReal result: about −$700. A $2,000 swing from one guess.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingview\n\nResearch and education only. Not financial advice.",
   "thumb": "cov/st-short-B.png"
  },
  "st-short-C": {
@@ -1014,5 +1014,29 @@
   "title": "5 days made the whole gold backtest year #gold #backtesting #shorts",
   "desc": "In the friendly gold backtest, the five best days added up to about $32,000. The whole year made about $11,000.\n\nWithout those five days, the year is negative. And even the friendly version fell about $32,000 from February to May.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #drawdown #futurestrading #goldtrading\n\nResearch and education only. Not financial advice.",
   "thumb": "cov/st-short-D.png"
+ },
+ "poc-main": {
+  "video": "poc-main.mp4",
+  "fname": "point-of-control-on-gold-255-days-tested.mp4",
+  "thumb": "thumb-poc-main.jpg",
+  "title": "Point of Control on Gold: Does It Work? 255 Days Tested",
+  "desc": "Busiest price (point of control) estimated from COMEX gold futures 30-minute candles with volume (TradingView), trading days 21 Nov 2025 to 19 Nov 2026, next day only, first touch only. Compared with yesterday's middle and a random line one ATR away. Trade view: one GC contract, stop 0.5 ATR, target 1 ATR, $24.50 costs. Last-year in-sample only; the middle-line figure was found after looking and needs forward testing. Research and education only, not financial advice.\n\nChapters\n0:00 The busiest price\n0:26 What the busiest price is\n1:10 The claim\n1:46 One day up close\n2:31 The test\n3:21 Does price come back?\n4:01 Distance decides\n4:44 Does it hold?\n5:17 When the touch happens\n6:15 Two halves of the year\n6:53 The trade, after costs\n7:46 What it is good for\n8:37 Limits\n9:16 The next step",
+  "tags": "point of control,volume profile,gold futures,gold trading,backtest,futures trading"
+ },
+ "orl-main": {
+  "video": "orl-main.mp4",
+  "fname": "opening-range-breakout-on-gold-which-length-holds.mp4",
+  "thumb": "thumb-orl-main.jpg",
+  "title": "Opening Range Breakout on Gold: Which Length Holds?",
+  "desc": "Opening range = COMEX gold futures high and low from 09:30 New York for 15, 30, 45 and 60 minutes, 15-minute candles (TradingView), 2 Jan to 1 Dec 2026, 229 sessions; 5 and 10 minutes on 5-minute candles, 10 Aug to 20 Nov 2026, 74 sessions. Day measured to 16:00. Trade view: enter at the first break, stop at the middle of the range, exit at 16:00, one GC contract, $24.50 costs; found after looking, needs forward testing. Last-year in-sample only. Research and education only, not financial advice.\n\nChapters\n0:00 15 minutes or an hour?\n0:29 What I measured\n1:32 How big is the box?\n2:05 Does it break?\n2:29 Does the break hold?\n3:28 The fake-out\n4:15 One morning, two boxes\n5:14 Already inside the box\n6:04 What waiting costs\n6:59 The trade, after costs\n8:13 How to use this\n8:55 Limits\n9:24 The next step",
+  "tags": "opening range breakout,gold futures,ORB,gold trading,backtest,futures trading"
+ },
+ "asia-main": {
+  "video": "asia-main.mp4",
+  "fname": "asian-range-breakout-on-gold-a-year-tested.mp4",
+  "thumb": "thumb-asia-main.jpg",
+  "title": "Asian Range Breakout on Gold: Does It Hold? A Year Tested",
+  "desc": "Asian range = COMEX gold futures high and low from 18:00 to 03:00 New York, 30-minute candles (TradingView), trading days 21 Nov 2025 to 19 Nov 2026. Rest of day to 17:00. Trade view: enter at the first break, stop at the middle of the range, exit at 17:00, one GC contract, $24.50 costs; found after looking, needs forward testing. Last-year in-sample only. Research and education only, not financial advice.\n\nChapters\n0:00 Asia draws the box\n0:23 The box\n1:29 Does it break?\n1:58 Which side?\n2:19 Who breaks it?\n3:13 Does the break hold?\n3:42 How far past the line?\n4:20 The quiet days and the messy days\n4:55 Small box, wide box\n5:59 The trade, after costs\n7:26 How to use the box\n8:08 Limits\n8:32 The next step",
+  "tags": "asian range breakout,asian session,gold futures,gold trading,backtest,futures trading"
  }
 }
