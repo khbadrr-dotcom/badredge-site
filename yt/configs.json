@@ -975,8 +975,16 @@
   "video": "25s-intro.mp4",
   "fname": "25-sessions-intro.mp4",
   "thumb": "thumb-25s-intro.jpg",
-  "title": "$10K → $300K With My Own Money (25 Sessions)",
+  "title": "$10K \u2192 $300K With My Own Money (25 Sessions)",
   "desc": "Prop firms paid me $300K+. This time it's my own money: $10,000, 25 sessions, target $300,000.\n\nSessions aren't consecutive. A session only counts on a day I trade. Session one is Tuesday, 1 December.\n\nAfter every session I publish the broker statement, green or red. The ladder needs +14.6% a session, compounded. Rungs at $20K, $50K, $100K and $150K, then $300K.\n\nWhich session do I pass $50K? Guess in the comments.\n\nbadredge.com\n\nPersonal challenge, not financial advice. CFDs are high risk.\n\n#25Sessions",
   "tags": "25 sessions, trading challenge, small account challenge, compounding, compound interest trading, live trading, own money trading, prop firm trader, gold trading, trading journey,"
+ },
+ "st-main": {
+  "video": "st-main.mp4",
+  "fname": "backtesting-gold-futures-the-candle-mistake.mp4",
+  "thumb": "thumb-st-main.jpg",
+  "title": "Backtesting Gold Futures: The Candle Mistake (229 Trades)",
+  "desc": "Rule: COMEX gold futures 30-minute opening range from 09:30 New York; from 10:00 buy one tick above or sell one tick below, first touch, stop at the range middle, target 2x risk, else exit 16:00; one contract, $24.50 per trade (commission + one tick per fill). 2 Jan to 1 Dec 2026, 229 sessions (15-minute candles, also combined to 30-minute); 5-minute check 10 Aug to 1 Dec 2026, 74 sessions; 2025 on 30-minute candles, 246 sessions. In-sample, after costs, requires forward testing. Research, not advice.\n\nChapters\n0:00 Plus forty eight or minus six hundred?\n0:27 What I tested\n0:55 The rule\n1:33 The lie\n2:53 One morning, up close\n3:44 Smaller candles, smaller lie\n4:23 Check two: double the slippage\n4:54 Check three: another year\n5:28 Check four: take away the best days\n6:15 How to read a backtest\n6:48 The next step",
+  "tags": "gold futures,backtesting,opening range breakout,gold trading,backtest mistakes,futures trading"
  }
 }
