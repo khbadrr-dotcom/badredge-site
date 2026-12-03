@@ -1038,5 +1038,45 @@
   "title": "Asian Range Breakout on Gold: Does It Hold? A Year Tested",
   "desc": "Asian range = COMEX gold futures high and low from 18:00 to 03:00 New York, 30-minute candles (TradingView), trading days 21 Nov 2025 to 19 Nov 2026. Rest of day to 17:00. Trade view: enter at the first break, stop at the middle of the range, exit at 17:00, one GC contract, $24.50 costs; found after looking, needs forward testing. Last-year in-sample only. Research and education only, not financial advice.\n\nChapters\n0:00 Asia draws the box\n0:23 The box\n1:29 Does it break?\n1:58 Which side?\n2:19 Who breaks it?\n3:13 Does the break hold?\n3:42 How far past the line?\n4:20 The quiet days and the messy days\n4:55 Small box, wide box\n5:59 The trade, after costs\n7:26 How to use the box\n8:08 Limits\n8:32 The next step",
   "tags": "asian range breakout,asian session,gold futures,gold trading,backtest,futures trading"
+ },
+ "orl-short-A": {
+  "video": "orl-short-A.mp4",
+  "fname": "orl-short-A.mp4",
+  "thumb": null,
+  "title": "Gold opening range: 15 minutes or 60? The break held about half the time #gold #openingrange #shorts",
+  "desc": "15 minutes or a full hour: which opening range should you use on gold?\n\nI measured every length on about 230 sessions. The first break of the 15-minute box was still beyond that side at the close about 52% of the time. The full hour, about 49%.\n\nWaiting longer did not make the break more reliable.\n\nGold futures, 15-min candles, 2 Jan to 1 Dec 2026, about 230 sessions, in-sample. Past data, not a signal. Research, not advice. Full video: https://youtu.be/A3C29Gu74Hk\n\n#gold #openingrange #goldtrading #futurestrading #daytrading\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.",
+  "tags": "gold futures,gold trading,opening range",
+  "ig": "15 minutes or a full hour: which opening range should you use on gold?\n\nI measured every length on about 230 sessions. The first break of the 15-minute box was still beyond that side at the close about 52% of the time. The full hour, about 49%.\n\nWaiting longer did not make the break more reliable.\n\nGold futures, 15-min candles, 2 Jan to 1 Dec 2026, about 230 sessions, in-sample. Past data, not a signal. Research, not advice. Full video: link in bio.\n\n#gold #openingrange #goldtrading #futurestrading #daytrading",
+  "tt": "Gold opening range, 15 minutes or 60? The first break held to the close about half the time either way. In-sample, not a signal. #gold #openingrange #goldtrading #daytrading"
+ },
+ "orl-short-B": {
+  "video": "orl-short-B.mp4",
+  "fname": "orl-short-B.mp4",
+  "thumb": null,
+  "title": "Gold opening range: same morning, the 15-min box said down, the hour said up #gold #openingrange #shorts",
+  "desc": "4 Nov 2026, gold. At 10:00 price broke the low of the 15-minute box, so a 15-minute trader was short. Then it climbed back through the top: both sides broken before lunch.\n\nThe hour box broke at 11:30, upward, and price closed about $12 above it.\n\nSame morning, two boxes, opposite answers.\n\nOne example day. Past data, not a signal. Research, not advice. Full video: https://youtu.be/A3C29Gu74Hk\n\n#gold #openingrange #goldtrading #futurestrading #daytrading\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.",
+  "tags": "gold futures,gold trading,opening range",
+  "ig": "4 Nov 2026, gold. At 10:00 price broke the low of the 15-minute box, so a 15-minute trader was short. Then it climbed back through the top: both sides broken before lunch.\n\nThe hour box broke at 11:30, upward, and price closed about $12 above it.\n\nSame morning, two boxes, opposite answers.\n\nOne example day. Past data, not a signal. Research, not advice. Full video: link in bio.\n\n#gold #openingrange #goldtrading #futurestrading #daytrading",
+  "tt": "Same gold morning: the 15-min box broke down, the hour box broke up and closed $12 above. One example day, not a signal. #gold #openingrange #goldtrading #daytrading"
+ },
+ "asr-short-A": {
+  "video": "asr-short-A.mp4",
+  "fname": "asr-short-A.mp4",
+  "thumb": null,
+  "title": "Gold Asian range: it broke on 93 days in 100 #gold #asiansession #shorts",
+  "desc": "Every night gold draws a box: the Asian range.\n\nOn about 93 days in 100 it broke before the close. On only about 7 days did price stay inside it all day.\n\nIf your plan assumes the Asian range will contain the day, it is fighting about 9 days in 10.\n\nGold futures, 30-min candles, 21 Nov 2025 to 19 Nov 2026, in-sample. Past data, not a signal. Research, not advice. Full video: https://youtu.be/zwhtj-E4Fp0\n\n#gold #asiansession #goldtrading #xauusd #futurestrading\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.",
+  "tags": "gold futures,gold trading,asian session",
+  "ig": "Every night gold draws a box: the Asian range.\n\nOn about 93 days in 100 it broke before the close. On only about 7 days did price stay inside it all day.\n\nIf your plan assumes the Asian range will contain the day, it is fighting about 9 days in 10.\n\nGold futures, 30-min candles, 21 Nov 2025 to 19 Nov 2026, in-sample. Past data, not a signal. Research, not advice. Full video: link in bio.\n\n#gold #asiansession #goldtrading #xauusd #futurestrading",
+  "tt": "Gold's Asian range broke on about 93 days in 100. It held all day on only about 7. In-sample, not a signal. #gold #asiansession #goldtrading #xauusd"
+ },
+ "asr-short-B": {
+  "video": "asr-short-B.mp4",
+  "fname": "asr-short-B.mp4",
+  "thumb": null,
+  "title": "Gold Asian range: narrow boxes reversed 1 day in 3 #gold #asiansession #shorts",
+  "desc": "When gold's Asian range was narrow, under about $47, the first break reversed through the other side about 1 day in 3. When it was wide, only about 1 day in 16.\n\nA narrow night leaves both sides close to price, so London can poke one and then the other.\n\nFound after looking, needs forward testing. Gold futures, 30-min candles, 21 Nov 2025 to 19 Nov 2026, in-sample. Past data, not a signal. Research, not advice. Full video: https://youtu.be/zwhtj-E4Fp0\n\n#gold #asiansession #goldtrading #xauusd #futurestrading\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.",
+  "tags": "gold futures,gold trading,asian session",
+  "ig": "When gold's Asian range was narrow, under about $47, the first break reversed through the other side about 1 day in 3. When it was wide, only about 1 day in 16.\n\nA narrow night leaves both sides close to price, so London can poke one and then the other.\n\nFound after looking, needs forward testing. Gold futures, 30-min candles, 21 Nov 2025 to 19 Nov 2026, in-sample. Past data, not a signal. Research, not advice. Full video: link in bio.\n\n#gold #asiansession #goldtrading #xauusd #futurestrading",
+  "tt": "Narrow gold Asian range: the first break reversed about 1 day in 3. Wide: 1 in 16. Found after looking, needs forward testing. Not a signal. #gold #asiansession #goldtrading #xauusd"
  }
 }
