@@ -48,6 +48,7 @@ PICKS = [
     ("MCL ORB v4", "Micro WTI Crude", "1m", "orb-v4", 151, 83.4, 4.35, 2645, 184, -2210, 66.3, 0.75),
     ("MHG IB Multi-Session", "Micro Copper", "1m", "initial-balance", 375, 50.7, 1.59, 7156, 796, -7611, 41.1, 0.83),
     ("M6E IB Multi-Session", "Micro EUR/USD", "1m", "initial-balance", 137, 73.7, 2.13, 1102, 168, -1064, 56.0, 0.88),
+    ("MYM Nightly Rule", "Micro Dow", "1m", "nightly-drift", 240, 77.1, 1.15, 1338, 1228, 4509, 76.7, 1.15),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
 
@@ -281,6 +282,21 @@ FAMILIES = [
 <p>Notice the MGC row: a 76% win rate on unseen data, and still a loss. Small targets win often, and the few full-size losses take it all back.</p>""",
         verdict="Exploratory, requires forward testing. The results sit within what a random search produces. Two narrow Tokyo/London variants remain exploratory, with too few trades and edges too small to matter after costs.",
         lesson="A high win rate is not an edge. What matters is average net profit per trade compared with the round-trip cost.",
+    ),
+    dict(
+        slug="nightly-drift", name="Nightly rule: evening reopen to next session", status="exploratory", group="Opening range and session",
+        markets="MYM, MES, MNQ, M2K", scope="1m charts · one trade a night · rules written down before the 2021 to 2025 test",
+        idea="Note the price at 15:00 New York. Buy one contract at the 18:15 evening reopen, every eligible night. The target is the 15:00 price when it sits at least 9 points above the entry, otherwise a quarter of the 20-day cash-session ATR; the stop is one full ATR below; anything still open is closed at 14:55 the next afternoon.",
+        tested=[
+            "One fixed rule set, written down before the four-year test window was opened, with no grid search.",
+            "The same rule on four index micros: Dow, S&amp;P 500, Nasdaq 100 and Russell 2000.",
+            "A frozen holiday and half-day calendar, built before any profit was computed.",
+            "The script was checked trade by trade against an independent replica of the rules.",
+            "Every-night entries compared with entries only after a weak close.",
+        ],
+        results="",
+        verdict="Exploratory, requires forward testing.",
+        lesson="A close target and a far stop produce a high win rate by construction. Here a 77% win rate came with an average win of about $47 and an average loss of about $134, so the edge per trade is small. Always set the win rate against the size of the average loss and against simply buying every day.",
     ),
     dict(
         slug="asian-range-breakout", name="Asian range breakout (gold)", status="exploratory", group="Opening range and session",
