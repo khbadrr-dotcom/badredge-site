@@ -2,7 +2,10 @@
 import json, os
 from datetime import date
 
+# Archived strategies stay in tracker.json (the weekly update keeps appending to them) but are not shown on the site.
+ARCHIVED = {"MNQ ORB v4"}
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "tracker.json")))
+DATA["strategies"] = [s for s in DATA["strategies"] if s["name"] not in ARCHIVED]
 STRATS = DATA["strategies"]
 
 
@@ -39,13 +42,13 @@ def card(family=None):
     if family is None:
         head = f"""<div class="trk-head">
     <div><span class="eyebrow">Results tracker</span><h2>All strategies, <span class="gold">one ledger.</span></h2>
-    <p>{n} strategies added together, or one market at a time. One contract each, after fees and slippage. Gold is the in-sample backtest; teal is forward data on unchanged settings, latest through {_d(DATA['to'])}.</p></div>
+    <p>Every strategy added together, or one market at a time. One contract each, after fees and slippage. Gold is the in-sample backtest; teal is forward data on unchanged settings, latest through {_d(DATA['to'])}.</p></div>
     <div class="chips" role="group" aria-label="Filter by market"></div>
   </div>"""
     else:
         head = f"""<div class="trk-head">
     <div><h2>Results tracker</h2>
-    <p>{'The ' + str(n) + ' strategies in this family added together, or one at a time.' if n > 1 else 'Day by day.'} One contract, after fees and slippage. Gold is the in-sample backtest; teal is forward data on unchanged settings, latest through {_d(DATA['to'])}.</p></div>
+    <p>{'The strategies in this family added together, or one at a time.' if n > 1 else 'Day by day.'} One contract, after fees and slippage. Gold is the in-sample backtest; teal is forward data on unchanged settings, latest through {_d(DATA['to'])}.</p></div>
     {'<div class="chips" role="group" aria-label="Filter by strategy"></div>' if n > 1 else ''}
   </div>"""
     return f"""

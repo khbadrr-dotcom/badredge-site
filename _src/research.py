@@ -29,7 +29,7 @@ NFA = ("Research notes for education only. Not financial advice, not a recommend
        "No strategy on this site has passed final validation. Futures trading involves substantial risk of loss.")
 
 
-# Last year's 14 picks (Khaled's write-up, Nov 2026). 1 micro, after fees and slippage, GMT+3 sessions.
+# Last year's picks (Khaled's write-up, Nov 2026). 1 micro, after fees and slippage, GMT+3 sessions.
 # Last year = the in-sample range of the tracker trade files (see LAST_YEAR below).
 # Replay = same frozen settings on Oct 2021 to 21 Oct 2025 (MHG from May 2022).
 SHOW_REPLAY = False
@@ -41,7 +41,6 @@ PICKS = [
     ("MYM ORB Pro Max", "Micro Dow", "15m", "orb-pro-max", 122, 79.5, 2.99, 1844, 175, -2074, 53.0, 0.80),
     ("MGC ORB v4", "Micro Gold", "1m", "orb-v4", 152, 80.3, 3.13, 9517, 952, -374, 66.1, 0.98),
     ("MGC IB Multi-Session", "Micro Gold", "1m", "initial-balance", 231, 79.7, 1.75, 5006, 845, -2733, 75.6, 0.78),
-    ("MNQ ORB v4", "Micro Nasdaq", "1m", "orb-v4", 242, 84.7, 2.47, 6844, 682, -1895, 71.2, 0.92),
     ("MNQ IB Multi-Session", "Micro Nasdaq", "1m", "initial-balance", 417, 81.1, 2.14, 8383, 633, -2803, 73.4, 0.91),
     ("SIL ORB v4", "Micro Silver", "1m", "orb-v4", 145, 90.3, 4.47, 21156, 883, -2657, 74.7, 0.86),
     ("PL ORB v4", "Platinum", "1m", "orb-v4", 79, 88.6, 11.41, 13839, 584, -967, 67.7, 0.96),
@@ -103,7 +102,7 @@ def _ratios(strats):
     return round(m / sd * k, 2) if sd else 0.0, round(m / dn * k, 2) if dn else 0.0
 
 RATIO_NOTE = ("Sharpe and Sortino are annualised from daily net after costs over every weekday of the same year (days without a trade count as zero), with no risk-free rate. "
-              "They are in-sample too, so expect them to be lower on new data. They are left out of the combined row, where stacking 14 selected strategies would inflate them further.")
+              "They are in-sample too, so expect them to be lower on new data. They are left out of the combined row, where stacking selected strategies would inflate them further.")
 
 
 def _usd(v):
@@ -121,7 +120,7 @@ def picks_table(slug=None):
     if slug is None:
         t, w, pf, net, dd, rn, rdd = PICKS_TOTAL
         rep = f"<td>{_usd(rn)}<small>max DD ${rdd:,}</small></td><td></td><td></td>" if SHOW_REPLAY else ""
-        body += f"<tr class=\"tot\"><td>All 14 together</td><td></td><td>{t:,}</td><td>{w:.1f}%</td><td>{pf:.2f}</td><td>{_usd(net)}</td><td>${dd:,}</td>{rep}</tr>"
+        body += f"<tr class=\"tot\"><td>All together</td><td></td><td>{t:,}</td><td>{w:.1f}%</td><td>{pf:.2f}</td><td>{_usd(net)}</td><td>${dd:,}</td>{rep}</tr>"
     cap = "Last year, in-sample" + (" vs the same settings on 2021&ndash;25" if SHOW_REPLAY else "") + " · 1 micro · after fees and slippage"
     return f'<div class="tbl-wrap"><table class="picks"><caption>{cap}</caption>{head}<tbody>{body}</tbody></table></div><p class="note">{PICKS_NOTE}</p>'
 
@@ -193,7 +192,7 @@ def picks_list():
     <div class="pk-sort" role="group" aria-label="Rank by"><span>Rank by</span><button type="button" class="on" data-k="net" aria-pressed="true">Net</button><button type="button" data-k="wr" aria-pressed="false">Win rate</button><button type="button" data-k="sh" aria-pressed="false">Sharpe</button></div></div>
   <div class="pk-head" aria-hidden="true"><span>Strategy</span><span>Equity</span><span>Win rate</span><span title="Annualised, daily net">Sharpe</span><span title="Annualised, downside days only">Sortino</span><span>PF</span><span>Net</span><span></span></div>
   <div class="pk-rows">{"".join(rows)}</div>
-  <div class="pk-tot"><span class="pk-name"><b>All 14 together</b><small>{t:,} trades &middot; max DD ${dd:,}<span class="pk-mwr">{w:.1f}% win rate</span></small></span><span></span><span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span><span class="pk-r">&ndash;</span><span class="pk-r">&ndash;</span><span class="pk-pf">{pf:.2f}</span><span class="pk-net">{_usd(net)}</span><span></span></div>
+  <div class="pk-tot"><span class="pk-name"><b>All together</b><small>{t:,} trades &middot; max DD ${dd:,}<span class="pk-mwr">{w:.1f}% win rate</span></small></span><span></span><span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span><span class="pk-r">&ndash;</span><span class="pk-r">&ndash;</span><span class="pk-pf">{pf:.2f}</span><span class="pk-net">{_usd(net)}</span><span></span></div>
 </div>
 <p class="note">{PICKS_NOTE} {RATIO_NOTE}</p>
 {PK_JS}'''
@@ -525,20 +524,20 @@ FAMILIES = [
         lesson="A statistically real effect and a tradeable edge are different things. The cost of the round trip decides.",
     ),
     dict(
-        slug="cross-market-portfolio", name="14-strategy cross-market portfolio", status="no-edge", group="Portfolio",
-        markets="MGC, MES, MYM, MNQ, SIL, PL, M2K, MCL, MHG, M6E", scope="The 14 best opening range and Initial Balance picks, run together · 1 micro each",
+        slug="cross-market-portfolio", name="Cross-market portfolio", status="no-edge", group="Portfolio",
+        markets="MGC, MES, MYM, MNQ, SIL, PL, M2K, MCL, MHG, M6E", scope="The best opening range and Initial Balance picks, run together · 1 micro each",
         idea="Individually weak strategies on different markets, combined with risk managed at portfolio level, might add up to something steady.",
-        tested=["The 14 picks combined, settings never changed.", "Replay on 2021 to 2025, data none of them was chosen on.", "Also: a 'best 5 of 14' subset and a cross-market gap fade held for hours."],
+        tested=["The picks combined, settings never changed.", "Replay on 2021 to 2025, data none of them was chosen on.", "Also: a 'best 5' subset and a cross-market gap fade held for hours."],
         results="""<table><thead><tr><th></th><th>Last 12 months (where picks were chosen)</th><th>2021 to 2025 (unseen)</th></tr></thead><tbody>
 <tr><td>Net, after costs</td><td>+$89,458</td><td>&minus;$31,794</td></tr>
 <tr><td>Max drawdown</td><td>$1,549</td><td>$34,196</td></tr>
 <tr><td>Win rate</td><td>75.5%</td><td>below 75% on most picks</td></tr>
-<tr><td>Picks making money</td><td>14 of 14</td><td>1 of 14 (+$77)</td></tr>
+<tr><td>Picks making money</td><td>All of them</td><td>One (+$77)</td></tr>
 <tr><td>Years making money</td><td></td><td>0 of 5</td></tr>
 </tbody></table>
 <p>The left column is the best of many thousands of combinations on the same year, so it is in-sample by construction. The 'best 5' subset lost &minus;$9,641. The cross-market gap fade lost on all 9 versions.</p>""",
         verdict="Exploratory, requires forward testing. Combining picks diversified the risk but could not create an edge the single picks did not have.",
-        lesson="Fourteen small losers add up to one large loser. Diversification reduces noise; it cannot turn a zero edge into a positive one.",
+        lesson="Many small losers add up to one large loser. Diversification reduces noise; it cannot turn a zero edge into a positive one.",
     ),
 ]
 
@@ -583,7 +582,7 @@ def picks_overview():
     return f"""
   <div class="stats reveal">
     <div><b>{len(PICKS)}</b><span>strategies with last year's results</span></div>
-    <div><b>{t[0]:,}</b><span>trades across all 14, last year</span></div>
+    <div><b>{t[0]:,}</b><span>trades across all of them, last year</span></div>
     <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
     <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
   </div>
@@ -757,7 +756,7 @@ def graveyard(page):
 </div></section>
 {tracker.data_tag()}
 """
-    return page("/research/backtested/", "Strategy Lab", "Last year's backtest results after costs for 14 futures strategies, with charts and a results tracker. In-sample research; requires forward testing.", "/research/backtested/", body)
+    return page("/research/backtested/", "Strategy Lab", "Last year's backtest results after costs for futures strategies, with charts and a results tracker. In-sample research; requires forward testing.", "/research/backtested/", body)
 
 
 def method(page):
@@ -849,7 +848,7 @@ def method(page):
 
 def lessons(page):
     items = [
-        ("In-sample optimisation fools you", "The 14 best opening range and Initial Balance picks made +$89,458 together on the year they were chosen from, with a $1,549 drawdown and a 75.5% win rate. On four earlier years they lost &minus;$31,794 with a $34,196 drawdown. Search hard enough on one year and something will always look great on that year.", "/research/backtested/cross-market-portfolio/"),
+        ("In-sample optimisation fools you", "The best opening range and Initial Balance picks made +$89,458 together on the year they were chosen from, with a $1,549 drawdown and a 75.5% win rate. On four earlier years they lost &minus;$31,794 with a $34,196 drawdown. Search hard enough on one year and something will always look great on that year.", "/research/backtested/cross-market-portfolio/"),
         ("Run the random-direction null first", "Rerun the whole search with random directions. If your best pick does not beat 95% of the random picks, it was selected by luck. This check caught every over-fitted strategy on the desk; simple replication checks caught none of them.", "/research/method/"),
         ("The limit fill-bar artifact", "A backtest that fills a limit order and hits the target on the same bar is counting a trade that may never have happened. Early high-win-rate, small-target results came from this. Now the target only counts from the bar after the fill, and any high win rate with a small target is treated as a bug until it is replicated.", None),
         ("Drawdown caps must allow 'no pick'", "A risk limit is a hard filter. When nothing fits under the $2,000 drawdown cap, the answer is no strategy, not the closest one. A soft cap once let a pick through with a $3,763 drawdown.", None),
@@ -861,7 +860,7 @@ def lessons(page):
         ("Sizing scales risk, not edge", "Fixed size, percent risk, equity steps, anti-martingale and Kelly-style rules all left the net per contract about the same. Streak-based rules were worse than fixed size, and percent-risk sizing loaded up on the worst, narrow-stop trades.", None),
         ("Watch concentration", "When the best 10 days carry most of the profit, the result describes those days. The closest lead on this desk has 98% of its profit in its top 10 days.", "/research/under-observation/"),
         ("Low-frequency ideas run out of power", "An idea that trades about once a week cannot be confirmed or rejected on a few years of data. Calculate the power before the test, and close the idea honestly as 'insufficient evidence' when it is too low.", None),
-        ("Combining weak strategies doesn't create an edge", "Diversification smooths noise but cannot turn many zero-edge strategies into one positive edge. Fourteen small losers made one large loser.", "/research/backtested/cross-market-portfolio/"),
+        ("Combining weak strategies doesn't create an edge", "Diversification smooths noise but cannot turn many zero-edge strategies into one positive edge. Many small losers made one large loser.", "/research/backtested/cross-market-portfolio/"),
         ("Fixed-clock rules change with the seasons", "Rules on fixed GMT+3 times shift by an hour against New York when US daylight saving changes. The noise-area lead made about $23 per trade in summer and about $2 in winter.", None),
     ]
     cards = ""
