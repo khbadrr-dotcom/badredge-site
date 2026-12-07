@@ -3,7 +3,7 @@ import json, os
 from datetime import date
 
 # Archived strategies stay in tracker.json (the weekly update keeps appending to them) but are not shown on the site.
-ARCHIVED = {"MNQ ORB v4"}
+ARCHIVED = {"MNQ ORB v4", "MES Index Book B3"}
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "tracker.json")))
 DATA["strategies"] = [s for s in DATA["strategies"] if s["name"] not in ARCHIVED]
 STRATS = DATA["strategies"]
