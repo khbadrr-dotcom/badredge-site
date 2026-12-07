@@ -26,13 +26,14 @@ def hbars(rows, title, sub="", unit="", fmt="{:.1f}", ref=None, ref_label="", ma
 def paired(rows, title, sub, a_label, b_label, unit="$"):
     """Two measures of the same unit per row (e.g. net vs worst drawdown), one shared scale."""
     top = max(max(a, b) for _, a, b, _ in rows) * 1.05
+    m = lambda v: ("&minus;" if v < 0 else "") + f"{unit}{abs(v):,.0f}"
     out = []
     for label, a, b, href in rows:
         lab = f'<a href="{href}">{label}</a>' if href else label
-        out.append(f'<div class="pr-row" title="{label}: {a_label} {unit}{a:,.0f}, {b_label} {unit}{b:,.0f}">'
+        out.append(f'<div class="pr-row" title="{label}: {a_label} {m(a)}, {b_label} {m(b)}">'
                    f'<span class="hb-lab">{lab}</span><span class="pr-bars">'
-                   f'<span class="pr-line"><i class="pr-a" style="width:{a / top * 100:.1f}%"></i><em>{unit}{a:,.0f}</em></span>'
-                   f'<span class="pr-line"><i class="pr-b" style="width:{b / top * 100:.1f}%"></i><em>{unit}{b:,.0f}</em></span>'
+                   f'<span class="pr-line"><i class="pr-a" style="width:{max(a, 0) / top * 100:.1f}%"></i><em>{m(a)}</em></span>'
+                   f'<span class="pr-line"><i class="pr-b" style="width:{max(b, 0) / top * 100:.1f}%"></i><em>{m(b)}</em></span>'
                    f'</span></div>')
     legend = (f'<span class="lg"><i class="pr-a"></i>{a_label}</span><span class="lg"><i class="pr-b"></i>{b_label}</span>')
     return (f'<figure class="viz pr"><figcaption><b>{title}</b><span>{sub}</span><span class="legend">{legend}</span></figcaption>'
