@@ -1000,7 +1000,7 @@ def article(path, title, desc, minutes, body_html, tool_href, tool_name, cta=Non
 
 
 ARTICLE_DD = """
-<p>The profit target gets all the attention, but the <strong>maximum loss limit</strong> is the rule that ends most prop accounts. On most futures evaluations it doesn't sit still. It <em>trails</em> your balance upward. Knowing when it moves is the difference between a pullback and a closed account.</p>
+<p>The <strong>maximum loss limit</strong> is the rule that ends most prop accounts. On most futures evaluations it doesn't sit still. It <em>trails</em> your balance upward, and the type of trail decides how much room is left after a pullback.</p>
 
 <h2>The three types</h2>
 <h3>1. Static</h3>
@@ -1043,7 +1043,7 @@ ARTICLE_DD = """
   <li>How many average losing trades fit between my balance and that floor?</li>
   <li>Does my drawdown trail at the close or intraday, and where does it lock?</li>
 </ul>
-<p>If you can't answer all three in ten seconds, you're trading blind on the one rule that matters most.</p>
+<p>If any of the three takes more than a few seconds to answer, check your firm's rules before the next trade.</p>
 """
 
 ARTICLE_MATH = """
@@ -1091,7 +1091,7 @@ ARTICLE_MATH = """
 """
 
 ARTICLE_SIZE = """
-<p>Choosing between a micro and a mini contract isn't a style preference. It's a risk decision. The same 5-point move on gold is $50 on a micro and $500 on a full contract. Under a $2,000 trailing max loss, that difference is the whole game.</p>
+<p>Choosing between a micro and a mini contract is a risk decision. The same 5-point move on gold is $50 on a micro and $500 on a full contract. Under a $2,000 trailing max loss, that $500 is a quarter of the limit on one move.</p>
 <!--V:size_same_move-->
 
 <h2>Dollars per point</h2>
@@ -1265,7 +1265,7 @@ def about():
   <p class="note">Prop-firm payouts are paid under each firm's own rules, often from simulated accounts. They are not investment returns, they are not an offer, and they don't predict anyone's future results.</p>
 
   <h2>How Badr trades</h2>
-  <p>The work pairs real-market execution with systematic strategy building, quantitative testing and strict risk control. Most of the trading runs through prop firms: passing evaluations, trading funded accounts under each firm's drawdown rules and moving up to live funded accounts at four firms, with selection for a live-capital trading program. Alongside the prop accounts, Badr trades personal CFD brokerage accounts.</p>
+  <p>Badr trades live and builds rule-based strategies, which are tested before use and run under fixed risk limits. Most of the trading runs through prop firms: passing evaluations, trading funded accounts under each firm's drawdown rules and moving up to live funded accounts at four firms, with selection for a live-capital trading program. Alongside the prop accounts, Badr trades personal CFD brokerage accounts.</p>
   <p>Execution is a discretionary candlestick price-action process, built over two years and traded mostly in gold and US index futures across the Asia, London and New York sessions.</p>
 
   <h2>Focus</h2>
