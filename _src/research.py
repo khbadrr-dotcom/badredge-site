@@ -49,6 +49,9 @@ PICKS = [
     ("MHG IB Multi-Session", "Micro Copper", "1m", "initial-balance", 375, 50.7, 1.59, 7156, 796, -7611, 41.1, 0.83),
     ("M6E IB Multi-Session", "Micro EUR/USD", "1m", "initial-balance", 137, 73.7, 2.13, 1102, 168, -1064, 56.0, 0.88),
     ("MYM Nightly Rule", "Micro Dow", "1m", "nightly-drift", 240, 77.1, 1.15, 1338, 1228, 4509, 76.7, 1.15),
+    ("MES Index Book B3", "Micro S&amp;P 500", "1m", "index-book", 29, 72.4, 0.96, -43, 799, 3025, 74.1, 2.54),
+    ("MNQ Index Book B3", "Micro Nasdaq", "1m", "index-book", 43, 67.4, 1.79, 1182, 520, 5627, 75.1, 1.87),
+    ("MYM Index Book B3", "Micro Dow", "1m", "index-book", 32, 75.0, 1.79, 297, 208, 1600, 74.3, 1.94),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
 
@@ -297,6 +300,21 @@ FAMILIES = [
         results="",
         verdict="Exploratory, requires forward testing.",
         lesson="A close target and a far stop produce a high win rate by construction. Here a 77% win rate came with an average win of about $47 and an average loss of about $134, so the edge per trade is small. Always set the win rate against the size of the average loss and against simply buying every day.",
+    ),
+    dict(
+        slug="index-book", name="Index Book B3: three session rules on index micros", status="exploratory", group="Opening range and session",
+        markets="MES, MNQ, MYM", scope="1m charts · long only · 1 contract per rule · rules written down before the 2021 to 2025 test",
+        idea="Three fixed rules run together as one book. VWAP rebound: after a session that closed in its bottom quarter, buy the first 5-minute block between 10:00 and 10:55 New York that closes higher while still under VWAP, and exit at VWAP or 12:00. Gap-down rebound: when the prior day's RSI(5) is above 70 and the market opens 0.2 ATR or more under the prior close, buy the open and exit at 10:30. Afternoon momentum, Nasdaq only: when MNQ is up more than half an ATR from the open by 13:00 and the prior close is above the one before and above the 200-day average, buy and exit at 22:00 GMT+3. No stops.",
+        tested=[
+            "Each rule was written down and hashed before the 2021 to 2025 years were opened, with no parameter grid.",
+            "The three rules on each of four index micros; the book keeps seven market and rule pairs.",
+            "Fifteen later changes to add trades, raise the win rate or cut risk, each checked against held-back 2023 to 2025 data. None was kept.",
+            "Every trade opens and closes between 16:30 and 22:00 GMT+3.",
+            "The TradingView script was checked against the research replay: same trade count on MES and MNQ.",
+        ],
+        results="",
+        verdict="Exploratory, requires forward testing. A forward paper test started on 22 October 2026.",
+        lesson="A book of small rules can look smooth while one market does the work. Last year Nasdaq made most of the money and one MES trade without a stop lost $645, enough to turn that market negative for the year. Check each market on its own before trusting the total.",
     ),
     dict(
         slug="asian-range-breakout", name="Asian range breakout (gold)", status="exploratory", group="Opening range and session",
