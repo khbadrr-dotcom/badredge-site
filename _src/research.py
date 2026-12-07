@@ -290,7 +290,7 @@ FAMILIES = [
         tested=[
             "One fixed rule set, written down before the four-year test window was opened, with no grid search.",
             "The same rule on four index micros: Dow, S&amp;P 500, Nasdaq 100 and Russell 2000.",
-            "A frozen holiday and half-day calendar, built before any profit was computed.",
+            "A holiday and half-day calendar, set before any profit was computed.",
             "The script was checked trade by trade against an independent replica of the rules.",
             "Every-night entries compared with entries only after a weak close.",
         ],
