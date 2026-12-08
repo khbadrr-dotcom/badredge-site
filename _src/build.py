@@ -881,7 +881,7 @@ def home():
   </div>
 </section>
 """
-    return page("/", "Free prop-firm tools and TradingView indicators for futures traders",
+    return page("/", "Futures strategy research and free prop-firm tools",
                 "Free risk tools to plan the trading day, and an open record of how trading ideas get tested after costs. Built by a working futures trader.",
                 "/", body)
 
