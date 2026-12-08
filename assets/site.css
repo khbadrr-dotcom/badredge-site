@@ -748,6 +748,13 @@ table.picks tr.tot td { color: var(--text); font-weight: 600; background: var(--
 .viz figcaption > span { font-size: 13px; line-height: 1.5; color: var(--dim); }
 .viz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 16px; }
 .prose .viz { margin: 18px 0; }
+/* Strategy Lab: a heading above the overview numbers and above the family factsheet */
+.lab-h { margin: 0 0 16px; }
+.lab-h h2 { margin: 6px 0 0; }
+.lab-h p { margin: 8px 0 0; max-width: 640px; color: var(--muted); font-size: 15px; }
+.lab-h2 { margin-top: 56px; }
+.lab-h + .fm { margin-top: 0; }
+.fm-cap div span { margin-top: 0; }
 /* Strategy Lab family factsheet: one ruled row per family, equity line over a drawdown strip (assets/family-card.js) */
 .fm { margin: 18px 0 16px; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; }
 .fm-cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; padding: 20px 24px 16px; border-bottom: 1px solid var(--line-2); }
