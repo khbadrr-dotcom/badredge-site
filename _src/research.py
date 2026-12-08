@@ -7,6 +7,7 @@ Imported by build.py. Content rules (from Khaled, 2026-11-12):
 4. Publish rules, method and findings only. No raw market data (licence forbids redistribution).
 """
 
+import json
 import re
 
 import tracker
@@ -158,11 +159,11 @@ PK_JS = ("<script>(()=>{const w=document.querySelector('.pk-wrap');if(!w)return;
          "w.querySelectorAll('.pk-sort button').forEach(b=>b.onclick=()=>{w.querySelectorAll('.pk-sort button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});"
          "const k=b.dataset.k;[...r.children].sort((a,c)=>c.dataset[k]-a.dataset[k]).forEach(e=>r.appendChild(e))});"
          # Family card above the table: tap a family to show only its rows; tap again or "Show all" to clear.
-         "const fm=document.querySelectorAll('.fm-btn'),cap=w.querySelector('.pk-cap'),cap0=cap.textContent,clr=w.querySelector('.pk-clear'),tot=w.querySelector('.pk-tot');let cur='';"
+         "const fm=document.querySelectorAll('.fm-row'),cap=w.querySelector('.pk-cap'),cap0=cap.textContent,clr=w.querySelector('.pk-clear'),tot=w.querySelector('.pk-tot');let cur='';"
          "const show=f=>{cur=f;[...r.children].forEach(e=>e.hidden=!!f&&e.dataset.fam!==f);tot.hidden=!!f;clr.hidden=!f;"
          "fm.forEach(b=>{const on=b.dataset.fam===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});"
          "cap.textContent=f?'Showing '+[...fm].find(b=>b.dataset.fam===f).dataset.label+' only':cap0};"
-         "fm.forEach(b=>b.onclick=()=>{show(cur===b.dataset.fam?'':b.dataset.fam);if(cur)w.scrollIntoView({behavior:'smooth',block:'start'})});"
+         "fm.forEach(b=>{const go=e=>{if(e.target.closest('a'))return;show(cur===b.dataset.fam?'':b.dataset.fam)};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}});"
          "clr.onclick=()=>show('')})();</script>")
 
 
@@ -638,25 +639,69 @@ MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platin
              "Micro EUR/USD": "Euro", "Micro Dow": "Dow Jones", "Micro S&amp;P 500": "S&amp;P 500"}
 
 
+def _fam_series(strats):
+    """Daily in-sample equity and distance below the running high, thinned to about 110 points (trough kept)."""
+    d = _in_sample(strats)
+    eq = pk = 0.0
+    out = []
+    for x in d:
+        eq += x[1]; pk = max(pk, eq)
+        out.append([x[0], round(eq), round(eq - pk)])
+    n = len(out)
+    keep = set(range(0, n, max(1, n // 110))) | {n - 1, min(range(n), key=lambda i: out[i][2])}
+    return [out[i] for i in sorted(keep)], _stats(d)
+
+
+def _rank_dots(vals, v, better_high=True):
+    order = sorted(vals, reverse=better_high)
+    i = order.index(v)
+    return (f'<span class="fm-rk" aria-label="Rank {i + 1}">'
+            + "".join(f'<i class="on"></i>' if j == i else "<i></i>" for j in range(len(vals))) + "</span>")
+
+
 def family_card():
-    """One row per family, combined from the same trade files as the table. Each row filters the table below."""
+    """Factsheet by family: equity line over a drawdown strip, sortable metrics with rank dots, a combined row.
+    Combined from the same trade files as the table. Tapping a row filters the table below (PK_JS)."""
     fams = {}
-    for p in sorted(PICKS, key=lambda p: -p[7]):
+    for p in PICKS:
         fams.setdefault(p[3], []).append(p)
-    rows = []
+    rows, series = [], {}
     for sl, ps in fams.items():
-        t, w, pf, net, dd = _stats(_in_sample([_BY_NAME[p[0].replace("&amp;", "&")] for p in ps]))
-        mk = ", ".join(dict.fromkeys(MKT_SHORT.get(p[1], p[1]) for p in ps))
-        rows.append((net, sl, FAM_LABEL.get(sl, sl), mk, w, pf, dd))
-    rows.sort(key=lambda r: -r[0])
-    top = max(r[0] for r in rows) or 1
-    body = "".join(f'''<div class="fm-row"><button type="button" class="fm-btn" data-fam="{sl}" data-label="{lab}" aria-pressed="false">
-  <span class="fm-name"><b>{lab}</b><small>{mk}</small></span>
-  <span class="hb-track"><i class="hb-bar" style="width:{max(net, 0) / top * 100:.1f}%"></i></span>
-  <span class="fm-v"><em>{_usd(net)}</em>net</span><span class="fm-v"><em>{w:.1f}%</em>win rate</span><span class="fm-v fm-pf"><em>{pf:.2f}</em>PF &middot; DD ${dd:,}</span>
-</button><a class="fm-go" href="{family_url(sl)}" aria-label="How {lab} works">&rsaquo;</a></div>''' for net, sl, lab, mk, w, pf, dd in rows)
-    return f'''<figure class="viz fm"><figcaption><b>Results by family</b><span>{PICK_WINDOW} &middot; Exploratory &middot; requires forward testing. Tap a family to show only its strategies in the table below.</span></figcaption>
-  <div class="fm-body">{body}</div></figure>'''
+        sr, (t, w, pf, net, dd) = _fam_series([_BY_NAME[p[0].replace("&amp;", "&")] for p in ps])
+        mk = " &middot; ".join(dict.fromkeys(MKT_SHORT.get(p[1], p[1]) for p in ps))
+        rows.append(dict(sl=sl, lab=FAM_LABEL.get(sl, sl), mk=mk, t=t, w=w, pf=pf, net=net, dd=dd, ratio=round(net / dd, 1) if dd else 0))
+        series[sl] = sr
+    sr, (t, w, pf, net, dd) = _fam_series([_BY_NAME[p[0].replace("&amp;", "&")] for p in PICKS])
+    series["all"] = sr
+    rows.sort(key=lambda r: -r["net"])
+    col = lambda k: [r[k] for r in rows]
+
+    def cells(r, dots):
+        rk = (lambda k, hi=True: _rank_dots(col(k), r[k], hi)) if dots else (lambda k, hi=True: "")
+        return (f'<span class="fm-m"><small>Net</small><b>{_usd(r["net"])}</b>{rk("net")}</span>'
+                f'<span class="fm-m"><small>Max DD</small><b>&minus;${r["dd"]:,}</b>{rk("dd", False)}</span>'
+                f'<span class="fm-m"><small>Net / DD</small><b>{r["ratio"]:.1f}x</b>{rk("ratio")}</span>'
+                f'<span class="fm-m"><small>Win rate</small><b>{r["w"]:.1f}%</b>{rk("w")}</span>'
+                f'<span class="fm-m fm-x"><small>PF</small><b>{r["pf"]:.2f}</b>{rk("pf")}</span>'
+                f'<span class="fm-m fm-x"><small>Trades</small><b>{r["t"]:,}</b></span>')
+
+    body = "".join(f'''<div class="fm-row fm-grid" role="button" tabindex="0" aria-pressed="false" data-fam="{r["sl"]}" data-label="{r["lab"]}" data-name="{r["lab"]}" data-net="{r["net"]}" data-dd="{r["dd"]}" data-ratio="{r["ratio"]}" data-w="{r["w"]}" data-pf="{r["pf"]}" data-t="{r["t"]}">
+  <span class="fm-nm"><b>{r["lab"]}</b><small>{r["mk"]}</small><a href="{family_url(r["sl"])}">How it works</a><em class="fm-flt">Table below shows this family</em></span>
+  <span class="fm-cv" data-s="{r["sl"]}"><svg aria-hidden="true"></svg></span>{cells(r, True)}
+</div>''' for r in rows)
+    tot = dict(net=net, dd=dd, ratio=round(net / dd, 1), w=w, pf=pf, t=t)
+    head = "".join(f'<button type="button" data-k="{k}"{" aria-sort=\"descending\"" if k == "net" else ""}{f" class=\"{c}\"" if c else ""}>{lab}</button>'
+                   for k, lab, c in [("net", "Net after costs", ""), ("dd", "Max drawdown", ""), ("ratio", "Net / DD", ""),
+                                     ("w", "Win rate", ""), ("pf", "PF", "fm-x"), ("t", "Trades", "fm-x")])
+    return f'''<figure class="fm">
+  <figcaption class="fm-cap"><div><b>Results by family</b><span>{PICK_WINDOW}</span></div><span class="fm-tag">Exploratory &middot; requires forward testing</span></figcaption>
+  <div class="fm-head fm-grid"><button type="button" data-k="name" class="fm-l">Family</button><span class="fm-l">Equity and drawdown</span>{head}</div>
+  <div class="fm-rows">{body}</div>
+  <div class="fm-tot fm-grid"><span class="fm-nm"><b>All families together</b><small>One contract each, combined</small></span><span class="fm-cv" data-s="all"><svg aria-hidden="true"></svg></span>{cells(tot, False)}</div>
+  <p class="fm-key"><span><i class="k-eq"></i>Cumulative net after costs</span><span><i class="k-dd"></i>Below the previous high</span><span><i class="k-rk"></i>Rank among families, first on the left</span><span>Each curve has its own scale. Tap a family to filter the table below.</span></p>
+  <script type="application/json" id="fm-data">{json.dumps(series, separators=(",", ":"))}</script>
+</figure>
+<script src="/assets/family-card.js" defer></script>'''
 
 
 def picks_overview():
