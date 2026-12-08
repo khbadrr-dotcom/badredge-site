@@ -11,7 +11,7 @@ from build import NAV, THEME_BTN, ROOT, og_image
 
 CLIP_SECS = {"pass": 27, "payout": 27, "sizing": 28}   # length of assets/clips/<tool>.mp4, from _src/clips/record.js
 TOOLS = {"pass": "", "payout": "", "sizing": " be-bar--inset"}   # sizing pads <body>, so its bar bleeds out to the edges
-FONTS = "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap"
 MENU_JS = ("<script>(function(){var b=document.querySelector('.be-menu'),n=document.getElementById('be-nav');"
            "if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');"
            "b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});})();</script>")

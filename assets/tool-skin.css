@@ -1,13 +1,13 @@
 /* Badr Edge chrome for the standalone simulators. Loaded only on /tools/<name>/ pages. */
 /* ==========================================================================
-   Simulators: re-skin in the house palette and type (Manrope + IBM Plex Mono,
+   Simulators: re-skin in the house palette and type (Geist + Geist Mono,
    the same as the main site). Their own logic and layout stay untouched.
    The header block is written by _src/tool_bar.py from the site's NAV.
    ========================================================================== */
 .be-bar {
   position: sticky; top: 0; z-index: 40;
   background: rgba(7, 8, 10, .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, .075); font: 500 13.5px/1.2 "Manrope", system-ui, sans-serif;
+  border-bottom: 1px solid rgba(255, 255, 255, .075); font: 500 13.5px/1.2 "Geist", system-ui, sans-serif;
 }
 .be-bar--inset { margin: -24px calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 24px calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
 .be-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; max-width: 1320px; margin: 0 auto;
@@ -32,8 +32,8 @@
 .be-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #4fb8a0; box-shadow: 0 0 6px rgba(79, 184, 160, .7); }
 .be-nav .nav-lock { width: 13px; height: 13px; flex: none; margin-right: -2px; fill: none; stroke: #8f939b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 .be-nav .nav-lock rect { fill: rgba(143, 147, 155, .18); }
-.be-nav .nav-soon { margin-left: 2px; padding: 2px 4px; border-radius: 3px; font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #8f939b; background: rgba(143, 147, 155, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); white-space: nowrap; }
-.be-menu { display: none; height: 34px; place-items: center; padding: 0 12px; cursor: pointer; font: 500 13px/1 "Manrope", system-ui, sans-serif; color: #ece8df; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .13); background: transparent; }
+.be-nav .nav-soon { margin-left: 2px; padding: 2px 4px; border-radius: 3px; font: 500 12px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #8f939b; background: rgba(143, 147, 155, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); white-space: nowrap; }
+.be-menu { display: none; height: 34px; place-items: center; padding: 0 12px; cursor: pointer; font: 500 13px/1 "Geist", system-ui, sans-serif; color: #ece8df; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .13); background: transparent; }
 @media (min-width: 1081px) { .be-actions { order: 3; } }
 @media (max-width: 1080px) {
   .be-menu { display: grid; }
@@ -46,16 +46,16 @@
 }
 @media (max-width: 400px) { .be-bar .be-brand { letter-spacing: .24em; font-size: 13px; } }
 .be-mini-foot { max-width: 1320px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-left, 0px)) 36px; border-top: 1px solid rgba(255, 255, 255, .075);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 400 12px/1.6 "Manrope", system-ui, sans-serif; color: #5e636c; }
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font: 400 12px/1.6 "Geist", system-ui, sans-serif; color: #5e636c; }
 .be-mini-foot a { color: #8f939b; text-decoration: none; } .be-mini-foot a:hover { color: #f3deb0; }
 html.be-tool[data-theme="dark"]:root {
   --bg: #07080a; --surface: #0f1013; --sunken: #0b0c0f; --sunk: #0b0c0f;
   --ink: #ece8df; --muted: #8f939b; --line: #1f2228;
   --accent: #d9b46c; --accent-soft: rgba(217, 180, 108, .13);
   --gold: #d9b46c; --gold-line: #c9a35c; --gold-soft: rgba(217, 180, 108, .14);
-  --font-display: "Manrope", system-ui, sans-serif; --font-body: "Manrope", system-ui, sans-serif;
-  --f-display: "Manrope", system-ui, sans-serif; --f-body: "Manrope", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Geist", system-ui, sans-serif; --font-body: "Geist", system-ui, sans-serif;
+  --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 html.be-tool[data-theme="dark"] body { background: #07080a; }
 
@@ -77,9 +77,9 @@ html.be-tool[data-theme="light"]:root {
   --ink: #16130e; --muted: #5d5850; --line: #e2dbcd;
   --accent: #7a5a17; --accent-soft: rgba(176, 134, 58, .14);
   --gold: #7a5a17; --gold-line: #a8823a; --gold-soft: rgba(176, 134, 58, .15);
-  --font-display: "Manrope", system-ui, sans-serif; --font-body: "Manrope", system-ui, sans-serif;
-  --f-display: "Manrope", system-ui, sans-serif; --f-body: "Manrope", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Geist", system-ui, sans-serif; --font-body: "Geist", system-ui, sans-serif;
+  --f-display: "Geist", system-ui, sans-serif; --f-body: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --f-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 html.be-tool[data-theme="light"] body { background: #f7f4ee; }
@@ -137,5 +137,5 @@ html.be-tool[data-theme="dark"] .today button { color: #ece8df; border-color: rg
 dialog.be-clip { width: min(960px, calc(100vw - 24px)); padding: 0; border: 1px solid rgba(217, 180, 108, .4); border-radius: 16px; background: #07080a; color: #c4c6cb; overflow: hidden; }
 dialog.be-clip::backdrop { background: rgba(0, 0, 0, .72); }
 dialog.be-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #07080a; }
-.be-clip-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font: 500 13px/1.3 Manrope, system-ui, sans-serif; }
+.be-clip-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font: 500 13px/1.3 "Geist", system-ui, sans-serif; }
 .be-clip-foot .pdfx-btn { background: transparent; color: #ece8df; border-color: rgba(255, 255, 255, .22); }
