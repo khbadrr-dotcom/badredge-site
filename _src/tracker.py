@@ -6,6 +6,13 @@ from datetime import date
 ARCHIVED = {"MNQ ORB v4", "MES Index Book B3"}
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "tracker.json")))
 DATA["strategies"] = [s for s in DATA["strategies"] if s["name"] not in ARCHIVED]
+# Display names. tracker.json and the Saturday update keep the original names as keys; only the site shows the new ones.
+RENAME = {"ORB v4": "ORB Two-Window", "ORB Pro Max": "ORB Imbalance"}
+SLUGS = {"orb-v4": "orb-two-window", "orb-pro-max": "orb-imbalance"}  # old family slug -> page address now
+for _s in DATA["strategies"]:
+    _s["slug"] = SLUGS.get(_s["slug"], _s["slug"])
+    for _old, _new in RENAME.items():
+        _s["name"] = _s["name"].replace(_old, _new)
 STRATS = DATA["strategies"]
 
 

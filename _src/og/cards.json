@@ -112,16 +112,16 @@
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
-  "file": "research-families-orb-pro-max.jpg",
-  "h": "Opening range breakout:",
-  "g": "Pro Max",
+  "file": "research-families-orb-imbalance.jpg",
+  "h": "Opening range:",
+  "g": "Imbalance",
   "e": "Research family",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
-  "file": "research-backtested-orb-pro-max.jpg",
-  "h": "Opening range breakout:",
-  "g": "Pro Max",
+  "file": "research-backtested-orb-imbalance.jpg",
+  "h": "Opening range:",
+  "g": "Imbalance",
   "e": "Strategy Lab · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
@@ -140,16 +140,16 @@
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
-  "file": "research-families-orb-v4.jpg",
+  "file": "research-families-orb-two-window.jpg",
   "h": "Opening range:",
-  "g": "two-window v4",
+  "g": "Two-Window",
   "e": "Research family",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
-  "file": "research-backtested-orb-v4.jpg",
+  "file": "research-backtested-orb-two-window.jpg",
   "h": "Opening range:",
-  "g": "two-window v4",
+  "g": "Two-Window",
   "e": "Strategy Lab · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
