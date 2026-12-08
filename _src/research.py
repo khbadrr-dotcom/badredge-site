@@ -694,7 +694,7 @@ def family_card():
                    for k, lab, c in [("net", "Net after costs", ""), ("dd", "Max drawdown", ""), ("ratio", "Net / DD", ""),
                                      ("w", "Win rate", ""), ("pf", "PF", "fm-x"), ("t", "Trades", "fm-x")])
     return f'''<figure class="fm">
-  <figcaption class="fm-cap"><div><b>Results by family</b><span>{PICK_WINDOW}</span></div><span class="fm-tag">Exploratory &middot; requires forward testing</span></figcaption>
+  <figcaption class="fm-cap"><div><span>{PICK_WINDOW}</span></div><span class="fm-tag">Exploratory &middot; requires forward testing</span></figcaption>
   <div class="fm-head fm-grid"><button type="button" data-k="name" class="fm-l">Family</button><span class="fm-l">Equity and drawdown</span>{head}</div>
   <div class="fm-rows">{body}</div>
   <div class="fm-tot fm-grid"><span class="fm-nm"><b>All families together</b><small>One contract each, combined</small></span><span class="fm-cv" data-s="all"><svg aria-hidden="true"></svg></span>{cells(tot, False)}</div>
@@ -709,12 +709,14 @@ def picks_overview():
     href = lambda p: f"/research/backtested/{p[3]}/"
     nd = sorted(PICKS, key=lambda p: -p[7])
     return f"""
+  <div class="lab-h"><span class="eyebrow">Overview</span><h2>Last year, <span class="gold">all strategies combined.</span></h2></div>
   <div class="stats reveal">
     <div><b>{len({p[1] for p in PICKS})}</b><span>futures markets with last year's results</span></div>
     <div><b>{t[0]:,}</b><span>trades across all of them, last year</span></div>
     <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
     <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
   </div>
+  <div class="lab-h lab-h2"><span class="eyebrow">Breakdown</span><h2>Results <span class="gold">by family.</span></h2><p>The same year split by approach. Tap a family to see only its strategies in the table further down.</p></div>
   {family_card()}
   {paired([(p[0], p[7], p[8], href(p)) for p in nd], "Net result against the worst drawdown", PICK_WINDOW, "Net after costs", "Max drawdown")}
   <p class="note">Charts and table show the same in-sample numbers. Every strategy requires forward testing on new data before any real-money use.</p>
