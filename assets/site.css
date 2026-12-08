@@ -1,7 +1,7 @@
 /* ===================================================================
    Badr Edge · design system v2 ("terminal ledger")
    Ink-teal canvas, one working accent (market teal) and one brand metal
-   (brass), set in Manrope (tracked caps for the wordmark) and IBM Plex Mono for data.
+   (brass), set in Geist (tracked caps for the wordmark) and Geist Mono for data.
    Hairlines over shadows, small radii, no glow, no decorative motion.
    Dark is the default; html[data-theme="light"] swaps the tokens only.
    ========================================================================== */
@@ -48,8 +48,8 @@
   --r-lg: 16px;
   --radius: var(--r-lg);
   --max: 1200px;
-  --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 html[data-theme="light"] {
