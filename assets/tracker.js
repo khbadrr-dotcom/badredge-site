@@ -145,11 +145,16 @@
     let seen = false;
     function render(k, animate) {
       const sel = k === '*' ? pool : pool.filter(s => keyOf(s) === k);
-      const days = combine(sel), ins = days.filter(d => d[0] < FZ);
+      const days = combine(sel);
       const box = sec.querySelector('.trk-chart'), cw = Math.max(300, box.clientWidth || 900);
       box.innerHTML = chart(days, cw, cw < 600 ? Math.round(cw * .62) : 250, sel.length === 1 ? (sel[0].fz || FZ) : FZ);
       sec.querySelector('.trk-sel').textContent = sel.length === 1 ? sel[0].name : (k === '*' ? 'All combined' : `${nameOf(k)}, combined`);
-      setRow(sec.querySelector('.isk'), stats(ins), animate);
+      setRow(sec.querySelector('.isk'), stats(days), animate);
+      const fw = combine(sel.map(s => ({ ...s, days: s.days.filter(x => x[0] >= ((s.fz || FZ) > FZ ? s.fz : FZ)) }))), fe = sec.querySelector('.trk-fwd');
+      if (fe) {
+        const f = stats(fw);
+        fe.innerHTML = fw.length ? `Forward part, from ${FZ.slice(8, 10).replace(/^0/, '')} ${MON[+FZ.slice(5, 7) - 1]} ${FZ.slice(0, 4)} on unchanged settings: <b class="${f.net > 0 ? 'up' : 'dn'}">${usd(f.net)}</b> over ${f.tr} trades, ${f.g} green and ${f.r} red days.` : 'No forward days yet for this selection.';
+      }
       cal.set(days);
     }
     const cal = calendar(sec.querySelector('.cal'));
