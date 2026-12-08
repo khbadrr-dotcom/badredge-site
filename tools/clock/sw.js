@@ -1,5 +1,5 @@
 // Keeps the clock working offline. Network first, so a new version or calendar is picked up on the next open.
-const C = 'be-clock-v3';
+const C = 'be-clock-v4';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/tools/clock/app/', '/tools/clock/calendar.json'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('be-clock-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
