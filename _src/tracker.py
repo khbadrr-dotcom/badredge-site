@@ -1,6 +1,6 @@
 """Results tracker: equity curve, drawdown and day stats from derived daily results (see make_tracker_data.py)."""
 import json, os
-from datetime import date
+from datetime import date, timedelta
 
 # Archived strategies stay in tracker.json (the weekly update keeps appending to them) but are not shown on the site.
 ARCHIVED = {"MNQ ORB v4", "MES Index Book B3"}
@@ -36,6 +36,18 @@ def _late(ss):
     return "".join(f" {s['name']} starts on {_d(s['days'][0][0])} because only a shorter trade list was available." for s in late)
 
 
+def _tuned(ss):
+    """Strategies whose settings were picked on data after the freeze: their rows stay in-sample until their own date."""
+    t = [s for s in ss if s.get("fz", DATA["freeze"]) > DATA["freeze"]]
+    if not t:
+        return ""
+    names = ", ".join(s["name"] for s in t)
+    last = _d((date.fromisoformat(max(s["fz"] for s in t)) - timedelta(days=1)).isoformat())
+    one = len(t) == 1
+    return (f" {names} {'was' if one else 'were'} added later, with settings picked on data through {last}, "
+            f"so {'its' if one else 'their'} days up to then are in-sample and carry no teal dot.")
+
+
 def _k(label, key):
     return f'<div><dt>{label}</dt><dd data-s="{key}">–</dd></div>'
 
@@ -66,15 +78,17 @@ def card(family=None):
     <div class="trk-chart" aria-label="Equity curve with drawdown underneath"></div>
     <div class="sec-t">In-sample · {IN_WIN} · <span class="trk-sel"></span></div>
     <dl class="k row isk">{_k('Net after costs','net')}{_k('Max drawdown','dd')}{_k('Profit factor','pf')}{_k('Win rate','wr')}{_k('Trades','tr')}{_k('Green days','g')}{_k('Red days','r')}{_k('Longest green streak','mg')}{_k('Longest red streak','mr')}</dl>
-    <div class="cal" aria-label="Daily results calendar">
-      <div class="cal-head">
-        <div><div class="sec-t">Daily results · hypothetical, after costs</div><b class="cal-m"></b><span class="cal-sum"></span></div>
-        <div class="cal-nav"><button type="button" class="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" class="cal-next" aria-label="Next month">&rsaquo;</button></div>
+    <p class="foot-note">Hypothetical results for one contract per strategy, after fees and one tick of slippage on each side. The in-sample period falls inside the year the settings were picked on, so it is flattered by that search. Drawdown is measured on daily closes. {_late(ss)}{_tuned(ss)} Not financial advice and not a signal.</p>
+  </div>
+  <div class="trk-card trk-calc">
+      <div class="cal" aria-label="Daily results calendar">
+        <div class="cal-head">
+          <div><div class="sec-t">Daily results · hypothetical, after costs</div><b class="cal-m"></b><span class="cal-sum"></span></div>
+          <div class="cal-nav"><button type="button" class="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" class="cal-next" aria-label="Next month">&rsaquo;</button></div>
+        </div>
+        <div class="cal-grid" role="grid"></div>
+        <p class="cal-tip" aria-live="polite">Tap a day for its trades. The last column is the week&rsquo;s total. A teal dot marks forward data on unchanged settings.</p>
       </div>
-      <div class="cal-grid" role="grid"></div>
-      <p class="cal-tip" aria-live="polite">Tap a day for its trades. A teal dot marks forward data on unchanged settings.</p>
-    </div>
-    <p class="foot-note">Hypothetical results for one contract per strategy, after fees and one tick of slippage on each side. The in-sample period falls inside the year the settings were picked on, so it is flattered by that search. Drawdown is measured on daily closes. {_late(ss)} Not financial advice and not a signal.</p>
   </div>
 </section>"""
 
@@ -90,7 +104,10 @@ def two_ways(indicators=None, tools_art=""):
     D = DATA
     day = defaultdict(float)
     for s in D["strategies"]:
-        for x in s["days"]: day[x[0]] += x[1]
+        for x in s["days"]:
+            if D["freeze"] <= x[0] < s.get("fz", D["freeze"]):
+                continue  # tuned on these days: not forward data, so kept off the teal line
+            day[x[0]] += x[1]
     ks = sorted(day); eq = [0]
     for k in ks: eq.append(eq[-1] + day[k])
     nIn = sum(1 for k in ks if k < D["freeze"])
