@@ -36,6 +36,7 @@ const SETTINGS = {
   initialBalanceMinutes: 60,    // initial balance = first 60 minutes after the open
   theme: 'auto',                // 'auto' follows the device; or 'dark' / 'light'
   moon: 'mark',                 // 'mark' = moon with the wordmark; 'ring' = moon alone with a seconds ring
+  icon: '/assets/clock/icon-192.png',                     // picture for system notifications
   calendarFeed: '/tools/clock/calendar.json',             // optional https address of calendar.json; empty = use the copy built into this file
   sessions: [
     { name: 'Tokyo',    zone: 'Asia/Tokyo',       open: '09:00', close: '15:30' },
@@ -52,6 +53,8 @@ const SETTINGS = {
 if (SETTINGS.clockZone === 'auto') SETTINGS.clockZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 /* US releases and market holidays. Same list the website keeps in _src/calendar.json. */
 let CAL = {{CAL}};
+/* Median one-hour range by New York hour, last 12 months. Same data as the website's typical move row. */
+const TM = {{TM}};
 /* =========================================================== */
 </script>
 <style>
@@ -172,66 +175,65 @@ let CAL = {{CAL}};
 
   /* ---------- wide strip: the window is much wider than it is tall ---------- */
   .short{display:none}
-  @media (min-aspect-ratio:5/1){
-    .row{width:100vw;height:100vh;padding:6vh 1vw;gap:.8vw;align-items:stretch;flex-wrap:nowrap}
-    .tile{width:auto;height:auto;flex:1 1 0;border-radius:13cqh}
-    #session{flex-grow:1.9}
-    .news{flex-grow:1.15;height:auto;border-radius:13cqh}
-    .pad{padding:0 9cqh}
-    .long{display:none}.short{display:inline}
-    .cap{font-size:min(10.5cqh,3.4cqw)}
-    .soft{font-size:min(12cqh,3.6cqw)}
-
-    #clock .pad{flex-direction:row;align-items:center;justify-content:center;gap:8cqh;padding:0 8cqh}
-    .brand{position:static;transform:none!important}
-    .wm{display:none}
-    .moonwrap,body.moon-ring .moonwrap{width:24cqh;height:24cqh}
-    .time{font-size:min(66cqh,19cqw)}
-    .mid{display:contents}
-    #clock .side{display:flex;flex-direction:column;align-items:flex-start;gap:7cqh}
-    .sec{font-size:min(20cqh,6cqw)}
-
-    #session .pad{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;padding:0 8cqh;
+  /* strip layout */
+    html.strip .row{width:100vw;height:var(--strip-h,100vh);padding:calc(var(--strip-h,100vh)*.06) 1vw;gap:.8vw;align-items:stretch;flex-wrap:nowrap}
+    html.strip .tile{width:auto;height:auto;flex:1 1 0;border-radius:13cqh}
+    html.strip #session{flex-grow:1.9}
+    html.strip .news{flex-grow:1.15;height:auto;border-radius:13cqh}
+    html.strip .pad{padding:0 9cqh}
+    html.strip .long{display:none}
+    html.strip .short{display:inline}
+    html.strip .cap{font-size:min(10.5cqh,3.4cqw)}
+    html.strip .soft{font-size:min(12cqh,3.6cqw)}
+    html.strip #clock .pad{flex-direction:row;align-items:center;justify-content:center;gap:8cqh;padding:0 8cqh}
+    html.strip .brand{position:static;transform:none!important}
+    html.strip .wm{display:none}
+    html.strip .moonwrap,html.strip body.moon-ring .moonwrap{width:24cqh;height:24cqh}
+    html.strip .time{font-size:min(66cqh,19cqw)}
+    html.strip .mid{display:contents}
+    html.strip #clock .side{display:flex;flex-direction:column;align-items:flex-start;gap:7cqh}
+    html.strip .sec{font-size:min(20cqh,6cqw)}
+    html.strip #session .pad{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;padding:0 8cqh;
       justify-content:space-between;align-content:center;column-gap:min(5cqh,1cqw);row-gap:5cqh}
-    #session .pad > div:nth-child(1){grid-column:1;grid-row:1}
-    #session .pad > div:nth-child(2){display:contents}
-    #sstate{font-size:min(10.5cqh,2.2cqw)}
-    .sname{font-size:min(27cqh,5.4cqw);white-space:nowrap;margin-top:3cqh}
-    #then{grid-column:1;grid-row:2;font-size:min(11.5cqh,2.4cqw)}
-    .ev{grid-row:1/3;flex-direction:column;align-items:flex-start;justify-content:center;gap:4cqh;
+    html.strip #session .pad > div:nth-child(1){grid-column:1;grid-row:1}
+    html.strip #session .pad > div:nth-child(2){display:contents}
+    html.strip #sstate{font-size:min(10.5cqh,2.2cqw)}
+    html.strip .sname{font-size:min(27cqh,5.4cqw);white-space:nowrap;margin-top:3cqh}
+    html.strip #then{grid-column:1;grid-row:2;font-size:min(11.5cqh,2.4cqw)}
+    html.strip .ev{grid-row:1/3;flex-direction:column;align-items:flex-start;justify-content:center;gap:4cqh;
       padding-left:min(6cqh,1.2cqw);border-left:1px solid var(--line-2)}
-    .ev + .ev{margin-top:0;padding-top:0;border-top:0}
-    #ibRow{grid-column:2}
-    #openRow{grid-column:3}
-    .ev .k{font-size:min(9.5cqh,2cqw);white-space:nowrap}
-    .ev .t{font-size:min(17cqh,3.4cqw);margin-top:3cqh}
-    .ev .c{font-size:min(15cqh,3cqw);text-align:left}
-    .ev .c small{display:inline;font-size:min(11cqh,2.2cqw);margin:0 0 0 .5em}
-
-    #candles .pad{flex-direction:row;align-items:center;padding:0 7cqh;gap:3cqh}
-    .cgrid{align-items:center;justify-content:space-evenly;height:100%}
-    .candle{width:auto;display:grid;grid-template-columns:auto auto;grid-template-rows:auto 1fr;
+    html.strip .ev + .ev{margin-top:0;padding-top:0;border-top:0}
+    html.strip #ibRow{grid-column:2}
+    html.strip #openRow{grid-column:3}
+    html.strip .ev .k{font-size:min(9.5cqh,2cqw);white-space:nowrap}
+    html.strip .ev .t{font-size:min(17cqh,3.4cqw);margin-top:3cqh}
+    html.strip .ev .c{font-size:min(15cqh,3cqw);text-align:left}
+    html.strip .ev .c small{display:inline;font-size:min(11cqh,2.2cqw);margin:0 0 0 .5em}
+    html.strip #candles .pad{flex-direction:row;align-items:center;padding:0 7cqh;gap:3cqh}
+    html.strip .cgrid{align-items:center;justify-content:space-evenly;height:100%}
+    html.strip .candle{width:auto;display:grid;grid-template-columns:auto auto;grid-template-rows:auto 1fr;
       column-gap:6cqh;align-items:center;height:80cqh}
-    .tf{grid-column:1;grid-row:1;font-size:min(11cqh,3.6cqw);margin-bottom:3cqh;text-align:center}
-    .stick{grid-column:1;grid-row:2;width:16cqh;height:100%}
-    .wick{width:1cqh;margin-left:-.5cqh}
-    .body{width:11cqh;margin-left:-5.5cqh;top:9%;bottom:9%;border-radius:1.8cqh;box-shadow:inset 0 0 0 .9cqh rgba(236,232,223,.72)}
-    .closed .body{box-shadow:inset 0 0 0 .9cqh rgba(236,232,223,.3)}
-    .left{grid-column:2;grid-row:1/3;font-size:min(34cqh,10.5cqw);margin-top:0}
-    .closed .left{font-size:min(17cqh,5.5cqw)}
-    .left small{font-size:min(12cqh,3.8cqw)}
-    .preset{margin:0;font-size:min(7.5cqh,2.4cqw);padding:1.2cqh 3cqh;position:absolute;right:6cqh;bottom:6cqh;border:0}
+    html.strip .tf{grid-column:1;grid-row:1;font-size:min(11cqh,3.6cqw);margin-bottom:3cqh;text-align:center}
+    html.strip .stick{grid-column:1;grid-row:2;width:16cqh;height:100%}
+    html.strip .wick{width:1cqh;margin-left:-.5cqh}
+    html.strip .body{width:11cqh;margin-left:-5.5cqh;top:9%;bottom:9%;border-radius:1.8cqh;box-shadow:inset 0 0 0 .9cqh rgba(236,232,223,.72)}
+    html.strip .closed .body{box-shadow:inset 0 0 0 .9cqh rgba(236,232,223,.3)}
+    html.strip .left{grid-column:2;grid-row:1/3;font-size:min(34cqh,10.5cqw);margin-top:0}
+    html.strip .closed .left{font-size:min(17cqh,5.5cqw)}
+    html.strip .left small{font-size:min(12cqh,3.8cqw)}
+    html.strip .preset{margin:0;font-size:min(7.5cqh,2.4cqw);padding:1.2cqh 3cqh;position:absolute;right:6cqh;bottom:6cqh;border:0}
+    html.strip .news .pad{flex-direction:column;align-items:flex-start;justify-content:center;gap:5cqh;padding:0 9cqh}
+    html.strip .news .sep,html.strip .nmeta{display:none}
+    html.strip .news .cap{font-size:min(10.5cqh,3cqw)}
+    html.strip .nname{font-size:min(19cqh,6.2cqw);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    html.strip .nt{font-size:min(17cqh,5.4cqw)}
+    html.strip .nc{font-size:min(17cqh,5.4cqw);min-width:0;text-align:left;margin-left:0!important}
+    html.strip .nrow{display:flex;gap:5cqh;align-items:baseline}
 
-    .news .pad{flex-direction:column;align-items:flex-start;justify-content:center;gap:5cqh;padding:0 9cqh}
-    .news .sep,.nmeta{display:none}
-    .news .cap{font-size:min(10.5cqh,3cqw)}
-    .nname{font-size:min(19cqh,6.2cqw);max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    .nt{font-size:min(17cqh,5.4cqw)}
-    .nc{font-size:min(17cqh,5.4cqw);min-width:0;text-align:left;margin-left:0!important}
-    .nrow{display:flex;gap:5cqh;align-items:baseline}
-  }
   .nrow{display:contents}
-  @media (min-aspect-ratio:5/1){.nrow{display:flex}}
+  /* strip layout */
+    html.strip .nrow{display:flex}
+
 
   /* ===== glass finish, light and dark themes, sans numerals ===== */
   :root{--num:var(--sans);--muted:#a4a8b0;--dim:#8a8f98;
@@ -266,32 +268,108 @@ let CAL = {{CAL}};
   .fill{background:var(--fill)}
   .closed .body{box-shadow:inset 0 0 0 .5cqw var(--candle-line);opacity:.45}
   .nc{color:var(--text-2)}
-  @media (min-aspect-ratio:5/1){
-    #clock{flex-grow:1.2}#session{flex-grow:2.25}#candles{flex-grow:1.1}.news{flex-grow:1.2}
-    .tile{border-radius:15cqh}
-    .time{font-size:min(64cqh,19.5cqw)}
-    #clock .pad{gap:6cqh;padding:0 7cqh}
-    .moonwrap,body.moon-ring .moonwrap{width:min(30cqh,12.5cqw);height:min(30cqh,12.5cqw)}
-    .sec{font-size:min(21cqh,6.2cqw)}
-    .soft{font-size:min(13.5cqh,4cqw)}
-    .cap{font-size:min(11.5cqh,3.6cqw)}
-    #sstate{font-size:min(11.5cqh,2.3cqw)}
-    .sname{font-size:min(31cqh,6cqw)}
-    #then{font-size:min(13.5cqh,2.6cqw)}
-    .ev .k{font-size:min(10.5cqh,2.05cqw)}
-    .ev .t{font-size:min(21cqh,4.1cqw)}
-    .ev .c{font-size:min(18cqh,3.5cqw)}
-    .ev .c small{font-size:min(13cqh,2.5cqw)}
-    .tf{font-size:min(12cqh,4.2cqw)}
-    .left{font-size:min(40cqh,13.5cqw)}
-    .left small{font-size:min(13.5cqh,4.6cqw)}
-    .preset{font-size:min(8.5cqh,3cqw)}
-    .body{box-shadow:inset 0 0 0 .9cqh var(--candle-line)}
-    .closed .body{box-shadow:inset 0 0 0 .9cqh var(--candle-line)}
-    .news .cap{font-size:min(11.5cqh,3.7cqw)}
-    .nname{font-size:min(21cqh,6.8cqw)}
-    .nt,.nc{font-size:min(19cqh,6.2cqw)}
-  }
+  /* strip layout */
+    html.strip #clock{flex-grow:1.2}
+    html.strip #session{flex-grow:2.25}
+    html.strip #candles{flex-grow:1.1}
+    html.strip .news{flex-grow:1.2}
+    html.strip .tile{border-radius:15cqh}
+    html.strip .time{font-size:min(64cqh,19.5cqw)}
+    html.strip #clock .pad{gap:6cqh;padding:0 7cqh}
+    html.strip .moonwrap,html.strip body.moon-ring .moonwrap{width:min(30cqh,12.5cqw);height:min(30cqh,12.5cqw)}
+    html.strip .sec{font-size:min(21cqh,6.2cqw)}
+    html.strip .soft{font-size:min(13.5cqh,4cqw)}
+    html.strip .cap{font-size:min(11.5cqh,3.6cqw)}
+    html.strip #sstate{font-size:min(11.5cqh,2.3cqw)}
+    html.strip .sname{font-size:min(31cqh,6cqw)}
+    html.strip #then{font-size:min(13.5cqh,2.6cqw)}
+    html.strip .ev .k{font-size:min(10.5cqh,2.05cqw)}
+    html.strip .ev .t{font-size:min(21cqh,4.1cqw)}
+    html.strip .ev .c{font-size:min(18cqh,3.5cqw)}
+    html.strip .ev .c small{font-size:min(13cqh,2.5cqw)}
+    html.strip .tf{font-size:min(12cqh,4.2cqw)}
+    html.strip .left{font-size:min(40cqh,13.5cqw)}
+    html.strip .left small{font-size:min(13.5cqh,4.6cqw)}
+    html.strip .preset{font-size:min(8.5cqh,3cqw)}
+    html.strip .body{box-shadow:inset 0 0 0 .9cqh var(--candle-line)}
+    html.strip .closed .body{box-shadow:inset 0 0 0 .9cqh var(--candle-line)}
+    html.strip .news .cap{font-size:min(11.5cqh,3.7cqw)}
+    html.strip .nname{font-size:min(21cqh,6.8cqw)}
+    html.strip .nt,html.strip .nc{font-size:min(19cqh,6.2cqw)}
+
+
+  /* ===== additions: controls, sheets, typical move, alerts ===== */
+  :root{--tint-strong:rgba(15,16,19,.93)}
+  html[data-theme="light"]{--tint-strong:rgba(255,253,249,.96)}
+  html.strip body{align-items:flex-start}
+  .typ{display:block;font-family:var(--sans);font-style:normal;font-size:3.7cqw;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:2cqw;white-space:nowrap;text-align:center}
+  .typ b{font-weight:600;color:var(--text)}
+  .candle .typ{display:none}
+  .typline{align-self:center;margin-top:2.6cqw}
+  .typline:empty{display:none}
+  .typline .typ{margin:0}
+  #news{cursor:pointer}
+  .ctl{position:absolute;top:5.5cqw;right:5.5cqw;display:flex;gap:2.5cqw;opacity:0;transition:opacity .2s;z-index:2}
+  body:hover .ctl,body.sheet-open .ctl,.ctl:focus-within{opacity:1}
+  @media (hover:none){.ctl{opacity:1}}
+  .ctl button{background:none;border:0;padding:0;cursor:pointer;color:var(--muted);width:5.6cqw;height:5.6cqw;display:block}
+  .ctl button:hover{color:var(--text)}
+  .ctl button.on{color:var(--gold)}
+  .ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+  .ctl svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .sheet{position:fixed;z-index:10;color:var(--text);font-size:13px;line-height:1.2;cursor:default;
+    background:linear-gradient(158deg,var(--sheen-a) 0%,var(--sheen-b) 36%,transparent 68%),var(--tint-strong);
+    box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 0 var(--edge-top),0 18px 40px rgba(0,0,0,.4);
+    -webkit-backdrop-filter:blur(30px) saturate(175%);backdrop-filter:blur(30px) saturate(175%);
+    border-radius:16px;padding:14px 20px;overflow:auto}
+  .sheet.card{left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,94vw);max-height:94vh}
+  .sheet.drop{right:1vw;top:calc(var(--strip-h) + 2px);width:min(560px,98vw);max-height:calc(100vh - var(--strip-h) - 10px)}
+  .sheet.over{inset:6vh 1vw;border-radius:min(15vh,22px);display:flex;flex-flow:column wrap;align-content:flex-start;justify-content:center;gap:4px 34px;padding:8px 64px 8px 22px;overflow-x:auto;overflow-y:hidden}
+  .scap{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-height:24px;display:flex;align-items:center;white-space:nowrap}
+  .sheet:not(.over) .scap + .srow,.sheet:not(.over) .scap + .wrow{margin-top:4px}
+  .sheet:not(.over) .wgrp + .wgrp{margin-top:12px}
+  .sheet.over.week{flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:44px}
+  .sheet.over .wgrp{min-width:400px}
+  .srow{display:flex;align-items:center;gap:12px;min-height:34px;white-space:nowrap}
+  .sheet.over .srow{min-height:30px}
+  .srow .k{width:96px;flex:none;color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid var(--edge);border-radius:99px;padding:2px;gap:2px}
+  .seg button,.chk button,.sheet .x,.sheet select{font:inherit;color:var(--text-2);background:none;border:0;cursor:pointer}
+  .seg button{padding:4px 11px;border-radius:99px}
+  .seg button.on{background:var(--text);color:var(--bg);font-weight:600}
+  .chk{display:inline-flex;gap:14px;flex-wrap:wrap}
+  .sheet.over .chk{flex-wrap:nowrap}
+  .chk button{display:inline-flex;align-items:center;gap:7px;padding:3px 0;color:var(--muted)}
+  .chk button::before{content:"";width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-3);flex:none}
+  .chk button.on{color:var(--text)}
+  .chk button.on::before{background:var(--live) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.3l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:none}
+  .sheet select{border:1px solid var(--edge);border-radius:99px;padding:5px 10px;max-width:230px;background:transparent;color:var(--text)}
+  .sheet select option{color:#16130e;background:#fff}
+  .sheet button:focus-visible,.sheet select:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .sheet .x{position:absolute;top:10px;right:14px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sheet .x:hover{color:var(--text)}
+  .wrow{display:flex;align-items:center;gap:14px;min-height:30px;white-space:nowrap;border-top:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+  .sheet.over .wrow{min-height:26px;border-top:0}
+  .wrow .wd{width:84px;color:var(--muted);flex:none}
+  .wrow .wt{width:70px;font-weight:600;flex:none}
+  .wrow .wn{flex:1}
+  .wrow .ws{color:var(--muted);font-size:12px;margin-left:10px}
+  .wrow .ws.soon{color:var(--gold)}
+  .wrow.past{opacity:.45}
+  .wrow.dim{color:var(--muted);border-top:0}
+  .toast{position:fixed;left:50%;top:max(6vh,8px);transform:translate(-50%,-140%);z-index:12;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:13px;font-weight:500;color:var(--text);background:var(--tint-strong);border-radius:99px;padding:8px 16px 8px 34px;
+    box-shadow:inset 0 0 0 1px var(--gold),0 10px 26px rgba(0,0,0,.35);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+  .toast::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#f6e6c2 0%,#e2c58c 24%,#c8a15c 55%,#8a6a32 100%)}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+  /* strip layout */
+    html.strip .typline{display:none}
+    html.strip .candle .typ{display:block;font-size:min(11.5cqh,3.9cqw);margin-top:5cqh;text-align:left}
+    html.strip .ctl{top:8cqh;right:9cqh;gap:5cqh}
+    html.strip .ctl button{width:min(11cqh,4.2cqw);height:min(11cqh,4.2cqw)}
+
 </style>
 </head>
 <body>
@@ -338,6 +416,7 @@ let CAL = {{CAL}};
         <div class="candle" id="c1"><div class="tf">1H</div><div class="stick"><div class="wick"></div><div class="body"><div class="fill"></div></div></div><div class="left"></div></div>
         <div class="candle" id="c4"><div class="tf">4H</div><div class="stick"><div class="wick"></div><div class="body"><div class="fill"></div></div></div><div class="left"></div></div>
       </div>
+      <div class="typline" id="typ"></div>
       <button class="preset" id="preset" title="Click to switch how the candles are cut"></button>
     </div>
   </section>
@@ -388,6 +467,7 @@ function zoned(y, m, d, h, mi, zone) {
 function sessionEvents(t) {
   const out = [];
   for (const s of SETTINGS.sessions) {
+    if (prefs.sessions[s.name] === false) continue;      // switched off in settings
     const [oh, om] = s.open.split(':').map(Number);
     const [ch, cm] = s.close.split(':').map(Number);
     const p = parts(t, s.zone);
@@ -449,7 +529,7 @@ function candle(t, pr, hours) {
 
 /* ---------- formatting ---------- */
 const two = n => String(n).padStart(2, '0');
-const h12 = SETTINGS.hour12;
+let h12 = SETTINGS.hour12;
 const ap = h => h < 12 ? 'AM' : 'PM';
 function clockTime(ms, short) {
   const p = parts(ms, SETTINGS.clockZone);
@@ -510,30 +590,224 @@ async function refreshCalendar() {         // optional: pull a newer list once a
   } catch (e) {}                           // offline: keep the list we have
 }
 
+/* ---------- preferences (the settings panel writes these; they are kept on this device) ---------- */
+const DEF = { hour12: SETTINGS.hour12, zone: 'auto', sessions: {}, theme: SETTINGS.theme, typical: 'GC', locked: true,
+              alerts: { open: false, ib: false, news: false, sound: false } };
+let prefs = DEF;
+try {
+  const s = JSON.parse(localStorage.getItem('be.prefs') || '{}');
+  prefs = { ...DEF, ...s, alerts: { ...DEF.alerts, ...(s.alerts || {}) }, sessions: { ...(s.sessions || {}) } };
+} catch (e) {}
+const AUTO_ZONE = SETTINGS.clockZone;
+let view = window;                         // the window the tiles are in: this one, or the floating one
+const themeQ = window.matchMedia('(prefers-color-scheme: light)');
+function applyTheme() {                    // follows the device unless a theme is picked; '?theme=' overrides for testing
+  const pick = params.get('theme') || prefs.theme || 'auto';
+  const th = pick === 'auto' ? (themeQ.matches ? 'light' : 'dark') : pick;
+  document.documentElement.dataset.theme = th; view.document.documentElement.dataset.theme = th;
+}
+themeQ.addEventListener('change', applyTheme);
+function applyPrefs() {
+  h12 = prefs.hour12;
+  SETTINGS.clockZone = prefs.zone === 'auto' ? AUTO_ZONE : prefs.zone;
+  applyTheme();
+}
+function savePrefs() {
+  try { localStorage.setItem('be.prefs', JSON.stringify(prefs)); } catch (e) {}
+  applyPrefs(); render(); if (sheetKind) drawSheet();
+}
+
+/* ---------- typical move ---------- */
+const TM_NAMES = { GC: 'Gold', ES: 'S&P 500', NQ: 'Nasdaq', YM: 'Dow' };
+function typicalHtml(t) {                  // median high-to-low of this New York hour, last 12 months
+  const arr = TM.markets && TM.markets[prefs.typical];
+  const v = arr ? arr[parts(t, 'America/New_York').h] : null;
+  return v == null ? '' : '<em class="typ">' + TM_NAMES[prefs.typical] + ' typical <b>' + v + ' pts</b></em>';
+}
+
+/* ---------- layout: strip when the window is at least five times wider than tall ---------- */
+let frozenStrip = null;
+const ctl = document.createElement('div'); ctl.className = 'ctl';
+ctl.innerHTML =
+  '<button type="button" class="bell" title="Alerts" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>' +
+  '<button type="button" class="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>';
+for (const b of ctl.children) b.addEventListener('click', e => { e.stopPropagation(); openSheet('settings'); });
+function layout() {
+  const strip = frozenStrip ?? (view.innerWidth / view.innerHeight >= 5);
+  view.document.documentElement.classList.toggle('strip', strip);
+  const home = strip ? $('news') : $('candles');
+  if (ctl.parentNode !== home) home.appendChild(ctl);
+  return strip;
+}
+
+/* ---------- drop-down sheets: settings, and the week's releases ---------- */
+let sheetKind = null, sheetEl = null, grew = 0;
+const nativeGrow = () => view === window && window.webkit?.messageHandlers?.grow;   // the Mac app resizes its own window
+const canGrow = () => view === window && (nativeGrow() || window.matchMedia('(display-mode: standalone)').matches);
+const growBy = dy => { try { nativeGrow() ? window.webkit.messageHandlers.grow.postMessage(dy) : view.resizeBy(0, dy); } catch (e) {} };
+function closeSheet() {
+  if (!sheetEl) return;
+  sheetEl.remove(); sheetEl = null; sheetKind = null;
+  if (grew) { growBy(-grew); grew = 0; }
+  frozenStrip = null; view.document.documentElement.style.removeProperty('--strip-h');
+  view.document.body.classList.remove('sheet-open');
+  layout();
+}
+async function openSheet(kind) {
+  if (sheetKind === kind) return closeSheet();
+  closeSheet();
+  const strip = layout(), d = view.document;
+  let mode = strip ? 'over' : 'card';
+  if (strip && canGrow()) {                // installed app: make the window taller so the sheet drops below the strip
+    const h = view.innerHeight;
+    frozenStrip = true; d.documentElement.style.setProperty('--strip-h', h + 'px');
+    growBy(380);
+    await new Promise(r => setTimeout(r, 180));
+    if (view.innerHeight >= h + 200) { grew = view.innerHeight - h; mode = 'drop'; }
+    else { frozenStrip = null; d.documentElement.style.removeProperty('--strip-h'); }
+  }
+  sheetKind = kind; sheetEl = d.createElement('div'); sheetEl.className = 'sheet ' + mode + ' ' + kind;
+  d.body.appendChild(sheetEl); d.body.classList.add('sheet-open'); drawSheet();
+}
+function weekGroups(t) {
+  const z = SETTINGS.clockZone, p = parts(t, z), back = (p.wd + 6) % 7;      // Monday start
+  const edge = k => zoned(p.y, p.m, p.d - back + 7 * k, 0, 0, z);
+  const rows = CAL.events.map(e => ({ at: Date.parse(e[0]), name: e[1] + (e[2] ? ', ' + e[2] : ''), src: e[3] }));
+  for (const h of CAL.holidays || []) {
+    const [y, m, d] = h[0].split('-').map(Number);
+    rows.push({ at: zoned(y, m, d, 12, 0, 'America/New_York'), name: h[1], src: h[6] || '', allDay: true });
+  }
+  rows.sort((a, b) => a.at - b.at);
+  return [['This week', rows.filter(r => r.at >= edge(0) && r.at < edge(1))], ['Next week', rows.filter(r => r.at >= edge(1) && r.at < edge(2))]];
+}
+function drawSheet() {
+  const d = view.document, t = now();
+  const el = (tag, cls, txt) => { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  sheetEl.innerHTML = '';
+  const add = n => (sheetEl.appendChild(n), n);
+  if (sheetKind === 'week') {
+    for (const [title, rows] of weekGroups(t)) {
+      const g = add(el('div', 'wgrp'));
+      g.appendChild(el('div', 'scap', 'High impact · US · ' + title.toLowerCase()));
+      if (!rows.length) g.appendChild(el('div', 'wrow dim', 'Nothing scheduled'));
+      for (const r of rows) {
+        const p = parts(r.at, SETTINGS.clockZone), w = g.appendChild(el('div', 'wrow' + (r.at < t && !r.allDay ? ' past' : '')));
+        w.appendChild(el('span', 'wd', WD[p.wd].slice(0, 3) + ' ' + p.d + ' ' + MO[p.m - 1].slice(0, 3)));
+        w.appendChild(el('span', 'wt', r.allDay ? 'All day' : clockTime(r.at)));
+        w.appendChild(el('span', 'wn', r.name));
+        const soon = !r.allDay && r.at > t && r.at - t < DAY;
+        w.appendChild(el('span', 'ws' + (soon ? ' soon' : ''), soon ? 'in ' + ahead(r.at - t) : r.src));
+      }
+    }
+  } else {
+    add(el('div', 'scap', 'Settings'));
+    const row = (label, node) => { const r = add(el('div', 'srow')); r.appendChild(el('span', 'k', label)); r.appendChild(node); };
+    const seg = (opts, cur, set) => {
+      const s = el('span', 'seg');
+      for (const [val, text] of opts) { const b = el('button', val === cur ? 'on' : '', text); b.type = 'button'; b.onclick = () => { set(val); savePrefs(); }; s.appendChild(b); }
+      return s;
+    };
+    const checks = opts => {
+      const s = el('span', 'chk');
+      for (const [text, on, toggle] of opts) { const b = el('button', on ? 'on' : '', text); b.type = 'button'; b.setAttribute('aria-pressed', on); b.onclick = () => { toggle(); savePrefs(); }; s.appendChild(b); }
+      return s;
+    };
+    row('Time', seg([[true, '12 hour'], [false, '24 hour']], prefs.hour12, v => prefs.hour12 = v));
+    const sel = el('select');
+    let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+    for (const z of ['auto', ...zones]) { const o = el('option', '', z === 'auto' ? 'Auto · ' + AUTO_ZONE.split('/').pop().replace(/_/g, ' ') : z.replace(/_/g, ' ')); o.value = z; sel.appendChild(o); }
+    sel.value = prefs.zone; sel.onchange = () => { prefs.zone = sel.value; savePrefs(); };
+    row('Time zone', sel);
+    row('Sessions', checks(SETTINGS.sessions.map(s => [s.name, prefs.sessions[s.name] !== false, () => {
+      const on = prefs.sessions[s.name] !== false;
+      if (on && SETTINGS.sessions.filter(x => prefs.sessions[x.name] !== false).length < 2) return;   // keep at least one
+      prefs.sessions[s.name] = !on;
+    }])));
+    row('Theme', seg([['auto', 'Auto'], ['dark', 'Dark'], ['light', 'Light']], prefs.theme || 'auto', v => prefs.theme = v));
+    row('Typical move', seg([['GC', 'Gold'], ['ES', 'S&P 500'], ['NQ', 'Nasdaq'], ['YM', 'Dow'], ['off', 'Off']], prefs.typical, v => prefs.typical = v));
+    const al = prefs.alerts, ask = () => { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
+    row('Alerts', checks([
+      ['Session open', al.open, () => { al.open = !al.open; if (al.open) ask(); }],
+      ['Initial balance set', al.ib, () => { al.ib = !al.ib; if (al.ib) ask(); }],
+      ['5 min before a release', al.news, () => { al.news = !al.news; if (al.news) ask(); }],
+      ['Sound', al.sound, () => { al.sound = !al.sound; if (al.sound) chime(); }],
+    ]));
+    if (window.webkit?.messageHandlers?.drag)
+      row('Position', checks([['Locked in place', prefs.locked, () => prefs.locked = !prefs.locked]]));
+    if (canGrow())
+      row('Layout', seg([['strip', 'Strip'], ['tiles', 'Tiles']], view.innerWidth / (view.innerHeight - grew) >= 5 ? 'strip' : 'tiles', v => {
+        closeSheet(); try { v === 'strip' ? view.resizeTo(1180, 190) : view.resizeTo(960, 440); } catch (e) {}
+      }));
+  }
+  const x = add(el('button', 'x', 'Close')); x.type = 'button'; x.onclick = closeSheet;
+}
+function wire(win) {                        // closing rules, for this window and for the floating one
+  win.document.addEventListener('pointerdown', e => {
+    if (sheetEl && !sheetEl.contains(e.target) && !e.target.closest('.ctl,#news')) closeSheet();
+  }, true);
+  win.document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  win.addEventListener('resize', () => { if (!grew) layout(); });
+}
+
+/* ---------- alerts ---------- */
+let lastTick = now(), toastTimer = 0;
+function toast(text) {
+  const d = view.document;
+  let el = d.querySelector('.toast'); if (!el) { el = d.createElement('div'); el.className = 'toast'; d.body.appendChild(el); }
+  el.textContent = text; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 12000);
+}
+function chime() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1174.7].forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), at = ac.currentTime + i * 0.16;
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.09, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
+      o.connect(g).connect(ac.destination); o.start(at); o.stop(at + 0.55);
+    });
+    setTimeout(() => ac.close(), 1200);
+  } catch (e) {}
+}
+function notify(title, body) {
+  toast(title + ' · ' + body);
+  try {
+    if ('Notification' in window && Notification.permission === 'granted')
+      new Notification(title, { body: body + ' · Badr Edge Clock', icon: SETTINGS.icon || undefined, silent: true });
+  } catch (e) {}
+  if (prefs.alerts.sound) chime();
+}
+function alertsTick(t) {
+  const a = prefs.alerts, from = lastTick; lastTick = t;
+  if (t <= from || t - from > 90000 || !(a.open || a.ib || a.news)) return;   // skip the first run and wake from sleep
+  const hit = at => from < at && at <= t;
+  if (a.open || a.ib) for (const e of sessionEvents(t)) {
+    if (a.open && hit(e.open)) notify(e.name + ' session open', clockTime(e.open));
+    if (a.ib && hit(e.ibEnd)) notify(e.name + ' initial balance set', clockRange(e.open, e.ibEnd));
+  }
+  if (a.news) for (const e of CAL.events) {
+    const at = Date.parse(e[0]);
+    if (hit(at - 5 * MIN)) notify(e[1] + ' in 5 minutes', clockTime(at));
+  }
+}
+
 /* ---------- render ---------- */
 let presetIx = +(localStorage.getItem('tc.preset') || 0) % SETTINGS.candlePresets.length;
 const WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const moonMode = params.get('moon') || SETTINGS.moon;
 document.body.classList.toggle('moon-ring', moonMode === 'ring');
-// Theme follows the device: dark or light. '?theme=' overrides it for testing.
-const themeQ = window.matchMedia('(prefers-color-scheme: light)');
-function applyTheme() {
-  const pick = params.get('theme') || SETTINGS.theme || 'auto';
-  document.documentElement.dataset.theme = pick === 'auto' ? (themeQ.matches ? 'light' : 'dark') : pick;
-}
-themeQ.addEventListener('change', applyTheme); applyTheme();
 // Inside the Mac app the window is see-through, so the desktop shows behind the glass.
 document.body.classList.toggle('glass', !!window.webkit?.messageHandlers?.drag);
 document.body.classList.toggle('demo', params.has('demo'));
 
-function drawCandle(el, c) {
+function drawCandle(el, c, extra) {
   el.classList.toggle('closed', c.closed);
   el.querySelector('.fill').style.height = c.closed ? '0%' : (Math.min(1, Math.max(0, c.frac)) * 100).toFixed(2) + '%';
   const mins = Math.ceil((c.end - now()) / MIN);
   set(el.querySelector('.left'), c.closed
     ? '<span class="dim">' + countdown(c.end - now()) + '</span>'
-    : mins + '<small>min</small>');
+    : mins + '<small>min</small>' + (extra || ''));
   el.title = c.closed ? 'Market closed. Time until it reopens.' : 'Minutes until this candle closes';
 }
 
@@ -569,8 +843,9 @@ function render() {
 
   // candles
   const pr = SETTINGS.candlePresets[presetIx];
-  drawCandle($('c1'), candle(t, pr, 1));
+  drawCandle($('c1'), candle(t, pr, 1), typicalHtml(t));
   drawCandle($('c4'), candle(t, pr, 4));
+  set($('typ'), typicalHtml(t));
   set($('preset'), pr.name + '<span class="long"> candles</span>');
 
   // high impact
@@ -578,22 +853,31 @@ function render() {
   $('news').classList.toggle('quiet', !!n.quiet);
   set($('nName'), n.name); set($('nMeta'), n.meta); set($('nT'), n.time); set($('nC'), n.count);
   $('nC').className = 'nc ' + n.cls;
+
+  const a = prefs.alerts;
+  ctl.firstChild.classList.toggle('on', a.open || a.ib || a.news);
+  alertsTick(t);
 }
 
 $('preset').addEventListener('click', () => {
   presetIx = (presetIx + 1) % SETTINGS.candlePresets.length;
   localStorage.setItem('tc.preset', presetIx); render();
 });
-// Inside the Mac app, dragging anywhere on the widget moves the window.
+$('news').addEventListener('click', e => { if (!e.target.closest('.ctl')) openSheet('week'); });
+$('news').title = 'Show this week';
+// A wall clock: clicks never move it. In the Mac app it can be dragged only after "Locked in place" is switched off.
 document.addEventListener('mousedown', e => {
-  if (e.button === 0 && !e.target.closest('button') && window.webkit?.messageHandlers?.drag)
+  if (e.button === 0 && !prefs.locked && !e.target.closest('button,select,.sheet,#news') && window.webkit?.messageHandlers?.drag)
     window.webkit.messageHandlers.drag.postMessage(1);
 });
 
+wire(window); applyPrefs(); layout();
 refreshCalendar().then(render);
 render();
 (function tick() { render(); setTimeout(tick, 1000 - (now() % 1000) + 5); })();
 setInterval(refreshCalendar, 6 * HOUR);
+if (params.get('sheet')) openSheet(params.get('sheet'));
+if (params.has('demoalert')) toast('FOMC rate decision in 5 minutes · 10:00 PM');
 
 /* ---------- website version: install, offline, float on top ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:')
@@ -617,17 +901,19 @@ if ('documentPictureInPicture' in window) dockButton('Float on top', async () =>
   let pip;
   try { pip = await documentPictureInPicture.requestWindow({ width: 980, height: 140 }); } catch (e) { return; }
   for (const st of document.querySelectorAll('style')) pip.document.head.appendChild(st.cloneNode(true));
-  const sync = () => { pip.document.documentElement.dataset.theme = document.documentElement.dataset.theme; };
-  sync(); themeQ.addEventListener('change', sync);
   pip.document.title = 'Badr Edge Clock';
   pip.document.body.className = document.body.className;
+  closeSheet();
   pip.document.body.appendChild(main);
+  view = pip; wire(pip); applyTheme(); layout();
   const timer = pip.setInterval(render, 1000);
   document.body.classList.add('floating');
   pip.addEventListener('pagehide', () => {
-    pip.clearInterval(timer); themeQ.removeEventListener('change', sync);
+    pip.clearInterval(timer);
+    sheetEl = null; sheetKind = null; grew = 0; frozenStrip = null;
+    view = window;
     document.body.insertBefore(main, document.body.firstChild);
-    document.body.classList.remove('floating'); render();
+    document.body.classList.remove('floating'); layout(); render();
   });
 });
 const note = document.createElement('p'); note.className = 'floatnote';
