@@ -1460,6 +1460,8 @@ def statics(paths):
     open(os.path.join(ROOT, "_redirects"), "w").write(
         "/indicators /tools/indicators/ 301\n/indicators/ /tools/indicators/ 301\n/research/graveyard /research/backtested/ 301\n/research/graveyard/ /research/backtested/ 301\n/research/graveyard/* /research/backtested/:splat 301\n/research/lessons /research/ 301\n/research/lessons/ /research/ 301\n"
         + "".join(f"/research/backtested/{f['slug']}/ {research.family_url(f['slug'])} 301\n" for f in research.FAMILIES if not research.has_results(f["slug"]))
+        # Renamed families: old addresses keep working
+        + "".join(f"/research/{sec}/{o}/ /research/{sec}/{n}/ 301\n" for o, n in tracker.SLUGS.items() for sec in ("families", "backtested"))
         # Short profile links (bio links), tagged for analytics
         + "".join(f"/{k} /?utm_source={v}&utm_medium=social&utm_campaign=profile 302\n" for k, v in
                   (("yt", "youtube"), ("ig", "instagram"), ("tt", "tiktok"), ("x", "x"), ("th", "threads"), ("tv", "tradingview"))))
@@ -1468,6 +1470,8 @@ def statics(paths):
     # Families without results moved from Backtested to Research
     stubs += [("backtested/" + f["slug"] + "/", research.family_url(f["slug"])) for f in research.FAMILIES if not research.has_results(f["slug"])]
     stubs.append(("lessons/", "/research/"))
+    stubs += [(f"{sec}/{o}/", f"/research/{sec}/{n}/") for o, n in tracker.SLUGS.items() for sec in ("families", "backtested")]
+    stubs += [(f"graveyard/{o}/", f"/research/backtested/{n}/") for o, n in tracker.SLUGS.items()]
     for old_sub, new in stubs:
         d = os.path.join(ROOT, "research", old_sub)
         os.makedirs(d, exist_ok=True)
