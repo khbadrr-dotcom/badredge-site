@@ -33,7 +33,7 @@
 const SETTINGS = {
   clockZone: 'auto',            // 'auto' = this computer's own time zone; or a fixed one such as 'Asia/Riyadh'
   hour12: true,                 // false = 24-hour times
-  initialBalanceMinutes: 60,    // initial balance = the 60 minutes before the open
+  initialBalanceMinutes: 60,    // pre-open hour = the 60 minutes before the open
   theme: 'auto',                // 'auto' follows the device; or 'dark' / 'light'
   moon: 'mark',                 // 'mark' = moon with the wordmark; 'ring' = moon alone with a seconds ring
   icon: '/assets/clock/icon-192.png',                     // picture for system notifications
@@ -398,7 +398,7 @@ const TM = {"as_of":"2026-12-08","markets":{"GC":[13.6,18.5,16.1,16.5,15.5,14,14
       </div>
       <div>
         <div class="ev" id="ibRow">
-          <div><div class="k">Initial balance</div><div class="t" id="ibT"></div></div>
+          <div><div class="k">Pre-open hour</div><div class="t" id="ibT"></div></div>
           <div class="c" id="ibC"></div>
         </div>
         <div class="ev" id="openRow">
@@ -486,7 +486,7 @@ function sessionEvents(t) {
 function sessionState(t) {
   const ev = sessionEvents(t);
   const live = ev.filter(e => e.open <= t && t < e.close);   // sessions open right now
-  const cur = ev.find(e => e.ibStart <= t && t < e.open)     // a session whose initial balance is forming comes first
+  const cur = ev.find(e => e.ibStart <= t && t < e.open)     // a session whose pre-open hour is running comes first
            || (live.length ? live[live.length - 1]           // then the one that opened most recently
                            : ev.find(e => e.open > t));      // otherwise the next to open
   return { cur, next: ev.find(e => e.open > t && e !== cur) };
@@ -730,7 +730,7 @@ function drawSheet() {
     const al = prefs.alerts, ask = () => { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
     row('Alerts', checks([
       ['Session open', al.open, () => { al.open = !al.open; if (al.open) ask(); }],
-      ['Initial balance set', al.ib, () => { al.ib = !al.ib; if (al.ib) ask(); }],
+      ['Pre-open hour complete', al.ib, () => { al.ib = !al.ib; if (al.ib) ask(); }],
       ['5 min before a release', al.news, () => { al.news = !al.news; if (al.news) ask(); }],
       ['Sound', al.sound, () => { al.sound = !al.sound; if (al.sound) chime(); }],
     ]));
@@ -784,10 +784,10 @@ function alertsTick(t) {
   if (t <= from || t - from > 90000 || !(a.open || a.ib || a.news)) return;   // skip the first run and wake from sleep
   const hit = at => from < at && at <= t;
   if (a.open || a.ib) for (const e of sessionEvents(t)) {
-    if (!hit(e.open)) continue;                               // the initial balance is set at the open, so one notice covers both
-    if (a.open && a.ib) notify(e.name + ' open, initial balance set', clockRange(e.ibStart, e.ibEnd));
+    if (!hit(e.open)) continue;                               // the pre-open hour ends at the open, so one notice covers both
+    if (a.open && a.ib) notify(e.name + ' open, pre-open hour complete', clockRange(e.ibStart, e.ibEnd));
     else if (a.open) notify(e.name + ' session open', clockTime(e.open));
-    else notify(e.name + ' initial balance set', clockRange(e.ibStart, e.ibEnd));
+    else notify(e.name + ' pre-open hour complete', clockRange(e.ibStart, e.ibEnd));
   }
   if (a.news) for (const e of CAL.events) {
     const at = Date.parse(e[0]);
@@ -828,7 +828,7 @@ function render() {
 
   // session
   const { cur, next } = sessionState(t);
-  const opened = t >= cur.open, forming = !opened && t >= cur.ibStart;   // initial balance = the hour before the open
+  const opened = t >= cur.open, forming = !opened && t >= cur.ibStart;   // pre-open hour = the hour before the open
   set($('sstate'), opened ? '<span class="on"><span class="live"></span>Open now</span>' : 'Next session');
   set($('sname'), cur.name);
   $('ibRow').classList.toggle('on', forming);

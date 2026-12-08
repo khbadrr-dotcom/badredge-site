@@ -1,7 +1,7 @@
 {
  "name": "Badr Edge Clock",
  "short_name": "Clock",
- "description": "Sessions, initial balance, candle time left and high-impact US releases.",
+ "description": "Sessions, pre-open hour, candle time left and high-impact US releases.",
  "start_url": "/tools/clock/app/",
  "scope": "/tools/clock/",
  "display": "standalone",
