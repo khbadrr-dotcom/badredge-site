@@ -797,7 +797,7 @@ def research_index(page):
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Research desk</span>
   <h1>Research, tested <span class="gold">in the open.</span></h1>
-  <p class="lede">A public record of a futures research desk: the rules, the method and last year's results after costs. Everything here is research and requires forward testing. Nothing here is a strategy to follow or a promise of results.</p>
+  <p class="lede">The rules and the method behind each strategy. Results are in <a href="/research/backtested/">Strategy Lab</a>. Everything here is research and requires forward testing. Nothing here is a strategy to follow or a promise of results.</p>
 </div></section>
 
 <section style="padding-top:12px"><div class="wrap">
