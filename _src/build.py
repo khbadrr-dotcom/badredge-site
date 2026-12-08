@@ -477,6 +477,23 @@ SESSIONS = [  # key, name, IANA zone, open, close (local exchange time, Mon-Fri)
     ("ny", "New York", "America/New_York", "08:00", "17:00"),
 ]
 
+# Quick risk tab on the homepage board: symbol, dollars per point, tick label, tick size, default stop in points (CME specs).
+# Typical move row under the sessions: key in typical_move.json, chip label, subtitle.
+MOVE_MARKETS = [
+    ("GC", "GC", "Gold · GC, MGC"),
+    ("ES", "ES", "S&P · ES, MES"),
+    ("NQ", "NQ", "Nasdaq · NQ, MNQ"),
+    ("YM", "YM", "Dow · YM, MYM"),
+]
+
+RISK_MARKETS = [
+    ("GC", 100, "0.10", 0.1, 6.5),
+    ("MGC", 10, "0.10", 0.1, 6.5),
+    ("MES", 5, "0.25", 0.25, 8),
+    ("MNQ", 2, "0.25", 0.25, 30),
+    ("MYM", 0.5, "1", 1, 60),
+]
+
 
 HOL_LABEL = {"early": "Early close", "closed": "Closed", "short": "Half day", "bank": "Bank holiday", "uk": "UK holiday"}
 
@@ -528,10 +545,17 @@ def market_board():
         for t, title, per, src in cal["events"]]
     rows += [holiday_row(*h) for h in cal.get("holidays", [])]
     ev = "".join(r for _, _, r in sorted(rows, key=lambda r: (r[0], r[1])))
+    mv = json.load(open(os.path.join(os.path.dirname(__file__), "data", "typical_move.json")))
+    mv_js = json.dumps([[k, n, sub, mv["markets"][k]] for k, n, sub in MOVE_MARKETS])
+    mv_chips = "".join(f'<button type="button" data-i="{i}" aria-pressed="{str(i == 0).lower()}">{n}</button>' for i, (k, n, sub) in enumerate(MOVE_MARKETS))
+    rk_js = json.dumps([[m[0], m[1], m[2], m[3], m[4]] for m in RISK_MARKETS])
+    RISK_PT = [('$' + (f'{m[1]:.2f}' if m[1] < 1 else f'{m[1]:g}')) for m in RISK_MARKETS]
+    rk_chips = "".join(f'<button type="button" data-i="{i}" aria-pressed="{str(i == 1).lower()}"><b>{m[0]}</b><small>{RISK_PT[i]} / pt</small></button>' for i, m in enumerate(RISK_MARKETS))
     return f'''    <div class="term board reveal">
-      <div class="term-bar"><div class="mb-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="mk">Sessions</button><button role="tab" aria-selected="false" data-tab="ev">High impact</button></div><span class="term-tag ss-tz">Your time</span></div>
-      <div class="mb-pane" data-pane="mk"><div class="fx-head"><div class="fx-now-time"><b class="fx-clock-main">--:--</b><span class="fx-date">&nbsp;</span></div><div class="fx-status"><i></i><span>&nbsp;</span></div></div><div class="fx-body"><div class="fx-axis"><span class="fx-axis-l">Sessions</span><div class="fx-ticks">{ticks}</div></div>{ses}<div class="fx-row fx-flow-row"><div class="fx-id"><b>Overlap</b><span class="fx-clock">Sessions open</span></div><svg class="fx-flow" viewBox="0 0 960 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="fx-area" d=""/><path class="fx-line" d=""/></svg></div><div class="fx-plot" aria-hidden="true"><i class="fx-now"><em>--:--</em></i></div></div><p class="ev-src-note">Forex session hours in your time zone, detected from your browser. The market trades Sunday 17:00 to Friday 17:00 New York. Holidays are not shown.</p></div>
+      <div class="term-bar"><div class="mb-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="mk">Sessions</button><button role="tab" aria-selected="false" data-tab="ev">High impact</button><button role="tab" aria-selected="false" data-tab="rk">Risk</button></div><span class="term-tag ss-tz">Your time</span></div>
+      <div class="mb-pane" data-pane="mk"><div class="fx-head"><div class="fx-now-time"><b class="fx-clock-main">--:--</b><span class="fx-date">&nbsp;</span></div><div class="fx-status"><i></i><span>&nbsp;</span></div></div><div class="fx-body"><div class="fx-axis"><span class="fx-axis-l">Sessions</span><div class="fx-ticks">{ticks}</div></div>{ses}<div class="fx-row mv-row"><div class="fx-id"><b>Typical move</b><span class="fx-clock mv-sub">Gold · GC, MGC</span></div><div class="mv-bars" role="list" aria-label="Median range for each hour of the day"></div></div><div class="fx-plot" aria-hidden="true"><i class="fx-now"><em>--:--</em></i></div></div><div class="mv-foot"><div class="mv-mk" role="group" aria-label="Market">{mv_chips}</div><dl class="mv-read"><div><dt class="mv-lab">This hour</dt><dd class="num"><b class="mv-now">--</b><small class="mv-x"></small></dd></div><div><dt>Peak hour</dt><dd class="num"><b class="mv-hi">--</b><small class="mv-hiv"></small></dd></div></dl></div><p class="ev-src-note">Forex session hours in your time zone, detected from your browser. The market trades Sunday 17:00 to Friday 17:00 New York. Holidays are not shown. Typical move: median high-to-low of each one-hour bar, last 12 months, front-month GC, ES, NQ and YM (micros move the same points). Dashed line is the day median. Past data, not a forecast.</p></div>
       <div class="mb-pane" data-pane="ev" hidden><div class="ev-next"><span class="dot"></span><span class="ev-next-txt">Next release</span></div>{ev}<p class="ev-src-note">US high-impact releases from the official BLS, BEA, Census and Fed schedules, plus US and UK holidays with CME hours for index and gold futures. Shown in your time. Check holiday hours with your prop firm.</p></div>
+      <div class="mb-pane rk" data-pane="rk" hidden><div class="rk-mk" role="group" aria-label="Market">{rk_chips}</div><div class="rk-in"><label class="rk-f"><span>Risk per trade</span><em>$</em><input id="rk-risk" type="number" inputmode="decimal" min="0" step="10" value="250"></label><label class="rk-f"><span>Stop distance</span><input id="rk-stop" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"><em>pts</em></label></div><div class="rk-res"><div class="rk-big"><span>Contracts</span><b class="num" id="rk-n">3</b></div><dl class="rk-stats"><div><dt>Risk used</dt><dd class="num"><b id="rk-real">$195</b><small id="rk-pc">78%</small></dd></div><div><dt>Per contract</dt><dd class="num"><b id="rk-per">$65</b><small id="rk-calc">6.5 × $10</small></dd></div><div><dt>One tick</dt><dd class="num"><b id="rk-tick">$1</b><small id="rk-tsz">0.10 pts</small></dd></div></dl></div><div class="rk-sens"><div class="rk-sens-h"><span>Same risk, other stops</span><span class="rk-msg" id="rk-msg"></span></div><table class="rk-tbl num"><tbody><tr><th scope="row">Stop, pts</th></tr><tr><th scope="row">Contracts</th></tr></tbody></table></div><p class="ev-src-note">Contract values from CME specifications. Contracts round down. Commissions and slippage are not included. Educational tool, not a recommendation.</p></div>
     </div>
     <script>(function(){{var b=document.querySelector('.board');if(!b)return;
 b.querySelectorAll('[data-tab]').forEach(function(t){{t.onclick=function(){{b.querySelectorAll('[data-tab]').forEach(function(x){{x.setAttribute('aria-selected',x===t)}});b.querySelectorAll('[data-pane]').forEach(function(p){{p.hidden=p.dataset.pane!==t.dataset.tab}})}}}});
@@ -551,10 +575,7 @@ sp.forEach(function(x){{if(x[0]<=n&&n<x[1])cur=x;else if(x[0]>n&&!nx)nx=x}});if(
 r.classList.toggle('open',!!cur);r.querySelector('.fx-clock').textContent=hm(n,r.dataset.tz)+' local';
 r.querySelector('.fx-st em').textContent=cur?'Open · '+dur(cur[1]-n)+' left':(nx?'Opens in '+dur(nx[0]-n):'Closed');
 var tr=r.querySelector('.fx-track');tr.innerHTML='';sp.forEach(function(x){{var a=Math.max(x[0],d0),z=Math.min(x[1],d1);if(z<=a)return;var i=document.createElement('i');i.style.left=((a-d0)/L*100)+'%';i.style.width=((z-a)/L*100)+'%';if(x===cur)i.className='on';if((z-a)/L>.12){{var e=document.createElement('em');e.textContent=hm(x[0])+' – '+hm(x[1]);i.appendChild(e)}}tr.appendChild(i)}})}});
-var pts=[],N=96;for(var k=0;k<=N;k++){{var t=d0+L*k/N,c=0;all.forEach(function(sp){{sp.forEach(function(x){{if(x[0]<=t&&t<x[1])c++}})}});pts.push(c)}}
-var sm=pts.map(function(v,k){{var s=0,w=0;for(var j=-2;j<=2;j++){{var q=pts[k+j];if(q!==undefined){{var f=3-Math.abs(j);s+=q*f;w+=f}}}}return s/w}});
-var line=sm.map(function(v,k){{return (k?'L':'M')+(k/N*960).toFixed(1)+' '+(38-v/3*34).toFixed(1)}}).join('');
-b.querySelector('.fx-line').setAttribute('d',line);b.querySelector('.fx-area').setAttribute('d',line+'L960 40L0 40Z');
+
 var st=b.querySelector('.fx-status');st.classList.toggle('live',open.length>0);
 st.querySelector('span').textContent=we?'Forex weekend · opens in '+dur(wkEnd(n)-n):open.length>1?open.join(' + ')+' overlap':open.length?open[0]+' session open':'Between sessions';
 var nw=b.querySelector('.fx-now'),px=(n-d0)/L;nw.style.left=(px*100)+'%';nw.className='fx-now'+(px<.06?' lo':px>.94?' hi':'');nw.querySelector('em').textContent=hm(n)}}
@@ -569,6 +590,43 @@ if(hol?new Date(r.dataset.end)<now:d<now){{if(!hol)past=r;return}}if(shown<8){{r
 if(past){{past.hidden=false;past.classList.add('past')}}
 if(next){{var m=Math.round((next-now)/60000),dd=Math.floor(m/1440),h=Math.floor(m%1440/60);b.querySelector('.ev-next-txt').textContent='Next release in '+(dd?dd+'d ':'')+(h?h+'h ':'')+(dd?'':(m%60)+'m')}}
 }})();</script>
+    <script>(function(){{var b=document.querySelector('.board');var row=b&&b.querySelector('.mv-row');if(!row)return;
+var M={mv_js},cur=0,K='be-move',bars=row.querySelector('.mv-bars'),ft=b.querySelector('.mv-foot');
+try{{var sv=localStorage.getItem(K);if(sv!==null&&M[+sv])cur=+sv}}catch(e){{}}
+function nyOff(d){{var p={{}};new Intl.DateTimeFormat('en-US',{{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}}).formatToParts(d).forEach(function(x){{p[x.type]=+x.value}});return (Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(d/6e4)*6e4)/6e4}}
+function pad(n){{return (n<10?'0':'')+n}}
+function hm(m){{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}}
+function pts(v){{return v>=100?String(Math.round(v)):v.toFixed(1)}}
+function q(s){{return ft.querySelector(s)}}
+function draw(){{var m=M[cur],now=new Date(),sh=-now.getTimezoneOffset()-nyOff(now),nm=now.getHours()*60+now.getMinutes(),v=m[3],ok=v.filter(function(x){{return x!=null}}),mx=Math.max.apply(null,ok),srt=ok.slice().sort(function(a,c){{return a-c}}),med=srt[Math.floor(srt.length/2)],t3=srt[srt.length-3],hi=0,cn=null,html='';
+v.forEach(function(x,h){{if(x!=null&&x>v[hi])hi=h}});
+for(var h=0;h<24;h++){{var st=((h*60+sh)%1440+1440)%1440,on=nm>=st&&nm<st+60||nm+1440<st+60,lab=hm(st)+' – '+hm(st+60),x=v[h];if(on)cn=h;
+var pos='left:'+(st/1440*100).toFixed(3)+'%;';
+html+=x==null?'<i class="brk" role="listitem" style="'+pos+'" aria-label="'+lab+' daily break"></i>':'<i role="listitem" tabindex="0" class="'+(on?'now':x>=t3?'top':'')+'" style="'+pos+'height:'+Math.max(8,x/mx*100).toFixed(1)+'%" data-l="'+hm(st)+'" data-h="'+h+'" aria-label="'+lab+', '+pts(x)+' points"></i>'}}
+bars.innerHTML='<s style="bottom:'+(med/mx*100).toFixed(1)+'%"></s>'+html;
+function show(h,label){{var x=v[h];q('.mv-lab').textContent=label;q('.mv-now').textContent=x==null?'Break':pts(x)+' pts';q('.mv-x').textContent=x==null?'CME daily pause':(x/med).toFixed(1)+'× median'}}
+function reset(){{cn==null?(q('.mv-lab').textContent='This hour',q('.mv-now').textContent='--',q('.mv-x').textContent=''):show(cn,'This hour')}}
+reset();q('.mv-hi').textContent=hm(hi*60+sh);q('.mv-hiv').textContent=pts(v[hi])+' pts';
+row.querySelector('.mv-sub').textContent=m[2];
+ft.querySelectorAll('.mv-mk button').forEach(function(x){{x.setAttribute('aria-pressed',+x.dataset.i===cur)}});
+bars.querySelectorAll('i[data-h]').forEach(function(x){{function f(){{show(+x.dataset.h,x.dataset.l)}}x.onmouseenter=f;x.onfocus=f;x.onclick=f;x.onblur=reset}});bars.onmouseleave=reset}}
+ft.querySelectorAll('.mv-mk button').forEach(function(x){{x.onclick=function(){{cur=+x.dataset.i;try{{localStorage.setItem(K,cur)}}catch(e){{}}draw()}}}});
+draw();setInterval(draw,60000)}})();</script>
+    <script>(function(){{var b=document.querySelector('.board .rk');if(!b)return;
+var M={rk_js},cur=1,R=b.querySelector('#rk-risk'),S=b.querySelector('#rk-stop'),K='be-risk',F=[.5,.75,1,1.5,2];
+function $(i){{return b.querySelector('#'+i)}}
+function usd(v){{return '$'+v.toLocaleString('en-US',{{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}})}}
+function fx(v,t){{var d=t<1?(String(t).split('.')[1]||'').length:0;return (Math.round(v/t)*t).toFixed(d)}}
+function save(){{try{{localStorage.setItem(K,JSON.stringify({{m:cur,r:R.value}}))}}catch(e){{}}}}
+function calc(){{var m=M[cur],r=parseFloat(R.value)||0,st=parseFloat(S.value)||0,per=st*m[1],n=per>0?Math.floor(r/per+1e-9):0,real=n*per,pc=r>0?Math.round(real/r*100):0;
+$('rk-n').textContent=n;$('rk-real').textContent=usd(real);$('rk-pc').textContent=pc+'%';
+$('rk-per').textContent=usd(per);$('rk-calc').textContent=(st||0)+' × '+usd(m[1]);$('rk-tick').textContent=usd(m[3]*m[1]);$('rk-tsz').textContent=m[2]+' pts';
+$('rk-msg').textContent=!st||!r?'Enter risk and stop':n===0?'One contract is over your risk':'';
+var rows=b.querySelectorAll('.rk-tbl tr');[0,1].forEach(function(k){{var tr=rows[k];while(tr.cells.length>1)tr.deleteCell(1);F.forEach(function(f){{var s2=+fx(st*f,m[3]),c=tr.insertCell();c.textContent=k?(s2>0&&r>0?Math.floor(r/(s2*m[1])+1e-9):'-'):(st>0?fx(st*f,m[3]):'-');if(f===1)c.className='on'}})}});save()}}
+function pick(i,keep){{cur=i;b.querySelectorAll('.rk-mk button').forEach(function(x){{x.setAttribute('aria-pressed',+x.dataset.i===i)}});if(!keep)S.value=M[i][4];calc()}}
+b.querySelectorAll('.rk-mk button').forEach(function(x){{x.onclick=function(){{pick(+x.dataset.i)}}}});R.oninput=calc;S.oninput=calc;
+try{{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv){{if(sv.r)R.value=sv.r;if(M[sv.m]){{pick(sv.m);return}}}}}}catch(e){{}}
+pick(1,true)}})();</script>
 '''
 
 
