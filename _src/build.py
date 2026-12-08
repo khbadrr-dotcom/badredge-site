@@ -205,7 +205,7 @@ def head(title, desc, path, extra=""):
 {og_tags(full, desc, path)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js" defer></script>
 {extra}</head>
@@ -213,10 +213,9 @@ def head(title, desc, path, extra=""):
 <div class="sky" aria-hidden="true"><i class="sky-stars"></i><i class="sky-stars s2"></i><i class="sky-aurora a1"></i><i class="sky-aurora a2"></i><i class="sky-aurora a3"></i><svg class="sky-orbits" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice"><g><ellipse cx="600" cy="600" rx="560" ry="170" transform="rotate(-14 600 600)"/><ellipse cx="600" cy="600" rx="430" ry="128" transform="rotate(20 600 600)"/><ellipse cx="600" cy="600" rx="720" ry="230" transform="rotate(4 600 600)"/></g></svg><svg class="sky-chart" viewBox="0 0 800 800"><g><circle cx="400" cy="400" r="380" class="c1"/><circle cx="400" cy="400" r="372" class="tk"/><circle cx="400" cy="400" r="300" class="c2"/><circle cx="400" cy="400" r="210" class="c2"/><line x1="400" y1="10" x2="400" y2="790"/><line x1="10" y1="400" x2="790" y2="400"/></g></svg></div>
 """
 
-# Nav icon: only Strategy Lab has one (fine-line flask; the teal bubbling liquid is the "live" signal).
+# Nav icon: only Strategy Lab has one (fine-line flask with teal liquid, no motion).
 ICON_LAB = ('<svg class="nav-ico ico-lab" viewBox="0 0 24 24" aria-hidden="true">'
             '<path class="liq" d="M6.6 14.5h10.8l1.8 3.1a2 2 0 0 1-1.7 3H6.5a2 2 0 0 1-1.7-3z"/>'
-            '<circle class="bub b1" cx="10.2" cy="17.4" r="1"/><circle class="bub b2" cx="13.6" cy="18" r=".8"/><circle class="bub b3" cx="12" cy="17" r=".65"/>'
             '<path class="gl" d="M9 3h6M10 3v5.5L4.8 17.6a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.5V3"/></svg>')
 
 
@@ -882,7 +881,7 @@ def home():
   </div>
 </section>
 """
-    return page("/", "Free prop-firm tools and TradingView indicators for futures traders",
+    return page("/", "Futures strategy research and free prop-firm tools",
                 "Free risk tools to plan the trading day, and an open record of how trading ideas get tested after costs. Built by a working futures trader.",
                 "/", body)
 
