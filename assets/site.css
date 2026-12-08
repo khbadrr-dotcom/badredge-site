@@ -1745,3 +1745,10 @@ html[data-theme="light"] .ta-home .hf-band.inner { opacity: .26; }
 .ev-name small i { font-style: normal; color: var(--text-2); }
 .ev-hol-ic svg { width: 14px; height: 14px; fill: none; stroke: var(--live); stroke-width: 1.4; stroke-linecap: round; }
 .ev-hol.k-bank .ev-hol-ic svg, .ev-hol.k-uk .ev-hol-ic svg { stroke: var(--dim); }
+
+/* Session clock tool page */
+.clock-shot { display: block; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line-2); }
+.clock-shot img, .ind-feature img.cs-dark { width: 100%; height: auto; display: block; }
+.cs-light { display: none !important; }
+html[data-theme="light"] .clock-shot .cs-light { display: block !important; }
+html[data-theme="light"] .clock-shot .cs-dark { display: none; }
