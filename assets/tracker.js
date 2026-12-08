@@ -9,9 +9,10 @@
 
   function combine(ss) {
     const m = new Map();
+    // a[5]: 1 when a strategy's row that day is still inside its own in-sample period (fz, else the freeze)
     ss.forEach(s => s.days.forEach(([d, p, n, w, gw, gl]) => {
-      const a = m.get(d) || [0, 0, 0, 0, 0];
-      a[0] += p; a[1] += n; a[2] += w; a[3] += gw; a[4] += gl; m.set(d, a);
+      const a = m.get(d) || [0, 0, 0, 0, 0, 0];
+      a[0] += p; a[1] += n; a[2] += w; a[3] += gw; a[4] += gl; if (d < (s.fz || FZ)) a[5] = 1; m.set(d, a);
     }));
     return [...m.keys()].sort().map(d => [d, ...m.get(d)]);
   }
@@ -32,14 +33,14 @@
     mg: v => v + (v === 1 ? ' day' : ' days'), mr: v => v + (v === 1 ? ' day' : ' days'),
   };
 
-  function chart(days, w = 900, h = 250) {
+  function chart(days, w = 900, h = 250, fz = FZ) {
     const id = 'gEq' + (gid++);
     const eq = [0]; days.forEach(d => eq.push(eq[eq.length - 1] + d[1]));
     let pk = -1e18; const dd = eq.map(v => (pk = Math.max(pk, v), v - pk));
     const N = eq.length - 1 || 1, hi = Math.max(...eq), lo = Math.min(0, ...eq), mdd = Math.min(...dd) || -1;
     const top = 8, eqH = h * .72 - 14, ddTop = top + eqH + 10, ddh = h * .28 - 14;
     const X = i => i / N * w, Y = v => top + (hi - v) / (hi - lo || 1) * eqH, YD = v => ddTop + v / mdd * ddh;
-    let nIn = days.findIndex(d => d[0] >= FZ); if (nIn < 0) nIn = days.length;
+    let nIn = days.findIndex(d => d[0] >= fz); if (nIn < 0) nIn = days.length;
     const path = (a, o) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i + o).toFixed(1)},${Y(v).toFixed(1)}`).join('');
     const inEq = eq.slice(0, nIn + 1), outEq = eq.slice(nIn);
     let s = `<svg class="ch" viewBox="0 0 ${w} ${h + 16}" preserveAspectRatio="none" role="img"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`;
@@ -85,29 +86,39 @@
     if (!root) return { set() {} };
     const grid = root.querySelector('.cal-grid'), tip = root.querySelector('.cal-tip'), TIP = tip.textContent;
     let map = new Map(), months = [], mi = 0, scale = 1;
+    const iso = t => new Date(t).toISOString().slice(0, 10);
+    function cell(k, x, inMonth) {
+      const d = +k.slice(8), m = +k.slice(5, 7);
+      if (!x) return `<span class="cal-d off${inMonth ? '' : ' om'}"><i>${d}</i></span>`;
+      const p = x[1], a = Math.min(1, Math.abs(p) / scale), fw = k >= FZ && !x[6] ? ' fw' : '';
+      return `<button type="button" class="cal-d ${p > 0 ? 'up' : 'dn'}${fw}${inMonth ? '' : ' om'}" style="--a:${(.18 + a * .62).toFixed(2)}" data-k="${k}" title="${d} ${MON[m - 1]}: ${usd(p)}"><i>${d}</i><b>${short(p)}</b></button>`;
+    }
     function draw() {
       const ym = months[mi]; if (!ym) return;
-      const [y, m] = ym.split('-').map(Number), first = new Date(Date.UTC(y, m - 1, 1)), nd = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      let html = ['Mon','Tue','Wed','Thu','Fri'].map(d => `<span class="cal-dow">${d}</span>`).join(''), net = 0, g = 0, r = 0;
-      const lead = (first.getUTCDay() + 6) % 7; for (let i = 0; i < (lead > 4 ? 0 : lead); i++) html += '<span class="cal-x"></span>';
-      for (let d = 1; d <= nd; d++) {
-        const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); if (wd === 0 || wd === 6) continue;
-        const k = `${ym}-${String(d).padStart(2, '0')}`, x = map.get(k);
-        if (k > D.to) break;
-        if (!x) { html += `<span class="cal-d off"><i>${d}</i></span>`; continue; }
-        const p = x[1]; net += p; p > 0 ? g++ : r++;
-        const a = Math.min(1, Math.abs(p) / scale), fw = k >= FZ ? ' fw' : '';
-        html += `<button type="button" class="cal-d ${p > 0 ? 'up' : 'dn'}${fw}" style="--a:${(.18 + a * .62).toFixed(2)}" data-k="${k}" title="${d} ${MON[m - 1]}: ${usd(p)}"><i>${d}</i><b>${short(p)}</b></button>`;
+      const [y, m] = ym.split('-').map(Number), first = Date.UTC(y, m - 1, 1), last = Date.UTC(y, m, 0), DAY = 864e5;
+      let html = ['Mon','Tue','Wed','Thu','Fri','Week'].map(d => `<span class="cal-dow${d === 'Week' ? ' wk' : ''}">${d}</span>`).join(''), net = 0, g = 0, r = 0;
+      let mon = first - ((new Date(first).getUTCDay() + 6) % 7) * DAY;
+      if (new Date(first).getUTCDay() % 6 === 0) mon += 7 * DAY;  // month starts on a weekend: first row is the next week
+      for (; mon <= last; mon += 7 * DAY) {
+        if (iso(mon) > D.to) break;
+        let wn = 0, wt = 0, any = false;
+        for (let i = 0; i < 5; i++) {
+          const t = mon + i * DAY, k = iso(t), inM = t >= first && t <= last, x = k <= D.to ? map.get(k) : null;
+          if (k > D.to) { html += '<span class="cal-x"></span>'; continue; }
+          html += cell(k, x, inM);
+          if (x) { wn += x[1]; wt += x[2]; any = true; if (inM) { net += x[1]; x[1] > 0 ? g++ : r++; } }
+        }
+        html += any ? `<span class="cal-d cal-wk ${wn > 0 ? 'up' : 'dn'}" title="Week of ${new Date(mon).getUTCDate()} ${MON[new Date(mon).getUTCMonth()]}: ${usd(wn)}, ${wt} trades"><i>Week</i><b>${short(wn)}</b></span>` : '<span class="cal-d cal-wk off"><i>Week</i></span>';
       }
       grid.innerHTML = html;
-      root.querySelector('.cal-m').innerHTML = `${new Date(Date.UTC(y, m - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${y} <span class="cal-tot ${net > 0 ? 'up' : 'dn'}">${usd(net)}</span>`;
+      root.querySelector('.cal-m').innerHTML = `${new Date(first).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${y} <span class="cal-tot ${net > 0 ? 'up' : 'dn'}">${usd(net)}</span>`;
       root.querySelector('.cal-sum').innerHTML = `<span class="up">${g} green</span> · <span class="dn">${r} red</span>`;
       root.querySelector('.cal-prev').disabled = mi === 0; root.querySelector('.cal-next').disabled = mi === months.length - 1;
       tip.textContent = TIP;
       grid.querySelectorAll('.cal-d[data-k]').forEach(b => b.onclick = () => {
         grid.querySelectorAll('.cal-d.on').forEach(o => o.classList.remove('on')); b.classList.add('on');
         const x = map.get(b.dataset.k), dt = new Date(b.dataset.k + 'T00:00:00Z');
-        tip.innerHTML = `<b>${DOW[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}</b> · <span class="${x[1] > 0 ? 'up' : 'dn'}">${usd(x[1])}</span> · ${x[2]} trade${x[2] === 1 ? '' : 's'}, ${x[3]} won${b.dataset.k >= FZ ? ' · new data' : ''}`;
+        tip.innerHTML = `<b>${DOW[dt.getUTCDay()]} ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}</b> · <span class="${x[1] > 0 ? 'up' : 'dn'}">${usd(x[1])}</span> · ${x[2]} trade${x[2] === 1 ? '' : 's'}, ${x[3]} won${b.dataset.k >= FZ && !x[6] ? ' · new data' : ''}`;
       });
     }
     root.querySelector('.cal-prev').onclick = () => { if (mi > 0) { mi--; draw(); } };
@@ -136,7 +147,7 @@
       const sel = k === '*' ? pool : pool.filter(s => keyOf(s) === k);
       const days = combine(sel), ins = days.filter(d => d[0] < FZ);
       const box = sec.querySelector('.trk-chart'), cw = Math.max(300, box.clientWidth || 900);
-      box.innerHTML = chart(days, cw, cw < 600 ? Math.round(cw * .62) : 250);
+      box.innerHTML = chart(days, cw, cw < 600 ? Math.round(cw * .62) : 250, sel.length === 1 ? (sel[0].fz || FZ) : FZ);
       sec.querySelector('.trk-sel').textContent = sel.length === 1 ? sel[0].name : (k === '*' ? 'All combined' : `${nameOf(k)}, combined`);
       setRow(sec.querySelector('.isk'), stats(ins), animate);
       cal.set(days);
