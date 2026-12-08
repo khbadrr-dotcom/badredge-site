@@ -611,6 +611,7 @@ function applyPrefs() {
   h12 = prefs.hour12;
   SETTINGS.clockZone = prefs.zone === 'auto' ? AUTO_ZONE : prefs.zone;
   applyTheme();
+  try { window.webkit?.messageHandlers?.lock?.postMessage(!!prefs.locked); } catch (e) {}   // the Mac app pins its window
 }
 function savePrefs() {
   try { localStorage.setItem('be.prefs', JSON.stringify(prefs)); } catch (e) {}
@@ -736,7 +737,7 @@ function drawSheet() {
       row('Position', checks([['Locked in place', prefs.locked, () => prefs.locked = !prefs.locked]]));
     if (canGrow())
       row('Layout', seg([['strip', 'Strip'], ['tiles', 'Tiles']], view.innerWidth / (view.innerHeight - grew) >= 5 ? 'strip' : 'tiles', v => {
-        closeSheet(); try { v === 'strip' ? view.resizeTo(1180, 190) : view.resizeTo(960, 440); } catch (e) {}
+        closeSheet(); try { const m = window.webkit?.messageHandlers?.layout; m ? m.postMessage(v) : v === 'strip' ? view.resizeTo(1180, 190) : view.resizeTo(960, 440); } catch (e) {}
       }));
   }
   const x = add(el('button', 'x', 'Close')); x.type = 'button'; x.onclick = closeSheet;
