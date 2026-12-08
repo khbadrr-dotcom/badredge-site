@@ -1476,7 +1476,7 @@ def clock():
                          {"src": "/assets/clock/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
               open(os.path.join(d, "manifest.json"), "w"), indent=1)
     open(os.path.join(d, "sw.js"), "w").write("""// Keeps the clock working offline. Network first, so a new version or calendar is picked up on the next open.
-const C = 'be-clock-v2';
+const C = 'be-clock-v3';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/tools/clock/app/', '/tools/clock/calendar.json'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('be-clock-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -1504,7 +1504,7 @@ self.addEventListener('fetch', e => {
     <div class="card reveal"><span class="tagline">iPhone and iPad</span><h3>Add to Home Screen</h3><p>Open the clock in Safari, tap Share, then Add to Home Screen. It opens full screen like an app.</p></div>
   </div>
   <div class="callout" style="margin-top:32px;max-width:820px">
-    <p><strong>How it counts.</strong> Session opens are exchange opens in each market's own time: Tokyo 09:00, London 08:00, New York 09:30. Clock changes in London and New York are handled for you. The initial balance is the first 60 minutes after each open. Release dates come from the official BLS, BEA, Census and Federal Reserve schedules. Resize the window to switch between the strip and three tiles. Light or dark follows your device.</p>
+    <p><strong>How it counts.</strong> Session opens are exchange opens in each market's own time: Tokyo 09:00, London 08:00, New York 09:30. Clock changes in London and New York are handled for you. The initial balance shown here is the 60 minutes before each open. Release dates come from the official BLS, BEA, Census and Federal Reserve schedules. Resize the window to switch between the strip and three tiles. Light or dark follows your device.</p>
     <p style="margin-top:12px"><strong>Make it yours.</strong> Hover the clock and press the settings icon in the corner: 12 or 24 hour time, your time zone, which sessions to show, theme, and alerts for a session open, a finished initial balance, or five minutes before a release. Click the release tile for this week and next. Under the 1H candle is the usual high-to-low range for this hour over the last 12 months, for gold, the S&amp;P 500, the Nasdaq or the Dow. It is a past median, not a forecast.</p>
   </div>
   <p class="ev-src-note" style="margin-top:18px">A clock and a calendar. Not a signal and not investment advice.</p>

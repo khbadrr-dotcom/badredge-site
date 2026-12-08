@@ -33,7 +33,7 @@
 const SETTINGS = {
   clockZone: 'auto',            // 'auto' = this computer's own time zone; or a fixed one such as 'Asia/Riyadh'
   hour12: true,                 // false = 24-hour times
-  initialBalanceMinutes: 60,    // initial balance = first 60 minutes after the open
+  initialBalanceMinutes: 60,    // initial balance = the 60 minutes before the open
   theme: 'auto',                // 'auto' follows the device; or 'dark' / 'light'
   moon: 'mark',                 // 'mark' = moon with the wordmark; 'ring' = moon alone with a seconds ring
   icon: '/assets/clock/icon-192.png',                     // picture for system notifications
@@ -477,7 +477,7 @@ function sessionEvents(t) {
       if (wd === 0 || wd === 6) continue;                    // markets are shut at the weekend
       const hol = holidayOn(open, s.zone);                   // full-day closes from the calendar
       if (hol && ((s.name === 'New York' && hol[2] === 'closed') || (s.name === 'London' && (hol[2] === 'uk' || /UK banks closed/.test(hol[6]))))) continue;
-      out.push({ name: s.name, open, ibEnd: open + SETTINGS.initialBalanceMinutes * MIN,
+      out.push({ name: s.name, open, ibStart: open - SETTINGS.initialBalanceMinutes * MIN, ibEnd: open,   // the hour before the open
                  close: zoned(p.y, p.m, p.d + k, ch, cm, s.zone) });
     }
   }
@@ -486,8 +486,9 @@ function sessionEvents(t) {
 function sessionState(t) {
   const ev = sessionEvents(t);
   const live = ev.filter(e => e.open <= t && t < e.close);   // sessions open right now
-  const cur = live.length ? live[live.length - 1]            // the one that opened most recently
-                          : ev.find(e => e.open > t);        // otherwise the next to open
+  const cur = ev.find(e => e.ibStart <= t && t < e.open)     // a session whose initial balance is forming comes first
+           || (live.length ? live[live.length - 1]           // then the one that opened most recently
+                           : ev.find(e => e.open > t));      // otherwise the next to open
   return { cur, next: ev.find(e => e.open > t && e !== cur) };
 }
 
@@ -783,8 +784,10 @@ function alertsTick(t) {
   if (t <= from || t - from > 90000 || !(a.open || a.ib || a.news)) return;   // skip the first run and wake from sleep
   const hit = at => from < at && at <= t;
   if (a.open || a.ib) for (const e of sessionEvents(t)) {
-    if (a.open && hit(e.open)) notify(e.name + ' session open', clockTime(e.open));
-    if (a.ib && hit(e.ibEnd)) notify(e.name + ' initial balance set', clockRange(e.open, e.ibEnd));
+    if (!hit(e.open)) continue;                               // the initial balance is set at the open, so one notice covers both
+    if (a.open && a.ib) notify(e.name + ' open, initial balance set', clockRange(e.ibStart, e.ibEnd));
+    else if (a.open) notify(e.name + ' session open', clockTime(e.open));
+    else notify(e.name + ' initial balance set', clockRange(e.ibStart, e.ibEnd));
   }
   if (a.news) for (const e of CAL.events) {
     const at = Date.parse(e[0]);
@@ -825,14 +828,14 @@ function render() {
 
   // session
   const { cur, next } = sessionState(t);
-  const opened = t >= cur.open, forming = opened && t < cur.ibEnd;
+  const opened = t >= cur.open, forming = !opened && t >= cur.ibStart;   // initial balance = the hour before the open
   set($('sstate'), opened ? '<span class="on"><span class="live"></span>Open now</span>' : 'Next session');
   set($('sname'), cur.name);
   $('ibRow').classList.toggle('on', forming);
   $('ibRow').classList.toggle('done', opened && !forming);   // already set: dim it
-  set($('ibT'), clockRange(cur.open, cur.ibEnd));
-  set($('ibC'), !opened ? countdown(cur.ibEnd - t) + '<small>until set</small>'
-              : forming ? countdown(cur.ibEnd - t) + '<small>left to form</small>'
+  set($('ibT'), clockRange(cur.ibStart, cur.ibEnd));
+  set($('ibC'), forming ? countdown(cur.ibEnd - t) + '<small>left to form</small>'
+              : !opened ? countdown(cur.ibStart - t) + '<small>until it starts</small>'
               : 'Set<small>at ' + clockTime(cur.ibEnd) + '</small>');
   $('openRow').classList.toggle('next', !opened);
   set($('openT'), clockTime(cur.open));
