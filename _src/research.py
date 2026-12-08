@@ -156,7 +156,14 @@ def _spark(eq, w, h, cls, area=False):
 
 PK_JS = ("<script>(()=>{const w=document.querySelector('.pk-wrap');if(!w)return;const r=w.querySelector('.pk-rows');"
          "w.querySelectorAll('.pk-sort button').forEach(b=>b.onclick=()=>{w.querySelectorAll('.pk-sort button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});"
-         "const k=b.dataset.k;[...r.children].sort((a,c)=>c.dataset[k]-a.dataset[k]).forEach(e=>r.appendChild(e))})})();</script>")
+         "const k=b.dataset.k;[...r.children].sort((a,c)=>c.dataset[k]-a.dataset[k]).forEach(e=>r.appendChild(e))});"
+         # Family card above the table: tap a family to show only its rows; tap again or "Show all" to clear.
+         "const fm=document.querySelectorAll('.fm-btn'),cap=w.querySelector('.pk-cap'),cap0=cap.textContent,clr=w.querySelector('.pk-clear'),tot=w.querySelector('.pk-tot');let cur='';"
+         "const show=f=>{cur=f;[...r.children].forEach(e=>e.hidden=!!f&&e.dataset.fam!==f);tot.hidden=!!f;clr.hidden=!f;"
+         "fm.forEach(b=>{const on=b.dataset.fam===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});"
+         "cap.textContent=f?'Showing '+[...fm].find(b=>b.dataset.fam===f).dataset.label+' only':cap0};"
+         "fm.forEach(b=>b.onclick=()=>{show(cur===b.dataset.fam?'':b.dataset.fam);if(cur)w.scrollIntoView({behavior:'smooth',block:'start'})});"
+         "clr.onclick=()=>show('')})();</script>")
 
 
 def picks_list():
@@ -166,7 +173,7 @@ def picks_list():
     for n, mk, ch, sl, t, w, pf, net, dd, *_ in sorted(PICKS, key=lambda p: -p[7]):
         eq = _curve(n)
         sh, so = _ratios([_BY_NAME[n.replace("&amp;", "&")]])
-        rows.append(f'''<details class="pk" data-net="{net}" data-wr="{w}" data-sh="{sh}">
+        rows.append(f'''<details class="pk" data-fam="{sl}" data-net="{net}" data-wr="{w}" data-sh="{sh}">
   <summary>
     <span class="pk-name"><b>{n}</b><small>{mk} &middot; {ch}<span class="pk-mwr">{w:.1f}% win rate</span></small></span>
     {_spark(eq, 120, 32, "pk-sp")}
@@ -194,7 +201,7 @@ def picks_list():
 </details>''')
     t, w, pf, net, dd, *_ = PICKS_TOTAL
     return f'''<div class="pk-wrap">
-  <div class="pk-top"><span class="pk-cap">Last year, in-sample &middot; 1 micro &middot; after fees and slippage</span>
+  <div class="pk-top"><span class="pk-cap" aria-live="polite">Last year, in-sample &middot; 1 micro &middot; after fees and slippage</span><button type="button" class="pk-clear" hidden>Show all</button>
     <div class="pk-sort" role="group" aria-label="Rank by"><span>Rank by</span><button type="button" class="on" data-k="net" aria-pressed="true">Net</button><button type="button" data-k="wr" aria-pressed="false">Win rate</button><button type="button" data-k="sh" aria-pressed="false">Sharpe</button></div></div>
   <div class="pk-head" aria-hidden="true"><span>Strategy</span><span>Equity</span><span>Win rate</span><span title="Annualised, daily net">Sharpe</span><span title="Annualised, downside days only">Sortino</span><span>PF</span><span>Net</span><span></span></div>
   <div class="pk-rows">{"".join(rows)}</div>
@@ -622,12 +629,39 @@ def _plain(name):
 
 PICK_WINDOW = f"Last year, {LAST_YEAR} · in-sample · 1 contract · after costs"
 
+# Short labels for the family card on the Strategy Lab page.
+FAM_LABEL = {"orb-v4": "ORB v4", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
+             "orb-pro-max": "ORB Pro Max", "orb-break-and-hold": "ORB Break and Hold", "index-book": "Index Book B3",
+             "nightly-drift": "Nightly rule"}
+MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platinum", "Micro WTI Crude": "Crude Oil",
+             "Micro Russell 2000": "Russell 2000", "Micro Nasdaq": "Nasdaq 100", "Micro Copper": "Copper",
+             "Micro EUR/USD": "Euro", "Micro Dow": "Dow Jones", "Micro S&amp;P 500": "S&amp;P 500"}
+
+
+def family_card():
+    """One row per family, combined from the same trade files as the table. Each row filters the table below."""
+    fams = {}
+    for p in sorted(PICKS, key=lambda p: -p[7]):
+        fams.setdefault(p[3], []).append(p)
+    rows = []
+    for sl, ps in fams.items():
+        t, w, pf, net, dd = _stats(_in_sample([_BY_NAME[p[0].replace("&amp;", "&")] for p in ps]))
+        mk = ", ".join(dict.fromkeys(MKT_SHORT.get(p[1], p[1]) for p in ps))
+        rows.append((net, sl, FAM_LABEL.get(sl, sl), mk, w, pf, dd))
+    rows.sort(key=lambda r: -r[0])
+    top = max(r[0] for r in rows) or 1
+    body = "".join(f'''<div class="fm-row"><button type="button" class="fm-btn" data-fam="{sl}" data-label="{lab}" aria-pressed="false">
+  <span class="fm-name"><b>{lab}</b><small>{mk}</small></span>
+  <span class="hb-track"><i class="hb-bar" style="width:{max(net, 0) / top * 100:.1f}%"></i></span>
+  <span class="fm-v"><em>{_usd(net)}</em>net</span><span class="fm-v"><em>{w:.1f}%</em>win rate</span><span class="fm-v fm-pf"><em>{pf:.2f}</em>PF &middot; DD ${dd:,}</span>
+</button><a class="fm-go" href="{family_url(sl)}" aria-label="How {lab} works">&rsaquo;</a></div>''' for net, sl, lab, mk, w, pf, dd in rows)
+    return f'''<figure class="viz fm"><figcaption><b>Results by family</b><span>{PICK_WINDOW} &middot; Exploratory &middot; requires forward testing. Tap a family to show only its strategies in the table below.</span></figcaption>
+  <div class="fm-body">{body}</div></figure>'''
+
 
 def picks_overview():
     t = PICKS_TOTAL
     href = lambda p: f"/research/backtested/{p[3]}/"
-    wr = sorted(PICKS, key=lambda p: -p[5])
-    pf = sorted(PICKS, key=lambda p: -p[6])
     nd = sorted(PICKS, key=lambda p: -p[7])
     return f"""
   <div class="stats reveal">
@@ -636,10 +670,7 @@ def picks_overview():
     <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
     <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
   </div>
-  <div class="viz-grid">
-    {hbars([(p[0], p[5], href(p), p[1]) for p in wr], "Win rate by strategy", PICK_WINDOW, unit="%", max_v=100)}
-    {hbars([(p[0], p[6], href(p), p[1]) for p in pf], "Profit factor by strategy", "Gross profit divided by gross loss. Bars are capped at 5; the label shows the full value.", fmt="{:.2f}", ref=1.0, ref_label="1.0 = break-even", max_v=5)}
-  </div>
+  {family_card()}
   {paired([(p[0], p[7], p[8], href(p)) for p in nd], "Net result against the worst drawdown", PICK_WINDOW, "Net after costs", "Max drawdown")}
   <p class="note">Charts and table show the same in-sample numbers. Every strategy requires forward testing on new data before any real-money use.</p>
 """
