@@ -477,6 +477,15 @@ SESSIONS = [  # key, name, IANA zone, open, close (local exchange time, Mon-Fri)
     ("ny", "New York", "America/New_York", "08:00", "17:00"),
 ]
 
+# Quick risk tab on the homepage board: symbol, dollars per point, tick label, tick size, default stop in points (CME specs).
+RISK_MARKETS = [
+    ("GC", 100, "0.10", 0.1, 6.5),
+    ("MGC", 10, "0.10", 0.1, 6.5),
+    ("MES", 5, "0.25", 0.25, 8),
+    ("MNQ", 2, "0.25", 0.25, 30),
+    ("MYM", 0.5, "1", 1, 60),
+]
+
 
 HOL_LABEL = {"early": "Early close", "closed": "Closed", "short": "Half day", "bank": "Bank holiday", "uk": "UK holiday"}
 
@@ -528,10 +537,13 @@ def market_board():
         for t, title, per, src in cal["events"]]
     rows += [holiday_row(*h) for h in cal.get("holidays", [])]
     ev = "".join(r for _, _, r in sorted(rows, key=lambda r: (r[0], r[1])))
+    rk_js = json.dumps([[m[0], m[1], m[2], m[3], m[4]] for m in RISK_MARKETS])
+    rk_chips = "".join(f'<button type="button" data-i="{i}" aria-pressed="{str(i == 1).lower()}">{m[0]}</button>' for i, m in enumerate(RISK_MARKETS))
     return f'''    <div class="term board reveal">
-      <div class="term-bar"><div class="mb-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="mk">Sessions</button><button role="tab" aria-selected="false" data-tab="ev">High impact</button></div><span class="term-tag ss-tz">Your time</span></div>
+      <div class="term-bar"><div class="mb-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="mk">Sessions</button><button role="tab" aria-selected="false" data-tab="ev">High impact</button><button role="tab" aria-selected="false" data-tab="rk">Risk</button></div><span class="term-tag ss-tz">Your time</span></div>
       <div class="mb-pane" data-pane="mk"><div class="fx-head"><div class="fx-now-time"><b class="fx-clock-main">--:--</b><span class="fx-date">&nbsp;</span></div><div class="fx-status"><i></i><span>&nbsp;</span></div></div><div class="fx-body"><div class="fx-axis"><span class="fx-axis-l">Sessions</span><div class="fx-ticks">{ticks}</div></div>{ses}<div class="fx-row fx-flow-row"><div class="fx-id"><b>Overlap</b><span class="fx-clock">Sessions open</span></div><svg class="fx-flow" viewBox="0 0 960 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="fx-area" d=""/><path class="fx-line" d=""/></svg></div><div class="fx-plot" aria-hidden="true"><i class="fx-now"><em>--:--</em></i></div></div><p class="ev-src-note">Forex session hours in your time zone, detected from your browser. The market trades Sunday 17:00 to Friday 17:00 New York. Holidays are not shown.</p></div>
       <div class="mb-pane" data-pane="ev" hidden><div class="ev-next"><span class="dot"></span><span class="ev-next-txt">Next release</span></div>{ev}<p class="ev-src-note">US high-impact releases from the official BLS, BEA, Census and Fed schedules, plus US and UK holidays with CME hours for index and gold futures. Shown in your time. Check holiday hours with your prop firm.</p></div>
+      <div class="mb-pane rk" data-pane="rk" hidden><div class="rk-body"><div class="rk-mk" role="group" aria-label="Market">{rk_chips}</div><div class="rk-in"><label>Risk per trade, $<input id="rk-risk" type="number" inputmode="decimal" min="0" step="10" value="250"></label><label>Stop, points<input id="rk-stop" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"></label></div><div class="rk-out"><div class="rk-big"><b class="num" id="rk-n">3</b><span id="rk-nl">contracts</span></div><dl class="rk-rows"><div><dt>Real risk</dt><dd class="num" id="rk-real">$195</dd></div><div><dt>Per contract</dt><dd class="num" id="rk-per">$65.00</dd></div><div><dt>One tick</dt><dd class="num" id="rk-tick">0.10 = $1.00</dd></div></dl></div><div class="rk-meter" aria-hidden="true"><i id="rk-bar" style="width:78%"></i></div><p class="rk-msg" id="rk-msg">78% of your risk used. Contracts round down, never up.</p></div><p class="ev-src-note">Contract values from CME specifications. Commissions and slippage are not included. Educational tool, not a recommendation.</p></div>
     </div>
     <script>(function(){{var b=document.querySelector('.board');if(!b)return;
 b.querySelectorAll('[data-tab]').forEach(function(t){{t.onclick=function(){{b.querySelectorAll('[data-tab]').forEach(function(x){{x.setAttribute('aria-selected',x===t)}});b.querySelectorAll('[data-pane]').forEach(function(p){{p.hidden=p.dataset.pane!==t.dataset.tab}})}}}});
@@ -569,6 +581,20 @@ if(hol?new Date(r.dataset.end)<now:d<now){{if(!hol)past=r;return}}if(shown<8){{r
 if(past){{past.hidden=false;past.classList.add('past')}}
 if(next){{var m=Math.round((next-now)/60000),dd=Math.floor(m/1440),h=Math.floor(m%1440/60);b.querySelector('.ev-next-txt').textContent='Next release in '+(dd?dd+'d ':'')+(h?h+'h ':'')+(dd?'':(m%60)+'m')}}
 }})();</script>
+    <script>(function(){{var b=document.querySelector('.board .rk');if(!b)return;
+var M={rk_js},cur=1,R=b.querySelector('#rk-risk'),S=b.querySelector('#rk-stop'),K='be-risk';
+function $(i){{return b.querySelector('#'+i)}}
+function usd(v,d){{return '$'+v.toLocaleString('en-US',{{minimumFractionDigits:d,maximumFractionDigits:d}})}}
+function save(){{try{{localStorage.setItem(K,JSON.stringify({{m:cur,r:R.value}}))}}catch(e){{}}}}
+function calc(){{var m=M[cur],r=parseFloat(R.value)||0,st=parseFloat(S.value)||0,per=st*m[1],n=per>0?Math.floor(r/per+1e-9):0,real=n*per,pc=r>0?Math.min(100,real/r*100):0;
+$('rk-n').textContent=n;$('rk-nl').textContent=n===1?'contract':'contracts';
+$('rk-real').textContent=usd(real,real%1?2:0);$('rk-per').textContent=usd(per,per<1000?2:0);
+$('rk-tick').textContent=m[2]+' = '+usd(m[3]*m[1],2);$('rk-bar').style.width=pc+'%';
+$('rk-msg').textContent=!st||!r?'Enter your risk and your stop.':n===0?'One contract risks '+usd(per,per<1000?2:0)+', more than your risk per trade.':Math.round(pc)+'% of your risk used. Contracts round down, never up.';save()}}
+function pick(i,keep){{cur=i;b.querySelectorAll('.rk-mk button').forEach(function(x){{x.setAttribute('aria-pressed',+x.dataset.i===i)}});if(!keep)S.value=M[i][4];calc()}}
+b.querySelectorAll('.rk-mk button').forEach(function(x){{x.onclick=function(){{pick(+x.dataset.i)}}}});R.oninput=calc;S.oninput=calc;
+try{{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv){{if(sv.r)R.value=sv.r;if(M[sv.m]){{pick(sv.m);return}}}}}}catch(e){{}}
+pick(1,true)}})();</script>
 '''
 
 
