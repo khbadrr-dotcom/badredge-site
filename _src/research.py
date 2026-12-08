@@ -36,17 +36,17 @@ NFA = ("Research notes for education only. Not financial advice, not a recommend
 SHOW_REPLAY = False
 PICKS = [
     # name, market, chart, family slug, trades, win%, pf, net, maxdd, replay net, replay win%, replay pf
-    ("MGC ORB Pro Max", "Micro Gold", "5m", "orb-pro-max", 323, 70.6, 2.20, 7403, 714, -4666, 52.4, 0.71),
-    ("MES ORB Pro Max", "Micro S&amp;P 500", "5m", "orb-pro-max", 76, 71.1, 2.34, 821, 180, 77, 58.3, 1.02),
+    ("MGC ORB Imbalance", "Micro Gold", "5m", "orb-imbalance", 323, 70.6, 2.20, 7403, 714, -4666, 52.4, 0.71),
+    ("MES ORB Imbalance", "Micro S&amp;P 500", "5m", "orb-imbalance", 76, 71.1, 2.34, 821, 180, 77, 58.3, 1.02),
     ("MYM ORB Break &amp; Hold", "Micro Dow", "5m", "orb-break-and-hold", 245, 70.6, 1.80, 2660, 415, -1812, 64.0, 0.89),
-    ("MYM ORB Pro Max", "Micro Dow", "15m", "orb-pro-max", 122, 79.5, 2.99, 1844, 175, -2074, 53.0, 0.80),
-    ("MGC ORB v4", "Micro Gold", "1m", "orb-v4", 152, 80.3, 3.13, 9517, 952, -374, 66.1, 0.98),
+    ("MYM ORB Imbalance", "Micro Dow", "15m", "orb-imbalance", 122, 79.5, 2.99, 1844, 175, -2074, 53.0, 0.80),
+    ("MGC ORB Two-Window", "Micro Gold", "1m", "orb-two-window", 152, 80.3, 3.13, 9517, 952, -374, 66.1, 0.98),
     ("MGC IB Multi-Session", "Micro Gold", "1m", "initial-balance", 231, 79.7, 1.75, 5006, 845, -2733, 75.6, 0.78),
     ("MNQ IB Multi-Session", "Micro Nasdaq", "1m", "initial-balance", 417, 81.1, 2.14, 8383, 633, -2803, 73.4, 0.91),
-    ("SIL ORB v4", "Micro Silver", "1m", "orb-v4", 145, 90.3, 4.47, 21156, 883, -2657, 74.7, 0.86),
-    ("PL ORB v4", "Platinum", "1m", "orb-v4", 79, 88.6, 11.41, 13839, 584, -967, 67.7, 0.96),
-    ("M2K ORB v4", "Micro Russell 2000", "1m", "orb-v4", 78, 94.9, 8.24, 1082, 53, -1006, 62.4, 0.59),
-    ("MCL ORB v4", "Micro WTI Crude", "1m", "orb-v4", 151, 83.4, 4.35, 2645, 184, -2210, 66.3, 0.75),
+    ("SIL ORB Two-Window", "Micro Silver", "1m", "orb-two-window", 145, 90.3, 4.47, 21156, 883, -2657, 74.7, 0.86),
+    ("PL ORB Two-Window", "Platinum", "1m", "orb-two-window", 79, 88.6, 11.41, 13839, 584, -967, 67.7, 0.96),
+    ("M2K ORB Two-Window", "Micro Russell 2000", "1m", "orb-two-window", 78, 94.9, 8.24, 1082, 53, -1006, 62.4, 0.59),
+    ("MCL ORB Two-Window", "Micro WTI Crude", "1m", "orb-two-window", 151, 83.4, 4.35, 2645, 184, -2210, 66.3, 0.75),
     ("MHG IB Multi-Session", "Micro Copper", "1m", "initial-balance", 375, 50.7, 1.59, 7156, 796, -7611, 41.1, 0.83),
     ("M6E IB Multi-Session", "Micro EUR/USD", "1m", "initial-balance", 137, 73.7, 2.13, 1102, 168, -1064, 56.0, 0.88),
     ("MYM Nightly Rule", "Micro Dow", "1m", "nightly-drift", 240, 77.1, 1.15, 1338, 1228, 4509, 76.7, 1.15),
@@ -223,7 +223,7 @@ def badge(status):
 # ---------------------------------------------------------------------------------------------------------------
 FAMILIES = [
     dict(
-        slug="orb-pro-max", name="Opening range breakout: Pro Max", status="no-edge", group="Opening range and session",
+        slug="orb-imbalance", name="Opening range: Imbalance", status="no-edge", group="Opening range and session",
         markets="MGC, MES, MYM, MNQ, SIL, PL", scope="5m and 15m charts · tuned on Oct 2025 to Oct 2026 · replayed on Oct 2021 to Oct 2025",
         idea="Mark the high and low of a fixed 30-minute window. Trade the first close beyond that range, or the first fair-value gap that forms after it, with the stop on the other side of the range.",
         tested=[
@@ -260,7 +260,7 @@ FAMILIES = [
         lesson="A walk-forward collapse (large profit on the half you chose from, a loss on the next half) is the fastest way to spot an over-fitted setting.",
     ),
     dict(
-        slug="orb-v4", name="Opening range: two-window v4", status="no-edge", group="Opening range and session",
+        slug="orb-two-window", name="Opening range: Two-Window", status="no-edge", group="Opening range and session",
         markets="MGC, MNQ, SIL, PL, M2K, MCL, MHG, M6E, MYM", scope="1m charts · tuned on the last 12 months · replayed on 2021 to 2025",
         idea="Two independent opening-range windows per day. Entry on a candle close beyond enabled range levels, with an optional 'reclaim' entry and an opening-range size filter.",
         tested=[
@@ -631,8 +631,8 @@ def _plain(name):
 PICK_WINDOW = f"Last year, {LAST_YEAR} · in-sample · 1 contract · after costs"
 
 # Short labels for the family card on the Strategy Lab page.
-FAM_LABEL = {"orb-v4": "ORB v4", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
-             "orb-pro-max": "ORB Pro Max", "orb-break-and-hold": "ORB Break and Hold", "index-book": "Index Book B3",
+FAM_LABEL = {"orb-two-window": "ORB Two-Window", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
+             "orb-imbalance": "ORB Imbalance", "orb-break-and-hold": "ORB Break and Hold", "index-book": "Index Book B3",
              "nightly-drift": "Nightly rule"}
 MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platinum", "Micro WTI Crude": "Crude Oil",
              "Micro Russell 2000": "Russell 2000", "Micro Nasdaq": "Nasdaq 100", "Micro Copper": "Copper",
