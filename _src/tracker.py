@@ -26,6 +26,7 @@ def _last_before_freeze():
 
 
 IN_WIN = f"{_d(DATA['from'])} – {_d(_last_before_freeze())}"
+ALL_WIN = f"{_d(DATA['from'])} – {_d(DATA['to'])}"
 OUT_WIN = f"{_d(DATA['freeze'])} – {_d(DATA['to'])}"
 
 
@@ -76,9 +77,10 @@ def card(family=None):
   <div class="trk-card">
     <div class="lbls"><span class="lbl"><i></i>Hypothetical backtest · after costs</span><span class="lbl">Exploratory · in forward testing</span><span class="lbl f"><i></i>Forward data · updated every Saturday · one set of settings across the whole chart</span></div>
     <div class="trk-chart" aria-label="Equity curve with drawdown underneath"></div>
-    <div class="sec-t">In-sample · {IN_WIN} · <span class="trk-sel"></span></div>
+    <div class="sec-t">In-sample + forward · {ALL_WIN} · updated every Saturday · <span class="trk-sel"></span></div>
     <dl class="k row isk">{_k('Net after costs','net')}{_k('Max drawdown','dd')}{_k('Profit factor','pf')}{_k('Win rate','wr')}{_k('Trades','tr')}{_k('Green days','g')}{_k('Red days','r')}{_k('Longest green streak','mg')}{_k('Longest red streak','mr')}</dl>
-    <p class="foot-note">Hypothetical results for one contract per strategy, after fees and one tick of slippage on each side. The in-sample period falls inside the year the settings were picked on, so it is flattered by that search. Drawdown is measured on daily closes. {_late(ss)}{_tuned(ss)} Not financial advice and not a signal.</p>
+    <p class="trk-fwd"></p>
+    <p class="foot-note">The cards cover the whole record, the in-sample year plus every forward week added on Saturdays. Hypothetical results for one contract per strategy, after fees and one tick of slippage on each side. The in-sample period falls inside the year the settings were picked on, so it is flattered by that search. Drawdown is measured on daily closes. {_late(ss)}{_tuned(ss)} Not financial advice and not a signal.</p>
   </div>
   <div class="trk-card trk-calc">
       <div class="cal" aria-label="Daily results calendar">
