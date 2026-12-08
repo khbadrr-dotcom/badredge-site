@@ -1016,7 +1016,7 @@ def tools_index():
       <h2>Session <span class="gold">clock.</span></h2>
       <p>Sessions, the pre-open hour, candle time left and today's high-impact US release in one strip. Installs on Windows, Mac, iPhone and iPad.</p>
       <span class="btn primary">Get the clock</span></div>
-    <img class="cs-dark" src="/assets/clock/strip-dark.webp" alt="The session clock as a wide strip" width="3000" height="420" loading="lazy" decoding="async">
+    <img class="cs-dark" src="/assets/clock/strip-dark.webp?v=2" alt="The session clock as a wide strip" width="3000" height="420" loading="lazy" decoding="async">
   </a>
 </div></section>
 <section class="band" id="indicators"><div class="wrap">
@@ -1495,8 +1495,8 @@ self.addEventListener('fetch', e => {
 </div></section>
 <section style="padding-top:8px"><div class="wrap">
   <a class="clock-shot reveal" href="/tools/clock/app/" aria-label="Open the clock">
-    <img class="cs-dark" src="/assets/clock/strip-dark.webp" alt="The session clock as a wide strip: time, New York session with its pre-open hour countdown, 1H and 4H candle timers, and the next high-impact release" width="3000" height="420" decoding="async">
-    <img class="cs-light" src="/assets/clock/strip-light.webp" alt="The same clock in the light theme" width="3000" height="420" decoding="async">
+    <img class="cs-dark" src="/assets/clock/strip-dark.webp?v=2" alt="The session clock as a wide strip: time, New York session with its pre-open hour countdown, 1H and 4H candle timers, and the next high-impact release" width="3000" height="420" decoding="async">
+    <img class="cs-light" src="/assets/clock/strip-light.webp?v=2" alt="The same clock in the light theme" width="3000" height="420" decoding="async">
   </a>
   <div class="grid-3" style="margin-top:28px">
     <div class="card reveal"><span class="tagline">Windows</span><h3>Install from Chrome or Edge</h3><p>Open the clock and press Install. It gets its own window and a taskbar icon. Float on top keeps a small copy above your charts.</p></div>
