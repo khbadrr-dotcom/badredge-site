@@ -1014,7 +1014,7 @@ def tools_index():
   <a class="ind-feature reveal" href="/tools/clock/">
     <div><span class="eyebrow">Free desk widget</span>
       <h2>Session <span class="gold">clock.</span></h2>
-      <p>Sessions, the initial balance window, candle time left and today's high-impact US release in one strip. Installs on Windows, Mac, iPhone and iPad.</p>
+      <p>Sessions, the pre-open hour, candle time left and today's high-impact US release in one strip. Installs on Windows, Mac, iPhone and iPad.</p>
       <span class="btn primary">Get the clock</span></div>
     <img class="cs-dark" src="/assets/clock/strip-dark.webp" alt="The session clock as a wide strip" width="3000" height="420" loading="lazy" decoding="async">
   </a>
@@ -1469,14 +1469,14 @@ def clock():
     typical = json.dumps({"as_of": tm["as_of"], "markets": tm["markets"]}, separators=(",", ":"))
     open(os.path.join(d, "app", "index.html"), "w", encoding="utf-8").write(widget.replace("{{CAL}}", feed).replace("{{TM}}", typical))
     open(os.path.join(d, "calendar.json"), "w", encoding="utf-8").write(feed + "\n")   # the widget re-reads this twice a day
-    json.dump({"name": "Badr Edge Clock", "short_name": "Clock", "description": "Sessions, initial balance, candle time left and high-impact US releases.",
+    json.dump({"name": "Badr Edge Clock", "short_name": "Clock", "description": "Sessions, pre-open hour, candle time left and high-impact US releases.",
                "start_url": "/tools/clock/app/", "scope": "/tools/clock/", "display": "standalone",
                "background_color": "#07080a", "theme_color": "#07080a",
                "icons": [{"src": "/assets/clock/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
                          {"src": "/assets/clock/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
               open(os.path.join(d, "manifest.json"), "w"), indent=1)
     open(os.path.join(d, "sw.js"), "w").write("""// Keeps the clock working offline. Network first, so a new version or calendar is picked up on the next open.
-const C = 'be-clock-v3';
+const C = 'be-clock-v4';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/tools/clock/app/', '/tools/clock/calendar.json'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('be-clock-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -1490,12 +1490,12 @@ self.addEventListener('fetch', e => {
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Free tool</span>
   <h1>Session clock</h1>
-  <p class="lede">Your local time, the session that is open or next, its initial balance window, the time left in the 1H and 4H candles, and today's high-impact US release. Free, no sign-up, works offline.</p>
+  <p class="lede">Your local time, the session that is open or next, the hour before its open, the time left in the 1H and 4H candles, and today's high-impact US release. Free, no sign-up, works offline.</p>
   <p style="margin-top:22px"><a class="btn primary" href="/tools/clock/app/">Open the clock</a></p>
 </div></section>
 <section style="padding-top:8px"><div class="wrap">
   <a class="clock-shot reveal" href="/tools/clock/app/" aria-label="Open the clock">
-    <img class="cs-dark" src="/assets/clock/strip-dark.webp" alt="The session clock as a wide strip: time, New York session with its initial balance countdown, 1H and 4H candle timers, and the next high-impact release" width="3000" height="420" decoding="async">
+    <img class="cs-dark" src="/assets/clock/strip-dark.webp" alt="The session clock as a wide strip: time, New York session with its pre-open hour countdown, 1H and 4H candle timers, and the next high-impact release" width="3000" height="420" decoding="async">
     <img class="cs-light" src="/assets/clock/strip-light.webp" alt="The same clock in the light theme" width="3000" height="420" decoding="async">
   </a>
   <div class="grid-3" style="margin-top:28px">
@@ -1504,13 +1504,13 @@ self.addEventListener('fetch', e => {
     <div class="card reveal"><span class="tagline">iPhone and iPad</span><h3>Add to Home Screen</h3><p>Open the clock in Safari, tap Share, then Add to Home Screen. It opens full screen like an app.</p></div>
   </div>
   <div class="callout" style="margin-top:32px;max-width:820px">
-    <p><strong>How it counts.</strong> Session opens are exchange opens in each market's own time: Tokyo 09:00, London 08:00, New York 09:30. Clock changes in London and New York are handled for you. The initial balance shown here is the 60 minutes before each open. Release dates come from the official BLS, BEA, Census and Federal Reserve schedules. Resize the window to switch between the strip and three tiles. Light or dark follows your device.</p>
-    <p style="margin-top:12px"><strong>Make it yours.</strong> Hover the clock and press the settings icon in the corner: 12 or 24 hour time, your time zone, which sessions to show, theme, and alerts for a session open, a finished initial balance, or five minutes before a release. Click the release tile for this week and next. Under the 1H candle is the usual high-to-low range for this hour over the last 12 months, for gold, the S&amp;P 500, the Nasdaq or the Dow. It is a past median, not a forecast.</p>
+    <p><strong>How it counts.</strong> Session opens are exchange opens in each market's own time: Tokyo 09:00, London 08:00, New York 09:30. Clock changes in London and New York are handled for you. The pre-open hour is the 60 minutes before each open. It is not the initial balance, which is the first hour after the open. Release dates come from the official BLS, BEA, Census and Federal Reserve schedules. Resize the window to switch between the strip and three tiles. Light or dark follows your device.</p>
+    <p style="margin-top:12px"><strong>Make it yours.</strong> Hover the clock and press the settings icon in the corner: 12 or 24 hour time, your time zone, which sessions to show, theme, and alerts for a session open, the end of the pre-open hour, or five minutes before a release. Click the release tile for this week and next. Under the 1H candle is the usual high-to-low range for this hour over the last 12 months, for gold, the S&amp;P 500, the Nasdaq or the Dow. It is a past median, not a forecast.</p>
   </div>
   <p class="ev-src-note" style="margin-top:18px">A clock and a calendar. Not a signal and not investment advice.</p>
 </div></section>
 """
-    return page("/tools/clock/", "Session clock", "A free desk clock for traders: local time, the open session, its initial balance, 1H and 4H candle time left, and today's high-impact US release.", "/tools/", body)
+    return page("/tools/clock/", "Session clock", "A free desk clock for traders: local time, the open session, the hour before its open, 1H and 4H candle time left, and today's high-impact US release.", "/tools/", body)
 
 
 def statics(paths):
