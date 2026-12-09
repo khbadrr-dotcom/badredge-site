@@ -54,9 +54,15 @@ def check_page(path, s):
         out.append("no JSON-LD block inside <head>")
     for b in blocks:
         try:
-            json.loads(b)
+            data = json.loads(b)
         except ValueError as e:
             out.append(f"JSON-LD does not parse: {e}")
+            continue
+        for node in data.get("@graph", []):
+            for step in node.get("itemListElement", []) if node.get("@type") == "BreadcrumbList" else []:
+                item = step.get("item", "")
+                if not item.startswith(SITE) or not os.path.exists(page_file(item[len(SITE):])):
+                    out.append(f"breadcrumb step {item} is not a page of this site")
     return out
 
 
@@ -77,6 +83,14 @@ def main():
     for t, ps in seen.items():
         if len(ps) > 1:
             fails.append((ps[0], f'title "{t}" is shared with {", ".join(ps[1:])}'))
+    # every page on disk is either in the sitemap (and checked above) or tells search engines to stay out
+    for d, _, files in os.walk(ROOT):
+        rel = os.path.relpath(d, ROOT).replace(os.sep, "/")
+        if "index.html" not in files or rel.split("/")[0] in ("_src", ".git", "node_modules"):
+            continue
+        p = "/" if rel == "." else f"/{rel}/"
+        if p not in paths and not re.search(r'<meta\s+name="?robots"?\s+content="[^"]*noindex', open(os.path.join(d, "index.html"), encoding="utf-8").read()):
+            fails.append((p, "is not in the sitemap and has no noindex: add it to the sitemap or mark it noindex"))
     for p in NOINDEX_PAGES:
         f = page_file(p)
         if os.path.exists(f) and "noindex" not in open(f, encoding="utf-8").read():
