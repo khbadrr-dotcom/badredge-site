@@ -20,7 +20,7 @@ TOOL_SEO = {
                "Free futures position size calculator for prop accounts. Shows how many micro or mini contracts a trailing max loss allows on gold and Nasdaq. Education only."),
 }
 
-SECTIONS = {"tools": "Tools", "guides": "Guides", "research": "Research", "about": "About", "pine": "Pine Scripts", "legal": "Legal"}
+SECTIONS = {"tools": "Tools", "guides": "Guides", "research": "Research", "about": "About", "pine": "Pine Scripts"}   # only sections that have an index page
 
 
 def crumbs(path, title):
