@@ -7,7 +7,9 @@ markers) so the menu matches the main site's NAV. Run it after changing NAV:
     PYTHONDONTWRITEBYTECODE=1 python3 _src/tool_bar.py
 """
 import os, re
-from build import NAV, THEME_BTN, ROOT, og_image
+from html import escape as esc
+import seo
+from build import NAV, THEME_BTN, ROOT, SITE, og_image
 
 CLIP_SECS = {"pass": 27, "payout": 27, "sizing": 28}   # length of assets/clips/<tool>.mp4, from _src/clips/record.js
 TOOLS = {"pass": "", "payout": "", "sizing": " be-bar--inset"}   # sizing pads <body>, so its bar bleeds out to the edges
@@ -44,5 +46,15 @@ for name, extra in TOOLS.items():
     s = s.replace("<!-- be:foot -->", clip + "<!-- be:foot -->", 1)
     # each simulator shares its own card
     s = re.sub(r'https://badredge\.com/assets/og[-/][a-z-]+\.jpg\?v=\d+', og_image(f"/tools/{name}/"), s)
+    # search block: title, description, canonical and structured data, inside <head> where search engines read them
+    title, desc = seo.TOOL_SEO[name]
+    path = f"/tools/{name}/"
+    s = re.sub(r'<!-- be:seo -->.*?<!-- /be:seo -->', '', s, flags=re.S)
+    s = re.sub(r'<title>.*?</title>\n?', '', s, flags=re.S)
+    s = re.sub(r'<meta name="?description"? content="[^"]*">\n?', '', s)
+    block = (f'<!-- be:seo --><title>{esc(title)} · Badr Edge</title><meta name="description" content="{esc(desc)}">'
+             f'<link rel="canonical" href="{SITE}{path}">{seo.jsonld(path, title, desc, og_image(path))}<!-- /be:seo -->')
+    assert s.count("</head>") == 1, f"expected one </head> in {p}"
+    s = s.replace("</head>", block + "</head>", 1)
     open(p, "w", encoding="utf-8").write(s)
     print("header synced:", p)

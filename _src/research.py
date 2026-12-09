@@ -816,7 +816,7 @@ def result_page(page, f):
 </article>{tracker.data_tag() if trk else ""}
 """
     desc = f"{f['name']}: last year's backtest results after costs, in-sample. Research only; requires forward testing."
-    return page(f"/research/backtested/{f['slug']}/", f["name"], desc, "/research/backtested/", body)
+    return page(f"/research/backtested/{f['slug']}/", f["name"] + " backtest", desc, "/research/backtested/", body)
 
 
 def families_block():

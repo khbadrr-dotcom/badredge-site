@@ -6,6 +6,8 @@ It writes the HTML files at their published paths. The tools under /tools/<name>
 standalone pages and are not touched, except /tools/index.html, which is built here.
 """
 import os, re, random, datetime, sys, json
+import html
+import seo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import research
 import tracker
@@ -208,6 +210,7 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/theme.js" defer></script>
+{seo.jsonld(path, html.unescape(title), html.unescape(desc), og_image(path))}
 {extra}</head>
 <body>
 <div class="sky" aria-hidden="true"><i class="sky-stars"></i><i class="sky-stars s2"></i><i class="sky-aurora a1"></i><i class="sky-aurora a2"></i><i class="sky-aurora a3"></i><svg class="sky-orbits" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice"><g><ellipse cx="600" cy="600" rx="560" ry="170" transform="rotate(-14 600 600)"/><ellipse cx="600" cy="600" rx="430" ry="128" transform="rotate(20 600 600)"/><ellipse cx="600" cy="600" rx="720" ry="230" transform="rotate(4 600 600)"/></g></svg><svg class="sky-chart" viewBox="0 0 800 800"><g><circle cx="400" cy="400" r="380" class="c1"/><circle cx="400" cy="400" r="372" class="tk"/><circle cx="400" cy="400" r="300" class="c2"/><circle cx="400" cy="400" r="210" class="c2"/><line x1="400" y1="10" x2="400" y2="790"/><line x1="10" y1="400" x2="790" y2="400"/></g></svg></div>
@@ -1029,7 +1032,7 @@ def tools_index():
   </a>
 </div></section>
 """
-    return page("/tools/", "Free tools", "Free Monte Carlo simulators for prop futures traders: pass odds, payout timing and contract sizing.", "/tools/", body)
+    return page("/tools/", "Free prop firm calculators and trading tools", "Free Monte Carlo simulators for prop futures traders: pass odds, payout timing and contract sizing.", "/tools/", body)
 
 
 def guides_index():
@@ -1043,7 +1046,7 @@ def guides_index():
   {guide_cards()}
 </div></div></section>
 """
-    return page("/guides/", "Guides", "Beginner guides for futures traders: trailing drawdown, prop evaluation math, contract sizing, opening range breakouts and the initial balance.", "/guides/", body)
+    return page("/guides/", "Futures and prop firm trading guides for beginners", "Beginner guides for futures traders: trailing drawdown, prop evaluation math, contract sizing, opening range breakouts and the initial balance.", "/guides/", body)
 
 
 def article(path, title, desc, minutes, body_html, tool_href, tool_name, cta=None):
