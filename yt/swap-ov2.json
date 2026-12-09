@@ -28,5 +28,26 @@
   "thumb": "thumb-nw-main.jpg",
   "tags": "win rate, high win rate strategy, risk reward, trading journal, break even win rate, nasdaq futures, gold futures, day trading, risk management, trading psychology",
   "desc": "Can a 90% win rate lose money? Same entry on a year of Nasdaq and gold futures, two exit habits: equal target and stop, or small profits with a far stop.\n\nOn Nasdaq the small-profit version won 89.9% of trades and still lost about $37,840 per contract over the year. The plain version lost about $27,000.\nIt once won 41 trades in a row (about $12,900), then gave back about $6,500 in one day.\nAverage win about $335, average loss about $4,504: the break even win rate was 93.1%, above the 89.9% it actually had.\nGold won 90.2% and ended about flat.\n\n0:00 The question\n0:47 The number people look at\n1:22 The rule\n2:00 The plain version\n2:34 Two habits\n3:14 Ninety percent\n3:40 And the money\n4:11 How big a loss is\n4:52 The break even line\n5:30 Forty one in a row\n6:14 Gold ended flat\n7:02 Month by month\n7:34 Why it feels good\n8:14 How to spot it in your journal\n8:59 How I would use it\n9:45 Limits\n10:24 The next step\n\nFree indicators and tools: https://badredge.com\n\nOne fixed entry on CME Nasdaq (NQ) and gold (GC) futures, 30-minute candles, 21 Nov 2025 to 19 Nov 2026, two exit styles, per contract after $4.50 round turn + 2 ticks. A test of exit habits, not a strategy.\nResearch and education only. Not financial advice.\n\n#winrate #riskmanagement #daytrading"
+ },
+ "obC": {
+  "video": "pf/ob-short-C-fresh-or-stale-pf-1080.mp4",
+  "fname": "ob-short-C-fresh-or-stale-pf-1080.mp4",
+  "title": "The order block that waits too long #orderblocks #ict #shorts",
+  "thumb": "",
+  "desc": "The order block that waits too long.\n\nWhen price came back within about an hour, Nasdaq blocks held about 59% of the time. After more than three hours, about 41%. Gold showed the same shape, about 51% against 42%.\n\nFound after looking: needs forward testing. Past data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#orderblocks #ict #smartmoneyconcepts #daytrading #futurestrading"
+ },
+ "vwB": {
+  "video": "pf/vw-short-B-first-touch-only-pf-1080.mp4",
+  "fname": "vw-short-B-first-touch-only-pf-1080.mp4",
+  "title": "The only VWAP touch that mattered #vwap #gold #shorts",
+  "thumb": "",
+  "desc": "The only VWAP touch that mattered.\n\nThe first time each day gold touched VWAP, it bounced about 58% of the time. Every touch after that, about 49%, on 250 first touches.\n\nBut part of it showed up on a fake line too, so it may just be the first touch of any line.\n\nFound after looking: needs forward testing. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#vwap #goldtrading #daytrading #futurestrading #technicalanalysis"
+ },
+ "gannA": {
+  "video": "pf/gann-short-A-spiral-vs-random-pf-1080.mp4",
+  "fname": "gann-short-A-spiral-vs-random-pf-1080.mp4",
+  "title": "Gann's Square of Nine vs random lines #gold #gann #shorts",
+  "thumb": "",
+  "desc": "Gann's Square of Nine vs random lines.\n\nA hundred-year-old spiral that promises the levels where gold will turn. We tested it: 37,645 level events on micro gold over four sealed years, against 56 sets of fake levels.\n\nAbout -0.17R per event. 11 versions tested, none passed after correcting for testing that many. Gann ranked below the middle of the fake levels.\n\nResearch, not a signal. Not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #gann #tradingstrategy #futurestrading #backtest"
  }
 }
