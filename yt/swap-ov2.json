@@ -120,5 +120,21 @@
   "thumb": "",
   "title": "Do Nasdaq gaps always fill? #nasdaq #daytrading #shorts",
   "desc": "Do Nasdaq gaps always fill?\n\nA year of Nasdaq futures, 224 overnight gaps. About 45% filled the same day: 102 of 224. More than half did not.\n\nSize decided it. Gaps under a quarter of a percent filled about 79% of the time. Gaps over 1%, only about 15%.\n\nThe saying comes from the small ones.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#nasdaq #nq #daytrading #gaptrading #futurestrading"
+ },
+ "fp3": {
+  "video": "fp-ov3-4k.mp4",
+  "fname": "the-fastest-pass-is-not-the-best-opening-v3-4k.mp4",
+  "title": "Prop Firm Challenge: Why the Fastest Pass Is Not the Best",
+  "thumb": "thumb-fp-main.jpg",
+  "tags": "prop firm challenge, prop firm, funded trader, pass prop firm challenge, funded account, prop firm rules, risk management, futures trading",
+  "desc": "How fast should you pass a prop firm evaluation? I ran an example trader through a year of real Nasdaq and gold sessions, 20,000 times at every size from 1 to 10 micros.\n\nPass rates barely moved with size: about 30 to 35% at every size. Bigger size only changed how quickly you found out.\nPasses in 1 to 3 days (typical size 8 micros): fewer than 2 in 100 still alive 30 days into funding, about 7 in 100 reached a first payout.\nPasses that took 10 days or more (typical size 2 micros): almost half still alive, about half reached a first payout.\nAt 5 micros, three stopped days cost $2,250, past a $2,000 line. At 1 micro, $450.\n\n0:00 The question\n0:45 The rules in this test\n1:31 What three days takes\n2:08 How often a day is big enough\n2:38 The example trader\n3:20 Who passes\n4:00 How fast\n4:33 After the pass\n5:16 Fast against steady\n6:01 Is it speed or size?\n6:42 The consistency rule\n7:25 Why size breaks the account\n8:03 Where the money is\n8:28 What a steady pass looks like\n9:05 How I would use it\n9:49 Limits\n10:34 The next step\n\nFree indicators and tools: https://badredge.com\n\nA year of real CME Nasdaq (NQ) and gold (GC) New York sessions, 21 Nov 2025 to 19 Nov 2026, and an example trader (an assumption: right 52% of days, $150 stop per micro) run 20,000 times at each size from 1 to 10 micros, under common rule types: $3,000 target, $2,000 end-of-day trailing line, payout and consistency rules. Simulated results are example numbers, not a prediction. No firm named.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#propfirm #fundedtrader #riskmanagement"
+ },
+ "gs3": {
+  "video": "gs-ov3-4k.mp4",
+  "fname": "when-gold-and-silver-disagree-opening-v3-4k.mp4",
+  "title": "Gold Silver Divergence: When XAUUSD and Silver Disagree",
+  "thumb": "thumb-gx-main.jpg",
+  "tags": "gold silver divergence, gold and silver, xauusd, xagusd, smt divergence, gold futures, silver futures, market data",
+  "desc": "When gold makes a new high and silver does not, is it a warning? Every gold-silver disagreement in COMEX gold and silver futures (GC and SI, XAUUSD and XAGUSD traders follow the same moves), daily closes from early 2016 to November 2026: 80 disagreements, 83 agreements, gold 10 trading days later, and a fade trade after $4.50 round turn + 2 ticks per contract. Splits are exploratory and need forward testing.\n\n0:00 The question\n0:45 Where the idea comes from\n1:13 The rule\n1:52 How often\n2:24 Ten days later\n2:57 Five days and twenty days\n3:42 The fade trade\n4:22 Year by year\n5:03 When the warning worked\n5:35 When it did not\n6:11 Just the last year\n6:50 Only the clear ones\n7:44 The other side\n8:13 Does the window matter?\n8:42 Why it feels convincing\n9:26 How I would use it\n10:07 Limits\n10:38 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice."
  }
 }
