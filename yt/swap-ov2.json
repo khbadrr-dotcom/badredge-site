@@ -1,0 +1,176 @@
+{
+ "gc": {
+  "video": "gc-ov2-4k.mp4",
+  "fname": "the-gold-candle-you-should-not-chase-opening-v2-4k.mp4",
+  "title": "XAUUSD Momentum: Should You Chase a Big Gold Candle? (422 Candles)",
+  "thumb": "thumb-gc-main.jpg",
+  "tags": "xauusd, gold trading, gold momentum, momentum trading, big candle, gold futures, backtest, day trading",
+  "desc": "Should you chase a big gold candle? Every big 30-minute candle in CME gold futures (GC, XAUUSD traders follow the same moves), 21 Nov 2025 to 19 Nov 2026: 422 candles at least twice the normal size, what came next, and a chase trade after $4.50 round turn + 2 ticks per contract. Splits are exploratory and need forward testing.\n\n0:00 The question\n0:39 The rule\n1:17 How many\n1:46 Did it keep going?\n2:21 Did it come back?\n2:56 How far it ran first\n3:30 The chase trade\n4:17 Bigger was worse\n4:56 The three biggest\n5:21 One real candle\n6:15 Up and down candles\n6:50 Time of day\n7:15 News candles\n7:48 Why it feels right\n8:27 How I would use it\n9:15 Limits\n9:58 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice."
+ },
+ "fp": {
+  "video": "fp-ov2-4k.mp4",
+  "fname": "the-fastest-pass-is-not-the-best-opening-v2-4k.mp4",
+  "title": "Prop Firm Challenge: Why the Fastest Pass Is Not the Best",
+  "thumb": "thumb-fp-main.jpg",
+  "desc": "How fast should you pass a prop firm evaluation? I ran an example trader through a year of real Nasdaq and gold sessions, 20,000 times at every size from 1 to 10 micros.\n\nPass rates barely moved with size: about 30 to 35% at every size. Bigger size only changed how quickly you found out.\nPasses in 1 to 3 days (typical size 8 micros): fewer than 2 in 100 still alive 30 days into funding, about 7 in 100 reached a first payout.\nPasses that took 10 days or more (typical size 2 micros): almost half still alive, about half reached a first payout.\nAt 5 micros, three stopped days cost $2,250, past a $2,000 line. At 1 micro, $450.\n\n0:00 The question\n0:45 The rules in this test\n1:31 What three days takes\n2:08 How often a day is big enough\n2:38 The example trader\n3:20 Who passes\n4:00 How fast\n4:33 After the pass\n5:16 Fast against steady\n6:01 Is it speed or size?\n6:42 The consistency rule\n7:25 Why size breaks the account\n8:03 Where the money is\n8:28 What a steady pass looks like\n9:05 How I would use it\n9:49 Limits\n10:34 The next step\n\nFree indicators and tools: https://badredge.com\n\nA year of real CME Nasdaq (NQ) and gold (GC) New York sessions, 21 Nov 2025 to 19 Nov 2026, and an example trader (an assumption: right 52% of days, $150 stop per micro) run 20,000 times at each size from 1 to 10 micros, under common rule types: $3,000 target, $2,000 end-of-day trailing line, payout and consistency rules. Simulated results are example numbers, not a prediction. No firm named.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#propfirm #fundedtrader #riskmanagement"
+ },
+ "gs": {
+  "video": "gs-ov2-4k.mp4",
+  "fname": "when-gold-and-silver-disagree-opening-v2-4k.mp4",
+  "title": "Gold Silver Divergence: When XAUUSD and Silver Disagree",
+  "thumb": "thumb-gx-main.jpg",
+  "desc": "When gold makes a new high and silver does not, is it a warning? Every gold-silver disagreement in COMEX gold and silver futures (GC and SI, XAUUSD and XAGUSD traders follow the same moves), daily closes from early 2016 to November 2026: 80 disagreements, 83 agreements, gold 10 trading days later, and a fade trade after $4.50 round turn + 2 ticks per contract. Splits are exploratory and need forward testing.\n\n0:00 The question\n0:45 Where the idea comes from\n1:13 The rule\n1:52 How often\n2:24 Ten days later\n2:57 Five days and twenty days\n3:42 The fade trade\n4:22 Year by year\n5:03 When the warning worked\n5:35 When it did not\n6:11 Just the last year\n6:50 Only the clear ones\n7:44 The other side\n8:13 Does the window matter?\n8:42 Why it feels convincing\n9:26 How I would use it\n10:07 Limits\n10:38 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice."
+ },
+ "nw": {
+  "video": "nw-ov3-4k.mp4",
+  "fname": "nine-wins-one-loss-account-down-opening-v3-4k.mp4",
+  "title": "Nine Wins, One Loss, Account Down",
+  "thumb": "thumb-nw-main.jpg",
+  "tags": "win rate, high win rate strategy, risk reward, trading journal, break even win rate, nasdaq futures, gold futures, day trading, risk management, trading psychology",
+  "desc": "Can a 90% win rate lose money? Same entry on a year of Nasdaq and gold futures, two exit habits: equal target and stop, or small profits with a far stop.\n\nOn Nasdaq the small-profit version won 89.9% of trades and still lost about $37,840 per contract over the year. The plain version lost about $27,000.\nIt once won 41 trades in a row (about $12,900), then gave back about $6,500 in one day.\nAverage win about $335, average loss about $4,504: the break even win rate was 93.1%, above the 89.9% it actually had.\nGold won 90.2% and ended about flat.\n\n0:00 The question\n0:47 The number people look at\n1:22 The rule\n2:00 The plain version\n2:34 Two habits\n3:14 Ninety percent\n3:40 And the money\n4:11 How big a loss is\n4:52 The break even line\n5:30 Forty one in a row\n6:14 Gold ended flat\n7:02 Month by month\n7:34 Why it feels good\n8:14 How to spot it in your journal\n8:59 How I would use it\n9:45 Limits\n10:24 The next step\n\nFree indicators and tools: https://badredge.com\n\nOne fixed entry on CME Nasdaq (NQ) and gold (GC) futures, 30-minute candles, 21 Nov 2025 to 19 Nov 2026, two exit styles, per contract after $4.50 round turn + 2 ticks. A test of exit habits, not a strategy.\nResearch and education only. Not financial advice.\n\n#winrate #riskmanagement #daytrading"
+ },
+ "obC": {
+  "video": "pf/ob-short-C-fresh-or-stale-pf-1080.mp4",
+  "fname": "ob-short-C-fresh-or-stale-pf-1080.mp4",
+  "title": "The order block that waits too long #orderblocks #ict #shorts",
+  "thumb": "",
+  "desc": "The order block that waits too long.\n\nWhen price came back within about an hour, Nasdaq blocks held about 59% of the time. After more than three hours, about 41%. Gold showed the same shape, about 51% against 42%.\n\nFound after looking: needs forward testing. Past data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#orderblocks #ict #smartmoneyconcepts #daytrading #futurestrading"
+ },
+ "vwB": {
+  "video": "pf/vw-short-B-first-touch-only-pf-1080.mp4",
+  "fname": "vw-short-B-first-touch-only-pf-1080.mp4",
+  "title": "The only VWAP touch that mattered #vwap #gold #shorts",
+  "thumb": "",
+  "desc": "The only VWAP touch that mattered.\n\nThe first time each day gold touched VWAP, it bounced about 58% of the time. Every touch after that, about 49%, on 250 first touches.\n\nBut part of it showed up on a fake line too, so it may just be the first touch of any line.\n\nFound after looking: needs forward testing. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#vwap #goldtrading #daytrading #futurestrading #technicalanalysis"
+ },
+ "gannA": {
+  "video": "pf/gann-short-A-spiral-vs-random-pf-1080.mp4",
+  "fname": "gann-short-A-spiral-vs-random-pf-1080.mp4",
+  "title": "Gann's Square of Nine vs random lines #gold #gann #shorts",
+  "thumb": "",
+  "desc": "Gann's Square of Nine vs random lines.\n\nA hundred-year-old spiral that promises the levels where gold will turn. We tested it: 37,645 level events on micro gold over four sealed years, against 56 sets of fake levels.\n\nAbout -0.17R per event. 11 versions tested, none passed after correcting for testing that many. Gann ranked below the middle of the fake levels.\n\nResearch, not a signal. Not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #gann #tradingstrategy #futurestrading #backtest"
+ },
+ "gc3": {
+  "video": "gc-ov3-4k.mp4",
+  "fname": "the-gold-candle-you-should-not-chase-opening-v3-4k.mp4",
+  "title": "XAUUSD Momentum: Should You Chase a Big Gold Candle? (422 Candles)",
+  "thumb": "thumb-gc-main.jpg",
+  "tags": "xauusd, gold trading, gold momentum, momentum trading, big candle, gold futures, backtest, day trading",
+  "desc": "Should you chase a big gold candle? Every big 30-minute candle in CME gold futures (GC, XAUUSD traders follow the same moves), 21 Nov 2025 to 19 Nov 2026: 422 candles at least twice the normal size, what came next, and a chase trade after $4.50 round turn + 2 ticks per contract. Splits are exploratory and need forward testing.\n\n0:00 The question\n0:39 The rule\n1:17 How many\n1:46 Did it keep going?\n2:21 Did it come back?\n2:56 How far it ran first\n3:30 The chase trade\n4:17 Bigger was worse\n4:56 The three biggest\n5:21 One real candle\n6:15 Up and down candles\n6:50 Time of day\n7:15 News candles\n7:48 Why it feels right\n8:27 How I would use it\n9:15 Limits\n9:58 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice."
+ },
+ "vwB2": {
+  "video": "pf/vw-short-B-veewap-1080.mp4",
+  "fname": "vw-short-B-first-touch-only-veewap-1080.mp4",
+  "title": "The only VWAP touch that mattered #vwap #gold #shorts",
+  "thumb": "",
+  "desc": "The only VWAP touch that mattered.\n\nThe first time each day gold touched VWAP, it bounced about 58% of the time. Every touch after that, about 49%, on 250 first touches.\n\nBut part of it showed up on a fake line too, so it may just be the first touch of any line.\n\nFound after looking: needs forward testing. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#vwap #goldtrading #daytrading #futurestrading #technicalanalysis"
+ },
+ "vwC": {
+  "video": "pf/vw-short-C-six-crosses-a-day-pf-1080.mp4",
+  "fname": "vw-short-C-six-crosses-a-day-pf-1080.mp4",
+  "thumb": "",
+  "title": "Gold crosses VWAP about 6 times a day #vwap #gold #shorts",
+  "desc": "Gold crosses VWAP about 6 times a day.\n\nOn a typical day, a 30-minute close crossed VWAP about six times. Only nine days in the year never crossed. About 51% of closes were above, 49% below.\n\nA line price crosses six times a day is not acting like a wall.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#vwap #goldtrading #daytrading #futurestrading #technicalanalysis"
+ },
+ "gannB": {
+  "video": "pf/gann-short-B-why-every-line-gets-touched-pf-1080.mp4",
+  "fname": "gann-short-B-why-every-line-gets-touched-pf-1080.mp4",
+  "thumb": "",
+  "title": "Why Gann levels look like they work #gold #gann #shorts",
+  "desc": "Why Gann levels look like they work.\n\nDraw evenly spaced lines across any market and price will touch some of them. The touches get circled and shared. The lines price sliced through are forgotten.\n\nOn last year's micro gold data, price reached at least one Gann level on about 56% of full trading days. Gold's typical day covers about $90, and the levels sit about $60 apart. A touch is not rare.\n\nIllustration on last year's data, not the formal test. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #gann #tradingstrategy #futurestrading #technicalanalysis"
+ },
+ "nwA": {
+  "video": "pf/nw-short-A-90-percent-and-still-down-pf-1080.mp4",
+  "fname": "nw-short-A-90-percent-and-still-down-pf-1080.mp4",
+  "thumb": "",
+  "title": "90% winners. Still down. #winrate #trading #shorts",
+  "desc": "90% winners. Still down.\n\nSame entry on a year of Nasdaq futures. Small profits, far stop: the win rate jumped to 89.9%. The account lost about $38,000 per contract. The plain version lost about $27,000.\n\nMore wins, more money lost. The habits did not fix the trading. They hid it.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#winrate #riskmanagement #daytrading #futurestrading #tradingpsychology"
+ },
+ "gannC": {
+  "video": "pf/gann-short-C-test-any-level-pf-1080.mp4",
+  "fname": "gann-short-C-test-any-level-pf-1080.mp4",
+  "thumb": "",
+  "title": "Before you trust a level, do this #trading #backtest #shorts",
+  "desc": "Before you trust a level, do this.\n\n1. Test it against random levels: same days, same trades, same costs.\n2. If it cannot clearly beat the random set, it is decoration.\n3. Always test on data the rule has never seen.\n\nThat last step separates a strategy from a story.\n\nResearch, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#trading #backtest #gold #tradingstrategy #futurestrading"
+ },
+ "gcA": {
+  "video": "pf/gc-short-A-twice-the-price-pf-1080.mp4",
+  "fname": "gc-short-A-twice-the-price-pf-1080.mp4",
+  "thumb": "",
+  "title": "Chasing a big gold candle costs twice as much #gold #xauusd #shorts",
+  "desc": "Chasing a big gold candle costs twice as much.\n\nA year of gold, 30-minute candles. Chase every big candle: enter at the next open, stop at the middle, same-size target.\n\nIt won about 49% of the time, about -0.03R per trade after costs. Close to zero, but below it.\n\nThe typical risk on one contract: about $1,120. On an ordinary candle: about $490. Same coin flip, more than twice the price.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #xauusd #goldtrading #daytrading #riskmanagement"
+ },
+ "nwC": {
+  "video": "pf/nw-short-C-three-journal-numbers-pf-1080.mp4",
+  "fname": "nw-short-C-three-journal-numbers-pf-1080.mp4",
+  "thumb": "",
+  "title": "Check these 3 numbers, not your win rate #winrate #trading #shorts",
+  "desc": "Check these 3 numbers, not your win rate.\n\n1. Average win against average loss.\n2. Break even win rate: average loss divided by (average win + average loss). Compare it with your real win rate.\n3. Biggest loss against average win. In this Nasdaq test it was more than 20 to 1.\n\nResearch, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#winrate #riskmanagement #tradingjournal #daytrading #tradingpsychology"
+ },
+ "gcB": {
+  "video": "pf/gc-short-B-almost-ten-thousand-pf-1080.mp4",
+  "fname": "gc-short-B-almost-ten-thousand-pf-1080.mp4",
+  "thumb": "",
+  "title": "One gold candle. One chase. $10K. #gold #xauusd #shorts",
+  "desc": "One gold candle. One chase. $10K.\n\n29 January, 10 AM New York: gold fell from about $5,525 to about $5,126 in 30 minutes.\n\nA chase short at the next open, stop at the middle, risked almost $100 of price: close to $10,000 on one full contract. The next candle came within about $8 of the target. Then price turned, and an hour later hit the stop.\n\nOne real day, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #xauusd #goldtrading #daytrading #riskmanagement"
+ },
+ "ngA": {
+  "video": "pf/ng-short-A-gaps-always-fill-pf-1080.mp4",
+  "fname": "ng-short-A-gaps-always-fill-pf-1080.mp4",
+  "thumb": "",
+  "title": "Do Nasdaq gaps always fill? #nasdaq #daytrading #shorts",
+  "desc": "Do Nasdaq gaps always fill?\n\nA year of Nasdaq futures, 224 overnight gaps. About 45% filled the same day: 102 of 224. More than half did not.\n\nSize decided it. Gaps under a quarter of a percent filled about 79% of the time. Gaps over 1%, only about 15%.\n\nThe saying comes from the small ones.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#nasdaq #nq #daytrading #gaptrading #futurestrading"
+ },
+ "fp3": {
+  "video": "fp-ov3-4k.mp4",
+  "fname": "the-fastest-pass-is-not-the-best-opening-v3-4k.mp4",
+  "title": "Prop Firm Challenge: Why the Fastest Pass Is Not the Best",
+  "thumb": "thumb-fp-main.jpg",
+  "tags": "prop firm challenge, prop firm, funded trader, pass prop firm challenge, funded account, prop firm rules, risk management, futures trading",
+  "desc": "How fast should you pass a prop firm evaluation? I ran an example trader through a year of real Nasdaq and gold sessions, 20,000 times at every size from 1 to 10 micros.\n\nPass rates barely moved with size: about 30 to 35% at every size. Bigger size only changed how quickly you found out.\nPasses in 1 to 3 days (typical size 8 micros): fewer than 2 in 100 still alive 30 days into funding, about 7 in 100 reached a first payout.\nPasses that took 10 days or more (typical size 2 micros): almost half still alive, about half reached a first payout.\nAt 5 micros, three stopped days cost $2,250, past a $2,000 line. At 1 micro, $450.\n\n0:00 The question\n0:45 The rules in this test\n1:31 What three days takes\n2:08 How often a day is big enough\n2:38 The example trader\n3:20 Who passes\n4:00 How fast\n4:33 After the pass\n5:16 Fast against steady\n6:01 Is it speed or size?\n6:42 The consistency rule\n7:25 Why size breaks the account\n8:03 Where the money is\n8:28 What a steady pass looks like\n9:05 How I would use it\n9:49 Limits\n10:34 The next step\n\nFree indicators and tools: https://badredge.com\n\nA year of real CME Nasdaq (NQ) and gold (GC) New York sessions, 21 Nov 2025 to 19 Nov 2026, and an example trader (an assumption: right 52% of days, $150 stop per micro) run 20,000 times at each size from 1 to 10 micros, under common rule types: $3,000 target, $2,000 end-of-day trailing line, payout and consistency rules. Simulated results are example numbers, not a prediction. No firm named.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#propfirm #fundedtrader #riskmanagement"
+ },
+ "gs3": {
+  "video": "gs-ov3-4k.mp4",
+  "fname": "when-gold-and-silver-disagree-opening-v3-4k.mp4",
+  "title": "Gold Silver Divergence: When XAUUSD and Silver Disagree",
+  "thumb": "thumb-gx-main.jpg",
+  "tags": "gold silver divergence, gold and silver, xauusd, xagusd, smt divergence, gold futures, silver futures, market data",
+  "desc": "When gold makes a new high and silver does not, is it a warning? Every gold-silver disagreement in COMEX gold and silver futures (GC and SI, XAUUSD and XAGUSD traders follow the same moves), daily closes from early 2016 to November 2026: 80 disagreements, 83 agreements, gold 10 trading days later, and a fade trade after $4.50 round turn + 2 ticks per contract. Splits are exploratory and need forward testing.\n\n0:00 The question\n0:45 Where the idea comes from\n1:13 The rule\n1:52 How often\n2:24 Ten days later\n2:57 Five days and twenty days\n3:42 The fade trade\n4:22 Year by year\n5:03 When the warning worked\n5:35 When it did not\n6:11 Just the last year\n6:50 Only the clear ones\n7:44 The other side\n8:13 Does the window matter?\n8:42 Why it feels convincing\n9:26 How I would use it\n10:07 Limits\n10:38 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice."
+ },
+ "nwB": {
+  "video": "pf/nw-short-B-forty-one-in-a-row-pf-1080.mp4",
+  "fname": "nw-short-B-forty-one-in-a-row-pf-1080.mp4",
+  "thumb": "",
+  "title": "41 wins in a row. Then one day. #winrate #nasdaq #shorts",
+  "desc": "41 wins in a row. Then one day.\n\nOn Nasdaq, the small-profit version once won 41 trades in a row, about two months and $12,900 per contract. Then on 15 May, one loss of about $6,500.\n\nHalf of it gone in one session. Long runs of small wins, then a sharp reminder of where the risk was.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#winrate #riskmanagement #daytrading #nasdaq #tradingpsychology"
+ },
+ "td3": {
+  "video": "td-ov3-4k.mp4",
+  "fname": "what-gold-does-after-three-down-days-opening-v3-4k.mp4",
+  "thumb": "cov/tdd-main.jpg",
+  "title": "XAUUSD After 3 Down Days: What Gold Does Next",
+  "desc": "What does gold do after three down days in a row? Every exact three-day losing streak in CME gold futures (GC, XAUUSD traders follow the same moves), daily candles, Jan 2016 to Nov 2026: 138 streaks, next-day up rate against all days and against three up days, an open-to-close test after $24.50 round-turn costs, the shakeout below day three's low, a percent check by era, and other streak lengths. Splits are exploratory and need forward testing.\n\n0:00 The bounce everyone expects\n0:40 The rule\n1:25 How often it happens\n2:07 The bounce is real\n2:42 And yet buying it lost\n3:17 Small bounces, big drops\n3:54 The shakeout under day three\n4:35 Two different decades\n5:26 When the streak was a crash\n6:06 Is three special?\n6:46 Big drops and small drops\n7:27 The day it went wrong\n7:59 Why it may work like this\n8:41 How I would use it\n9:29 Limits\n9:54 The next step\n\nFree indicators and tools: https://badredge.com\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.",
+  "tags": "xauusd, gold trading, three down days, gold futures, mean reversion, gold analysis, market data, backtest,"
+ },
+ "gcC": {
+  "video": "pf/gc-short-C-two-in-three-come-back-pf-1080.mp4",
+  "fname": "gc-short-C-two-in-three-come-back-pf-1080.mp4",
+  "thumb": "",
+  "title": "Big gold candle? Two in three come back #gold #xauusd #shorts",
+  "desc": "Big gold candle? Two in three come back.\n\nA year of gold, 422 big 30-minute candles. About 2 in 3 came back to their middle within four hours (66.6%).\n\nThat middle is where many traders put their stop when they chase. So in two of every three big candles, that stop would have been touched within an afternoon.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#gold #xauusd #goldtrading #daytrading #stoploss"
+ },
+ "ngB": {
+  "video": "pf/ng-short-B-the-first-hour-pf-1080.mp4",
+  "fname": "ng-short-B-the-first-hour-pf-1080.mp4",
+  "thumb": "",
+  "title": "If the Nasdaq gap hasn't filled by 10:30... #nasdaq #daytrading #shorts",
+  "desc": "If the gap hasn't filled by 10:30...\n\nWhen a Nasdaq gap did fill, it was usually quick. About 58% of fills happened in the first 30 minutes, about 73% within the first hour.\n\nSo if a gap had not filled by about 10:30 New York time, the chance it filled later that day dropped a lot.\n\nPast data, not a signal. Research, not advice.\n\nFull video on YouTube. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#nasdaq #nq #daytrading #gaptrading #futurestrading"
+ },
+ "gxA": {
+  "video": "pf/gx-short-A-the-warning-that-wasnt-pf-1080.mp4",
+  "fname": "gx-short-A-the-warning-that-wasnt-pf-1080.mp4",
+  "thumb": "",
+  "title": "Gold new high, silver didn't confirm. Sell? #gold #silver #shorts",
+  "desc": "Gold makes a new 20-day closing high. Silver doesn't. Many traders read that as a warning.\n\nGold futures, Feb 2016 to Nov 2026, ten trading days later:\nAfter a disagreement: higher about 61% of the time\nAny day: about 56%\nAfter an agreement: about 53%\n\nThe \"warning\" came before slightly more up moves, not fewer.\n\nPast data, not a signal. Research, not advice. Free tools: https://badredge.com.\n\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\n\n#goldtrading #silver #xauusd #futurestrading #tradingresearch"
+ }
+}
