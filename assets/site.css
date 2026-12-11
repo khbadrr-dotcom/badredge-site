@@ -1791,3 +1791,39 @@ html[data-theme="light"] .clock-shot .cs-dark { display: none; }
 .trk .trk-fwd { margin: 12px 0 0; font-size: 14px; color: var(--text-2); }
 .trk .trk-fwd b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .trk .trk-fwd .up { color: var(--t-up); } .trk .trk-fwd .dn { color: var(--t-dn); }
+
+/* ---------- Strategy Lab: "Results by strategy" table (Dec 11): no rank numbers, Max DD and Net / DD columns,
+   a Ranked / By market view with a header per market. Overrides the older .pk grid above. ---------- */
+.pk-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pk-view { display: inline-flex; gap: 4px; padding: 3px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); }
+.pk-view button { border: 0; background: none; color: var(--muted); font: 500 13px/1 var(--sans); padding: 7px 12px; border-radius: 99px; cursor: pointer; }
+.pk-view button.on { background: color-mix(in srgb, var(--live) 16%, transparent); color: var(--live-2); box-shadow: inset 0 0 0 1px var(--live-line); }
+.pk-sort button { padding: 7px 10px; }
+.pk-head, .pk summary, .pk-tot { grid-template-columns: minmax(0, 220px) 110px minmax(0, 1fr) 76px 64px 48px 56px 96px 20px; gap: 16px; }
+.pk-head::before, .pk-tot::before, .pk summary::before { content: none; display: none; }
+.pk-rows { counter-reset: none; }
+.pk-sp { width: 110px; }
+.pk-dd { color: var(--muted); }
+.pk-tot .pk-dd { color: var(--muted); }
+.pk-grp { display: flex; align-items: baseline; gap: 10px; padding: 18px 6px 4px; border-bottom: 1px solid var(--line-2); margin-bottom: 2px; }
+.pk-grp[hidden] { display: none; }
+.pk-grp:first-child { padding-top: 4px; }
+.pk-grp b { font: 600 15px/1.2 var(--sans); color: var(--text); letter-spacing: -.005em; }
+.pk-grp small { font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--live-2); background: var(--live-soft); border: 1px solid color-mix(in srgb, var(--live) 26%, transparent); border-radius: 99px; padding: 4px 7px; }
+.pk:first-child .pk-net { color: var(--text); }
+.pk.top .pk-net { color: var(--accent-2); }
+@media (max-width: 1080px) {
+  .pk-head, .pk summary, .pk-tot { grid-template-columns: minmax(0, 200px) 90px minmax(0, 1fr) 72px 56px 48px 92px 16px; gap: 12px; }
+  .pk-head span:nth-child(7), .pk-sh { display: none !important; }
+  .pk-sp { width: 90px; }
+}
+@media (max-width: 760px) {
+  .pk-head, .pk summary, .pk-tot { grid-template-columns: minmax(0, 1fr) 60px 92px 12px; gap: 10px; }
+  .pk-ctl { width: 100%; }
+  .pk-sort { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .pk-sort span { display: none; }
+  .pk-sort button, .pk-view button { white-space: nowrap; flex: none; }
+  .pk summary .pk-name small, .pk-tot .pk-name small { white-space: normal; overflow: visible; }
+}
+.by-mkt .pk-mk { display: none; }
+.pk-mwr i { font-style: normal; color: var(--dim); }
