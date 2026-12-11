@@ -52,6 +52,8 @@ PICKS = [
     ("MYM Index Book B3", "Micro Dow", "1m", "index-book", 32, 75.0, 1.79, 297, 208, 1600, 74.3, 1.94),
     ("SIL Exhaustion Fade", "Micro Silver", "15m", "metals-stretch", 128, 92.2, 2.37, 14419, 2495, 0, 0.0, 0.0),
     ("MGC RSI3 NY Short", "Micro Gold", "15m", "metals-stretch", 159, 91.8, 2.47, 3411, 618, 0, 0.0, 0.0),
+    ("MNQ ORB Overnight Bias", "Micro Nasdaq", "15m", "orb-overnight-bias", 97, 52.6, 1.43, 3961, 1278, 0, 0.0, 0.0),
+    ("MES ORB Overnight Bias", "Micro S&amp;P 500", "15m", "orb-overnight-bias", 94, 55.3, 1.41, 1697, 603, 0, 0.0, 0.0),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
 
@@ -255,6 +257,21 @@ FAMILIES = [
 </tbody></table>""",
         verdict="Exploratory, requires forward testing. The results sit within what a random search produces on any of the four markets.",
         lesson="A walk-forward collapse (large profit on the half you chose from, a loss on the next half) is the fastest way to spot an over-fitted setting.",
+    ),
+    dict(
+        slug="orb-overnight-bias", name="Opening range: Overnight Bias", status="exploratory", group="Opening range and session",
+        markets="MNQ, MES", scope="15m charts · 1 contract · default settings · replayed on 2021 to 2025 · one trade a day at most",
+        idea="The overnight session picks the side. Mark the high and low from 23:00 to 08:30 Chicago time. If the 08:30 open sits in the top third of that range, only longs are allowed that day; in the bottom third, only shorts; in the middle third, no trade. Then wait for the first 15-minute candle after the first one to close beyond the opening candle's high or low in that direction, with ADX(14) above 20. The stop is 0.3 times the average daily range of the last 15 sessions, the target three times the stop, and every trade is closed by 14:30 Chicago time and by 22:00 GMT+3.",
+        tested=[
+            "The rules come from a public video and run on their default settings. About 25 other stop sizes were tried; the default stayed because none did better on both markets.",
+            "Replayed unchanged on October 2021 to October 2025: Nasdaq made +$13,173 over 396 trades with every year positive; the S&amp;P 500 made +$3,183.",
+            "Rebuilt in TradingView with $0.61 commission per side and one tick of slippage on every market and stop fill.",
+            "The TradingView trades matched the research replay day for day, side for side and entry time for entry time on both markets.",
+            "Every trade opens and closes between 01:00 and 22:00 GMT+3. Most of them end at the time exit, not at the target.",
+        ],
+        results="",
+        verdict="Exploratory, requires forward testing. The win rate is close to a coin flip, and the result rests on the average win being larger than the average loss.",
+        lesson="Nasdaq and the S&amp;P 500 traded on most of the same days, so the second market is not a second, independent result. Read them as one idea seen twice.",
     ),
     dict(
         slug="orb-two-window", name="Opening range: Two-Window", status="no-edge", group="Opening range and session",
@@ -630,7 +647,7 @@ PICK_WINDOW = f"Last year, {LAST_YEAR} · in-sample · 1 contract · after costs
 # Short labels for the family card on the Strategy Lab page.
 FAM_LABEL = {"orb-two-window": "ORB Two-Window", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
              "orb-imbalance": "ORB Imbalance", "orb-break-and-hold": "ORB Break and Hold", "index-book": "Index Book B3",
-             "nightly-drift": "Nightly rule"}
+             "nightly-drift": "Nightly rule", "orb-overnight-bias": "ORB Overnight Bias"}
 MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platinum", "Micro WTI Crude": "Crude Oil",
              "Micro Russell 2000": "Russell 2000", "Micro Nasdaq": "Nasdaq 100", "Micro Copper": "Copper",
              "Micro EUR/USD": "Euro", "Micro Dow": "Dow Jones", "Micro S&amp;P 500": "S&amp;P 500"}
