@@ -3,7 +3,7 @@ import json, os
 from datetime import date, timedelta
 
 # Archived strategies stay in tracker.json (the weekly update keeps appending to them) but are not shown on the site.
-ARCHIVED = {"MNQ ORB v4", "MES Index Book B3"}
+ARCHIVED = {"MNQ ORB v4", "MES Index Book B3", "MNQ IB Multi-Session", "MGC IB Multi-Session", "PL Exhaustion Trend"}
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "tracker.json")))
 DATA["strategies"] = [s for s in DATA["strategies"] if s["name"] not in ARCHIVED]
 # Display names. tracker.json and the Saturday update keep the original names as keys; only the site shows the new ones.
