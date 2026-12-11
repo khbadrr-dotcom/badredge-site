@@ -666,16 +666,10 @@ def _fam_series(strats):
     return [out[i] for i in sorted(keep)], _stats(d)
 
 
-def _rank_dots(vals, v, better_high=True):
-    order = sorted(vals, reverse=better_high)
-    i = order.index(v)
-    return (f'<span class="fm-rk" aria-label="Rank {i + 1}">'
-            + "".join(f'<i class="on"></i>' if j == i else "<i></i>" for j in range(len(vals))) + "</span>")
-
-
 def family_card():
-    """Factsheet by family: equity line over a drawdown strip, sortable metrics with rank dots, a combined row.
-    Combined from the same trade files as the table. Tapping a row filters the table below (PK_JS)."""
+    """Family cards: one square card per family (equity line over a drawdown strip, headline net, four metrics),
+    sortable from the pills, plus a wide "All families together" card. Combined from the same trade files as the table.
+    Tapping a card filters the table below (PK_JS keys on .fm-row)."""
     fams = {}
     for p in PICKS:
         fams.setdefault(p[3], []).append(p)
@@ -688,31 +682,32 @@ def family_card():
     sr, (t, w, pf, net, dd) = _fam_series([_BY_NAME[p[0].replace("&amp;", "&")] for p in PICKS])
     series["all"] = sr
     rows.sort(key=lambda r: -r["net"])
-    col = lambda k: [r[k] for r in rows]
 
-    def cells(r, dots):
-        rk = (lambda k, hi=True: _rank_dots(col(k), r[k], hi)) if dots else (lambda k, hi=True: "")
-        return (f'<span class="fm-m"><small>Net</small><b>{_usd(r["net"])}</b>{rk("net")}</span>'
-                f'<span class="fm-m"><small>Max DD</small><b>&minus;${r["dd"]:,}</b>{rk("dd", False)}</span>'
-                f'<span class="fm-m"><small>Net / DD</small><b>{r["ratio"]:.1f}x</b>{rk("ratio")}</span>'
-                f'<span class="fm-m"><small>Win rate</small><b>{r["w"]:.1f}%</b>{rk("w")}</span>'
-                f'<span class="fm-m fm-x"><small>PF</small><b>{r["pf"]:.2f}</b>{rk("pf")}</span>'
-                f'<span class="fm-m fm-x"><small>Trades</small><b>{r["t"]:,}</b></span>')
+    def mets(r, cls="fm-ms"):
+        return (f'<dl class="{cls}"><div><dt>Max drawdown</dt><dd>&minus;${r["dd"]:,}</dd></div>'
+                f'<div><dt>Net / DD</dt><dd>{r["ratio"]:.1f}x</dd></div>'
+                f'<div><dt>Win rate</dt><dd>{r["w"]:.1f}%</dd><span class="fm-bar"><i style="width:{r["w"]:.0f}%"></i></span></div>'
+                f'<div class="fm-x"><dt>Profit factor</dt><dd>{r["pf"]:.2f}</dd></div></dl>')
 
-    body = "".join(f'''<div class="fm-row fm-grid" role="button" tabindex="0" aria-pressed="false" data-fam="{r["sl"]}" data-label="{r["lab"]}" data-name="{r["lab"]}" data-net="{r["net"]}" data-dd="{r["dd"]}" data-ratio="{r["ratio"]}" data-w="{r["w"]}" data-pf="{r["pf"]}" data-t="{r["t"]}">
-  <span class="fm-nm"><b>{r["lab"]}</b><small>{r["mk"]}</small><a href="{family_url(r["sl"])}">How it works</a><em class="fm-flt">Table below shows this family</em></span>
-  <span class="fm-cv" data-s="{r["sl"]}"><svg aria-hidden="true"></svg></span>{cells(r, True)}
+    body = "".join(f'''<div class="fm-row fm-card" role="button" tabindex="0" aria-pressed="false" data-fam="{r["sl"]}" data-label="{r["lab"]}" data-name="{r["lab"]}" data-net="{r["net"]}" data-dd="{r["dd"]}" data-ratio="{r["ratio"]}" data-w="{r["w"]}" data-pf="{r["pf"]}" data-t="{r["t"]}">
+  <div class="fm-nm"><b>{r["lab"]}</b><small class="fm-mk">{" ".join(f"<i>{m}</i>" for m in r["mk"].split(" &middot; "))}</small></div>
+  <div class="fm-hl"><small>Net after costs</small><b>{_usd(r["net"])}</b></div>
+  <span class="fm-cv" data-s="{r["sl"]}"><svg aria-hidden="true"></svg></span>
+  {mets(r)}
+  <div class="fm-ft"><span>{r["t"]:,} trades</span><em class="fm-flt">Filtering the table</em><a href="{family_url(r["sl"])}">How it works</a></div>
 </div>''' for r in rows)
     tot = dict(net=net, dd=dd, ratio=round(net / dd, 1), w=w, pf=pf, t=t)
-    head = "".join(f'<button type="button" data-k="{k}"{" aria-sort=\"descending\"" if k == "net" else ""}{f" class=\"{c}\"" if c else ""}>{lab}</button>'
-                   for k, lab, c in [("net", "Net after costs", ""), ("dd", "Max drawdown", ""), ("ratio", "Net / DD", ""),
-                                     ("w", "Win rate", ""), ("pf", "PF", "fm-x"), ("t", "Trades", "fm-x")])
+    sort = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "net" else "false"}">{lab}</button>'
+                   for k, lab in [("net", "Net"), ("dd", "Max drawdown"), ("ratio", "Net / DD"), ("w", "Win rate"), ("pf", "PF")])
     return f'''<figure class="fm">
-  <figcaption class="fm-cap"><div><span>{PICK_WINDOW}</span></div><span class="fm-tag">Exploratory &middot; requires forward testing</span></figcaption>
-  <div class="fm-head fm-grid"><button type="button" data-k="name" class="fm-l">Family</button><span class="fm-l">Equity and drawdown</span>{head}</div>
+  <figcaption class="fm-cap"><span class="fm-win">{PICK_WINDOW}</span><span class="fm-tag">Exploratory &middot; requires forward testing</span>
+    <span class="fm-sort" role="group" aria-label="Sort families"><small>Sort</small>{sort}</span></figcaption>
   <div class="fm-rows">{body}</div>
-  <div class="fm-tot fm-grid"><span class="fm-nm"><b>All families together</b><small>One contract each, combined</small></span><span class="fm-cv" data-s="all"><svg aria-hidden="true"></svg></span>{cells(tot, False)}</div>
-  <p class="fm-key"><span><i class="k-eq"></i>Cumulative net after costs</span><span><i class="k-dd"></i>Below the previous high</span><span><i class="k-rk"></i>Rank among families, first on the left</span><span>Each curve has its own scale. Tap a family to filter the table below.</span></p>
+  <div class="fm-tot"><div class="fm-nm"><b>All families together</b><small>One contract each, combined</small></div>
+    <div class="fm-hl"><small>Net after costs</small><b>{_usd(net)}</b></div>
+    <span class="fm-cv" data-s="all"><svg aria-hidden="true"></svg></span>
+    {mets(tot, "fm-ms fm-ms-w")}<span class="fm-tt">{t:,} trades</span></div>
+  <p class="fm-key"><span><i class="k-eq"></i>Cumulative net after costs</span><span><i class="k-dd"></i>Below the previous high</span><span>Each chart has its own scale. Tap a family to filter the table below.</span></p>
   <script type="application/json" id="fm-data">{json.dumps(series, separators=(",", ":"))}</script>
 </figure>
 <script src="/assets/family-card.js" defer></script>'''
