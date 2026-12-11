@@ -41,8 +41,6 @@ PICKS = [
     ("MYM ORB Break &amp; Hold", "Micro Dow", "5m", "orb-break-and-hold", 245, 70.6, 1.80, 2660, 415, -1812, 64.0, 0.89),
     ("MYM ORB Imbalance", "Micro Dow", "15m", "orb-imbalance", 122, 79.5, 2.99, 1844, 175, -2074, 53.0, 0.80),
     ("MGC ORB Two-Window", "Micro Gold", "1m", "orb-two-window", 152, 80.3, 3.13, 9517, 952, -374, 66.1, 0.98),
-    ("MGC IB Multi-Session", "Micro Gold", "1m", "initial-balance", 231, 79.7, 1.75, 5006, 845, -2733, 75.6, 0.78),
-    ("MNQ IB Multi-Session", "Micro Nasdaq", "1m", "initial-balance", 417, 81.1, 2.14, 8383, 633, -2803, 73.4, 0.91),
     ("SIL ORB Two-Window", "Micro Silver", "1m", "orb-two-window", 145, 90.3, 4.47, 21156, 883, -2657, 74.7, 0.86),
     ("PL ORB Two-Window", "Platinum", "1m", "orb-two-window", 79, 88.6, 11.41, 13839, 584, -967, 67.7, 0.96),
     ("M2K ORB Two-Window", "Micro Russell 2000", "1m", "orb-two-window", 78, 94.9, 8.24, 1082, 53, -1006, 62.4, 0.59),
@@ -53,7 +51,6 @@ PICKS = [
     ("MNQ Index Book B3", "Micro Nasdaq", "1m", "index-book", 43, 67.4, 1.79, 1182, 520, 5627, 75.1, 1.87),
     ("MYM Index Book B3", "Micro Dow", "1m", "index-book", 32, 75.0, 1.79, 297, 208, 1600, 74.3, 1.94),
     ("SIL Exhaustion Fade", "Micro Silver", "15m", "metals-stretch", 128, 92.2, 2.37, 14419, 2495, 0, 0.0, 0.0),
-    ("PL Exhaustion Trend", "Platinum", "5m", "metals-stretch", 140, 90.0, 2.51, 11350, 1544, 0, 0.0, 0.0),
     ("MGC RSI3 NY Short", "Micro Gold", "15m", "metals-stretch", 159, 91.8, 2.47, 3411, 618, 0, 0.0, 0.0),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
@@ -327,17 +324,17 @@ FAMILIES = [
         lesson="A book of small rules can look smooth while one market does the work. Last year Nasdaq made most of the money. Check each market on its own before trusting the total.",
     ),
     dict(
-        slug="metals-stretch", name="Metals stretch fades: silver, platinum and gold", status="exploratory", group="Price action and levels",
-        markets="SIL, PL, MGC", scope="5m and 15m charts · 1 contract · settings picked on Oct 2025 to Dec 2026 · not tested on 2021 to 2025",
-        idea="Three rules that bet a stretched move snaps back a little. Silver, 15m: after five closes in a row that move at least two ATRs, while volatility is above its 200-bar median, trade the other way between 01:00 and 15:00 GMT+3. Platinum, 5m: after four closes in a row that move at least two and a half ATRs, buy the drop only above the 200 EMA or sell the rally only below it, once a day. Gold, 15m: short when RSI(3) is above 80 and price is above the 200 EMA, once a day between 15:00 and 21:30 GMT+3. Each takes a small target (0.4 to 0.5 ATR) against a wide stop (2 to 3 ATR) and is flat by 22:00 GMT+3.",
+        slug="metals-stretch", name="Metals stretch fades: silver and gold", status="exploratory", group="Price action and levels",
+        markets="SIL, MGC", scope="15m charts · 1 contract · settings picked on Oct 2025 to Dec 2026 · not tested on 2021 to 2025",
+        idea="Rules that bet a stretched move snaps back a little. Silver, 15m: after five closes in a row that move at least two ATRs, while volatility is above its 200-bar median, trade the other way between 01:00 and 15:00 GMT+3. Gold, 15m: short when RSI(3) is above 80 and price is above the 200 EMA, once a day between 15:00 and 21:30 GMT+3. Each takes a small target (0.4 to 0.5 ATR) against a wide stop (2 to 3 ATR) and is flat by 22:00 GMT+3.",
         tested=[
             "The settings were picked from a search of about 5.5 million combinations on the 12 months to 21 October 2026 and the six weeks after it.",
             "Each rule was rebuilt in TradingView with commission, one tick of slippage and a one-tick trade-through on targets, and run with the bar magnifier on.",
-            "TradingView trade counts were checked against the research engine: within a few trades for platinum and gold, two fewer for silver with five more stops.",
+            "TradingView trade counts were checked against the research engine: within a few trades for gold, two fewer for silver with five more stops.",
             "Every trade opens and closes between 01:00 and 22:00 GMT+3.",
         ],
         results="",
-        verdict="Exploratory, requires forward testing. None of the three has been tested on 2021 to 2025.",
+        verdict="Exploratory, requires forward testing. These rules have not been tested on 2021 to 2025.",
         lesson="A target a fraction of the stop gives a win rate above 90% by construction, and the year still depends on a few weeks. Silver made three quarters of its year from January to March while the metal ran. Read the size of the average loss and the months the profit came from before the win rate.",
     ),
     dict(
