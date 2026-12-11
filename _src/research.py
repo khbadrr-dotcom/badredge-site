@@ -154,33 +154,49 @@ def _spark(eq, w, h, cls, area=False):
             f'<circle class="pk-tip" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="2.5"/></svg>')
 
 
-PK_JS = ("<script>(()=>{const w=document.querySelector('.pk-wrap');if(!w)return;const r=w.querySelector('.pk-rows');"
-         "w.querySelectorAll('.pk-sort button').forEach(b=>b.onclick=()=>{w.querySelectorAll('.pk-sort button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});"
-         "const k=b.dataset.k;[...r.children].sort((a,c)=>c.dataset[k]-a.dataset[k]).forEach(e=>r.appendChild(e))});"
-         # Family card above the table: tap a family to show only its rows; tap again or "Show all" to clear.
-         "const fm=document.querySelectorAll('.fm-row'),cap=w.querySelector('.pk-cap'),cap0=cap.textContent,clr=w.querySelector('.pk-clear'),tot=w.querySelector('.pk-tot');let cur='';"
-         "const show=f=>{cur=f;[...r.children].forEach(e=>e.hidden=!!f&&e.dataset.fam!==f);tot.hidden=!!f;clr.hidden=!f;"
-         "fm.forEach(b=>{const on=b.dataset.fam===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});"
-         "cap.textContent=f?'Showing '+[...fm].find(b=>b.dataset.fam===f).dataset.label+' only':cap0};"
-         "fm.forEach(b=>{const go=e=>{if(e.target.closest('a'))return;show(cur===b.dataset.fam?'':b.dataset.fam)};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}});"
-         "clr.onclick=()=>show('')})();</script>")
+# Strategy table: sort pills, a Ranked / By market view, and the family filter from the cards above.
+# Rows are re-laid each time; in market view a header goes in front of each market that still has a visible row.
+PK_JS = """<script>(()=>{const w=document.querySelector('.pk-wrap');if(!w)return;const r=w.querySelector('.pk-rows');
+const rows=[...r.querySelectorAll('.pk')],hd=[...r.querySelectorAll('.pk-grp')],cap=w.querySelector('.pk-cap'),cap0=cap.textContent,clr=w.querySelector('.pk-clear'),tot=w.querySelector('.pk-tot'),fm=document.querySelectorAll('.fm-row'),h2=document.querySelector('.pk-h2');
+let key='net',view='rank',fam='';
+const lay=()=>{const v=e=>+e.dataset[key],asc=key==='dd';
+rows.forEach(e=>e.hidden=!!fam&&e.dataset.fam!==fam);
+const s=rows.filter(e=>!e.hidden).sort((a,c)=>asc?v(a)-v(c):v(c)-v(a));
+let out=s;if(view==='mkt'){out=[];hd.forEach(h=>{const g=s.filter(e=>e.dataset.mk===h.dataset.mk);h.hidden=!g.length;out.push(h,...g)})}else hd.forEach(h=>h.hidden=true);
+[...out,...rows.filter(e=>e.hidden)].forEach(e=>r.appendChild(e));rows.forEach(e=>e.classList.toggle('top',view!=='mkt'&&e===s[0]));
+w.classList.toggle('by-mkt',view==='mkt');
+if(h2)h2.innerHTML=view==='mkt'?'Results <span class="gold">by market.</span>':'Results <span class="gold">by strategy.</span>'};
+const pills=(sel,set)=>w.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{w.querySelectorAll(sel+' button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});set(b.dataset.k);lay()});
+pills('.pk-sort',k=>key=k);pills('.pk-view',k=>view=k);
+const show=f=>{fam=f;tot.hidden=!!f;clr.hidden=!f;
+fm.forEach(b=>{const on=b.dataset.fam===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+cap.textContent=f?'Showing '+[...fm].find(b=>b.dataset.fam===f).dataset.label+' only':cap0;lay()};
+fm.forEach(b=>{const go=e=>{if(e.target.closest('a'))return;show(fam===b.dataset.fam?'':b.dataset.fam)};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}});
+clr.onclick=()=>show('');lay()})();</script>"""
+
+# Market order and names follow the tracker's market chips (assets/tracker.js NAMES).
+MKT_ORDER = [("MNQ", "Nasdaq 100"), ("MES", "S&amp;P 500"), ("MYM", "Dow Jones"), ("M2K", "Russell 2000"), ("MGC", "Gold"),
+             ("SIL", "Silver"), ("PL", "Platinum"), ("MHG", "Copper"), ("MCL", "Crude Oil"), ("M6E", "Euro")]
 
 
 def picks_list():
-    """Backtested index: ranked rows (no numbering) that expand into each strategy's details."""
+    """Strategy table: one row per strategy (no rank numbers), sortable, with a By market view; rows expand into details."""
     top_net = max(p[7] for p in PICKS)
     rows = []
     for n, mk, ch, sl, t, w, pf, net, dd, *_ in sorted(PICKS, key=lambda p: -p[7]):
         eq = _curve(n)
         sh, so = _ratios([_BY_NAME[n.replace("&amp;", "&")]])
-        rows.append(f'''<details class="pk" data-fam="{sl}" data-net="{net}" data-wr="{w}" data-sh="{sh}">
+        tk = n.split()[0]
+        ratio = round(net / dd, 1) if dd else 0
+        rows.append(f'''<details class="pk" data-fam="{sl}" data-mk="{tk}" data-net="{net}" data-dd="{dd}" data-ratio="{ratio}" data-wr="{w}" data-pf="{pf}" data-sh="{sh}">
   <summary>
-    <span class="pk-name"><b>{n}</b><small>{mk} &middot; {ch}<span class="pk-mwr">{w:.1f}% win rate</span></small></span>
-    {_spark(eq, 120, 32, "pk-sp")}
+    <span class="pk-name"><b>{n}</b><small><span class="pk-mk">{MKT_SHORT.get(mk, mk)} &middot; </span>{ch} chart<span class="pk-mwr">{w:.1f}% win <i>&middot; DD ${dd:,}</i></span></small></span>
+    {_spark(eq, 110, 32, "pk-sp")}
     <span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span>
-    <span class="pk-r">{sh:.2f}</span>
-    <span class="pk-r">{so:.2f}</span>
+    <span class="pk-r pk-dd">&minus;${dd:,}</span>
+    <span class="pk-r">{ratio:.1f}x</span>
     <span class="pk-pf">{pf:.2f}</span>
+    <span class="pk-r pk-sh">{sh:.2f}</span>
     <span class="pk-net" style="--n:{net / top_net:.2f}">{_usd(net)}</span>
     <span class="pk-chev" aria-hidden="true"></span>
   </summary>
@@ -199,15 +215,21 @@ def picks_list():
     </dl>
   </div>
 </details>''')
+    grp = "".join(f'<div class="pk-grp" data-mk="{tk}" hidden><b>{nm}</b><small>{tk}</small></div>' for tk, nm in MKT_ORDER)
     t, w, pf, net, dd, *_ = PICKS_TOTAL
-    return f'''<div class="pk-wrap">
+    on = lambda k, d: (' class="on" aria-pressed="true"' if k == d else ' aria-pressed="false"')
+    sort = "".join(f'<button type="button"{on(k, "net")} data-k="{k}">{lab}</button>'
+                   for k, lab in [("net", "Net"), ("dd", "Max drawdown"), ("ratio", "Net / DD"), ("wr", "Win rate"), ("pf", "PF"), ("sh", "Sharpe")])
+    view = "".join(f'<button type="button"{on(k, "rank")} data-k="{k}">{lab}</button>' for k, lab in [("rank", "Ranked"), ("mkt", "By market")])
+    return f'''<div class="lab-h lab-h2"><span class="eyebrow">Detail</span><h2 class="pk-h2">Results <span class="gold">by strategy.</span></h2><p>Every strategy on its own, same year, same costs. Switch to By market to see which markets carry more than one approach. Tap a row for its equity curve and full numbers.</p></div>
+<div class="pk-wrap">
   <div class="pk-top"><span class="pk-cap" aria-live="polite">Last year, in-sample &middot; 1 micro &middot; after fees and slippage</span><button type="button" class="pk-clear" hidden>Show all</button>
-    <div class="pk-sort" role="group" aria-label="Rank by"><span>Rank by</span><button type="button" class="on" data-k="net" aria-pressed="true">Net</button><button type="button" data-k="wr" aria-pressed="false">Win rate</button><button type="button" data-k="sh" aria-pressed="false">Sharpe</button></div></div>
-  <div class="pk-head" aria-hidden="true"><span>Strategy</span><span>Equity</span><span>Win rate</span><span title="Annualised, daily net">Sharpe</span><span title="Annualised, downside days only">Sortino</span><span>PF</span><span>Net</span><span></span></div>
-  <div class="pk-rows">{"".join(rows)}</div>
-  <div class="pk-tot"><span class="pk-name"><b>All together</b><small>{t:,} trades &middot; max DD ${dd:,}<span class="pk-mwr">{w:.1f}% win rate</span></small></span><span></span><span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span><span class="pk-r">&ndash;</span><span class="pk-r">&ndash;</span><span class="pk-pf">{pf:.2f}</span><span class="pk-net">{_usd(net)}</span><span></span></div>
+    <div class="pk-ctl"><div class="pk-view" role="group" aria-label="View">{view}</div><div class="pk-sort" role="group" aria-label="Sort by"><span>Sort</span>{sort}</div></div></div>
+  <div class="pk-head" aria-hidden="true"><span>Strategy</span><span>Equity</span><span>Win rate</span><span>Max DD</span><span>Net / DD</span><span>PF</span><span title="Annualised, daily net">Sharpe</span><span>Net</span><span></span></div>
+  <div class="pk-rows">{grp}{"".join(rows)}</div>
+  <div class="pk-tot"><span class="pk-name"><b>All together</b><small>{t:,} trades &middot; one contract each<span class="pk-mwr">{w:.1f}% win <i>&middot; DD ${dd:,}</i></span></small></span><span></span><span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span><span class="pk-r pk-dd">&minus;${dd:,}</span><span class="pk-r">{net / dd:.1f}x</span><span class="pk-pf">{pf:.2f}</span><span class="pk-r pk-sh">&ndash;</span><span class="pk-net">{_usd(net)}</span><span></span></div>
 </div>
-<p class="note">{PICKS_NOTE} {RATIO_NOTE}</p>
+<p class="note">{PICKS_NOTE} {RATIO_NOTE} Results for each market with the forward weeks included are in the tracker below.</p>
 {PK_JS}'''
 
 
@@ -725,10 +747,8 @@ def picks_overview():
     <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
     <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
   </div>
-  <div class="lab-h lab-h2"><span class="eyebrow">Breakdown</span><h2>Results <span class="gold">by family.</span></h2><p>The same year split by approach. Tap a family to see only its strategies in the table further down.</p></div>
+  <div class="lab-h lab-h2"><span class="eyebrow">Breakdown</span><h2>Results <span class="gold">by family.</span></h2><p>The same year split by approach. Tap a family to see only its strategies in the table below.</p></div>
   {family_card()}
-  {paired([(p[0], p[7], p[8], href(p)) for p in nd], "Net result against the worst drawdown", PICK_WINDOW, "Net after costs", "Max drawdown")}
-  <p class="note">Charts and table show the same in-sample numbers. Every strategy requires forward testing on new data before any real-money use.</p>
 """
 
 

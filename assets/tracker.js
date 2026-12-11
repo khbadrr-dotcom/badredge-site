@@ -150,10 +150,19 @@
       box.innerHTML = chart(days, cw, cw < 600 ? Math.round(cw * .62) : 250, sel.length === 1 ? (sel[0].fz || FZ) : FZ);
       sec.querySelector('.trk-sel').textContent = sel.length === 1 ? sel[0].name : (k === '*' ? 'All combined' : `${nameOf(k)}, combined`);
       setRow(sec.querySelector('.isk'), stats(days), animate);
-      const fw = combine(sel.map(s => ({ ...s, days: s.days.filter(x => x[0] >= ((s.fz || FZ) > FZ ? s.fz : FZ)) }))), fe = sec.querySelector('.trk-fwd');
+      // The whole record split three ways so the cards reconcile with the in-sample tables above:
+      // last year (before the freeze), the tuning weeks of strategies added later, and true forward data.
+      const lim = s => ((s.fz || FZ) > FZ ? s.fz : FZ);
+      const part = f => combine(sel.map(s => ({ ...s, days: s.days.filter(x => f(x[0], s)) })));
+      const fw = part((d, s) => d >= lim(s)), tu = part((d, s) => d >= FZ && d < lim(s)), ins = part(d => d < FZ), fe = sec.querySelector('.trk-fwd');
       if (fe) {
-        const f = stats(fw);
-        fe.innerHTML = fw.length ? `Forward part, from ${FZ.slice(8, 10).replace(/^0/, '')} ${MON[+FZ.slice(5, 7) - 1]} ${FZ.slice(0, 4)} on unchanged settings: <b class="${f.net > 0 ? 'up' : 'dn'}">${usd(f.net)}</b> over ${f.tr} trades, ${f.g} green and ${f.r} red days.` : 'No forward days yet for this selection.';
+        const f = stats(fw), t = stats(tu), i = stats(ins), cls = v => v > 0 ? 'up' : 'dn';
+        // Round the parts so they add up to the Net card exactly (the cards round the whole, not each part).
+        const R = Math.round; t.net = R(stats(days).net) - R(i.net) - R(f.net);
+        const fd = `${FZ.slice(8, 10).replace(/^0/, '')} ${MON[+FZ.slice(5, 7) - 1]} ${FZ.slice(0, 4)}`;
+        fe.innerHTML = `How the cards add up: last year in-sample <b>${usd(i.net)}</b> over ${i.tr.toLocaleString('en-US')} trades`
+          + (tu.length ? `, plus <b>${usd(t.net)}</b> over ${t.tr} trades from the tuning weeks of strategies added later` : '')
+          + (fw.length ? `, plus forward data from ${fd} on unchanged settings, <b class="${cls(f.net)}">${usd(f.net)}</b> over ${f.tr} trades (${f.g} green and ${f.r} red days).` : '. No forward days yet for this selection.');
       }
       cal.set(days);
     }
