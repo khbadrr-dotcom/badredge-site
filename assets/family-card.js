@@ -18,7 +18,7 @@
     const ln = s.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
     const dd = `M0,${top}` + s.map((p, i) => `L${x(i).toFixed(1)},${yd(p[2]).toFixed(1)}`).join('') + `L${x(n)},${top}Z`;
     const ti = s.findIndex(p => p[2] === ddMin), id = 'fmg-' + svg.parentNode.dataset.s, e = s[n][1];
-    svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".06"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`
+    svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`
       + `<line class="z" x1="0" x2="${x(n)}" y1="${y(0)}" y2="${y(0)}"/><path d="${ln}L${x(n)},${y(lo)}L0,${y(lo)}Z" fill="url(#${id})"/>`
       + `<path class="eq" d="${ln}"/><line class="sep" x1="0" x2="${x(n)}" y1="${top}" y2="${top}"/><path class="dd" d="${dd}"/>`
       + `<circle class="tr" cx="${x(ti)}" cy="${yd(ddMin)}" r="2.2"/><circle class="ring" cx="${x(n)}" cy="${y(e)}" r="6"/><circle class="end" cx="${x(n)}" cy="${y(e)}" r="2.6"/>`

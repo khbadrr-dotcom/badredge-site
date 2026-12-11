@@ -686,11 +686,11 @@ def family_card():
     def mets(r, cls="fm-ms"):
         return (f'<dl class="{cls}"><div><dt>Max drawdown</dt><dd>&minus;${r["dd"]:,}</dd></div>'
                 f'<div><dt>Net / DD</dt><dd>{r["ratio"]:.1f}x</dd></div>'
-                f'<div><dt>Win rate</dt><dd>{r["w"]:.1f}%</dd></div>'
+                f'<div><dt>Win rate</dt><dd>{r["w"]:.1f}%</dd><span class="fm-bar"><i style="width:{r["w"]:.0f}%"></i></span></div>'
                 f'<div class="fm-x"><dt>Profit factor</dt><dd>{r["pf"]:.2f}</dd></div></dl>')
 
     body = "".join(f'''<div class="fm-row fm-card" role="button" tabindex="0" aria-pressed="false" data-fam="{r["sl"]}" data-label="{r["lab"]}" data-name="{r["lab"]}" data-net="{r["net"]}" data-dd="{r["dd"]}" data-ratio="{r["ratio"]}" data-w="{r["w"]}" data-pf="{r["pf"]}" data-t="{r["t"]}">
-  <div class="fm-nm"><b>{r["lab"]}</b><small>{r["mk"]}</small></div>
+  <div class="fm-nm"><b>{r["lab"]}</b><small class="fm-mk">{" ".join(f"<i>{m}</i>" for m in r["mk"].split(" &middot; "))}</small></div>
   <div class="fm-hl"><small>Net after costs</small><b>{_usd(r["net"])}</b></div>
   <span class="fm-cv" data-s="{r["sl"]}"><svg aria-hidden="true"></svg></span>
   {mets(r)}
