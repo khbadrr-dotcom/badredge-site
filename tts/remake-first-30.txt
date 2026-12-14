@@ -1,0 +1,157 @@
+Gold opens in New York, and for thirty minutes it builds a box.
+
+Then at ten, it pokes out of the top. Breakout. A lot of new traders buy right here.
+
+An hour and a half later, gold was thirty five dollars lower, and it closed the day below the box.
+
+So how often does the first breakout actually hold? I checked every New York morning for a full year.
+
+You'll see how often the breakout lasts to the end of the day.
+
+How often gold breaks both sides of the box.
+
+And whether a small box or a big box is safer to trade.
+
+First, what we're looking at.
+
+The New York stock market opens at nine thirty in the morning, New York time. That's half past five in the evening in Riyadh, in winter.
+
+Gold gets busy at that moment too. The first thirty minute candle sets a high and a low.
+
+Draw a box around them. Traders call it the opening range. I'll just call it the box.
+
+I used gold futures, the contract on the Chicago exchange. If you trade spot gold with a broker, it moves the same way.
+
+A break means a later candle goes past the top or the bottom of the box.
+
+On the first of December, the very next candle broke the bottom.
+
+Then I look at where gold closed at four in the afternoon. There are three possible endings.
+
+It held, and closed past the side it broke. It came back inside the box. Or it went all the way through and closed past the other side.
+
+The first of December held. Gold closed almost eighteen dollars under the box.
+
+The next day, the second, gold broke the bottom of the box in the very next candle too.
+
+It went about eight dollars below the box, and then spent the rest of the day climbing back.
+
+At four, it closed inside the box, a few dollars under the top. That's the second ending.
+
+I counted two hundred and forty eight New York mornings, from December last year to this December.
+
+On twenty one days, gold broke both sides inside the same half hour, so I couldn't tell which came first. I left those out.
+
+Of the rest, the first break held on about half the days.
+
+On more than a quarter, gold came back inside the box. And on one day in five, it closed past the other side, like on the third of December.
+
+So after the box breaks, the odds of that break lasting the day are close to a coin flip.
+
+Does it matter which way it breaks?
+
+Gold broke down first a little more often than up in this year. And the down breaks held a little more often, about half against a bit under half.
+
+That's too close to lean on. In both directions, it's still about one in two.
+
+The break doesn't make you wait, either.
+
+On eight days out of ten, it came in the very next candle, between ten and ten thirty.
+
+So the move you're waiting for usually shows up early. What's uncertain is whether it lasts.
+
+How far does gold go once it's out of the box?
+
+On the days the break held, the typical run was about thirty four dollars past the box at its furthest point.
+
+On the days it failed, it went about ten dollars past and then turned around.
+
+And about one break in nine barely got out at all, less than five dollars past the edge, like the third of December, before turning back.
+
+So a break that crawls out by a dollar or two is a weak sign. It hasn't proved anything yet.
+
+Here's the number I'd write on a sticky note.
+
+On the third of December, gold broke above the box, and later the same morning it broke below it too.
+
+That happened on a hundred and five days. About two days in every five, gold went through both sides of the box.
+
+If you buy the first break with a stop just inside the box, those are the days that take the stop.
+
+Does the size of the box change anything?
+
+I split the days into three groups by box size. Small boxes, under about twenty dollars. Large boxes, over about twenty eight.
+
+The breakout held about half the time in every group. Size made no difference there.
+
+But small boxes got broken on both sides far more often. Six days in ten, against one in four for the large boxes.
+
+Part of that is simple. A small box is easier to cross twice.
+
+It still matters for a beginner, because a small, tight box is exactly the day the breakout looks cleanest.
+
+Here's what a typical box means for your account.
+
+The typical box was about twenty four dollars tall, from its high to its low.
+
+On one micro gold contract, that's two hundred and forty dollars. On one full-size contract, two thousand four hundred.
+
+So if your stop sits on the other side of the box, a normal day's box can already be a big part of a small account's daily limit on the full-size contract.
+
+That's one more reason many beginners start with the micro.
+
+One more thing beginners often assume. A small box means a quiet day.
+
+On small-box days, the typical box was fifteen dollars, and the whole New York session still moved about forty five. Three boxes' worth.
+
+On large-box days, the box was about thirty seven dollars and the session moved about seventy three. Only two boxes' worth.
+
+So a small box tells you the morning started quiet. The rest of the day usually makes up for it.
+
+And the colour of that first candle? A green first half hour feels like a green day.
+
+I checked that too. The rest of the day went the same way as the first candle on forty nine days in a hundred.
+
+That's a coin flip. The first candle's colour told you nothing about the afternoon.
+
+So how can you use this tomorrow?
+
+Mark the box on your chart at ten, New York time. Expect a break in the next half hour.
+
+Treat that break as a coin flip. On its own, it's not a reason to trade.
+
+And on a small-box day, expect gold to test both sides before the day is out.
+
+Here's how a morning looks with this in mind. At nine thirty you watch. At ten you mark the box and note its size.
+
+If the box is small, you already know both sides get broken on most of those days.
+
+When the break comes, you look at how far it gets. A dollar or two past the edge isn't much.
+
+And whatever you do, you size the trade so that one full box against you is a loss you're fine with.
+
+Before you trade this, practise it on past days. Most charting platforms have a replay button that hides the candles to the right and shows them one at a time.
+
+Pick ten recent mornings. For each one, stop at ten o'clock, draw the box and write down its size.
+
+Then step forward one candle at a time. Note which side broke first, how far it went, and where it closed at four.
+
+Keep a simple tally: held, back inside, or the other side.
+
+After ten mornings you'll have seen all three endings yourself, and you'll recognise them when they happen live.
+
+Three honest limits.
+
+It's one year of gold. Another year can look different.
+
+I used thirty minute candles, so I can see which half hour broke the box, not which minute.
+
+And this counts the close at four. It says nothing about how far gold moved before it came back, or where you'd have put a stop. It's a count of the past, not a signal.
+
+If you want the nine thirty box drawn for you, the free opening range indicator is on our website. No sign up.
+
+Watch it for a week and count how many breaks held on your own chart.
+
+Then tell me in the comments what you got. Your questions decide what I measure next.
+
+Research, not advice. I will see you on the next chart.

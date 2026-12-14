@@ -1,0 +1,157 @@
+This is gold on the tenth of December.
+
+Its highest price of the whole day came in the very first hour.
+
+Then, for the next twenty two hours, it fell. A hundred and sixty four dollars from top to bottom.
+
+If you bought that day hoping for a new high, it never came.
+
+So when does gold usually make its high? I checked every trading day for the past year to find out.
+
+You'll see which part of the day holds the high most often.
+
+Why rising days and falling days are opposites.
+
+And one simple check at eight in the morning, New York time, that tells you whether the high is probably already in.
+
+First, a few meanings, so we're counting the same thing.
+
+Each candle on this chart is one hour of trading. The top of its thin line is the highest price in that hour.
+
+The high of the day is simply the tallest of those tops.
+
+I used gold futures, the gold contract traders use on the Chicago exchange. If you trade spot gold, X A U U S D, with a broker, the moves are the same.
+
+The price on your broker's chart can sit a few dollars away from the futures price, but the highs and lows land in the same hours.
+
+Gold trades almost all day and night. To keep it simple, I split each day into three sessions.
+
+Asia starts at six in the evening, New York time, when the market reopens, and runs to three in the morning.
+
+London runs from three to eight.
+
+New York runs from eight in the morning to five in the afternoon, when the market takes a short break.
+
+For every day, I asked one question. In which session did the high happen? One mark per day, two hundred and fifty eight days.
+
+Here's the answer.
+
+New York made the high on a hundred and twenty days. Asia, on a hundred and seventeen.
+
+London, on twenty one days. That's about one day in twelve.
+
+So nearly every high came from Asia or New York, almost evenly split.
+
+You might think London only loses because it's short.
+
+It is the shortest session, five hours out of twenty three. If highs landed at random, it would still get about one day in five.
+
+It got one day in twelve. So London rarely makes the high, even allowing for its size.
+
+Now let's zoom in to single hours.
+
+The busiest hour for highs is the very first one, at six in the evening. Thirty seven days had their high right there, at the reopen.
+
+The next cluster is the New York morning, from nine to eleven. Fifty five days, between those three hours.
+
+And a smaller one at the end, in the last hour before the break.
+
+The quiet hours in between, late at night and through London, rarely hold the top.
+
+The high is one part of the picture. A beginner also wants to know when gold actually moves.
+
+So for every hour, I measured how far gold travelled from the top of that candle to the bottom, and took the typical day.
+
+The biggest hours are eight, nine and ten in the morning, New York time. A typical one of those hours moves gold between twenty six and twenty nine dollars.
+
+The quietest hours move about half that. Late at night, around eleven and midnight, and the last hour before the five o'clock break.
+
+The Asia evening has a smaller bump too, around eight and nine at night, New York time.
+
+So the New York morning is where gold moves the most and where many highs are made. If you can only watch two hours a day, those are the two that have moved the most.
+
+Bigger moves also mean bigger losses when you're wrong. A position that feels small at midnight can feel very different at nine thirty.
+
+This is where it gets useful.
+
+Look at two days in a row from early December.
+
+On the ninth, gold finished seventy five dollars higher. Its high came at four in the afternoon, almost at the end.
+
+On the tenth, gold finished lower. Its high came at six in the evening, right at the start.
+
+An up day here means gold closed above where it opened at six in the evening. A down day means it closed below.
+
+I split the year into those two kinds of day. It came out almost half and half.
+
+On up days, the high came in New York three times out of four.
+
+On down days, the high came in Asia about four times out of five.
+
+That makes sense when you picture it. On a rising day, gold keeps climbing, so the top is near the end. On a falling day, it starts at the top and slides, so the top is near the start.
+
+The lows work the same way, in reverse.
+
+On up days, the low usually came early, in Asia. On down days, it usually came late, in New York.
+
+So the two ends of the day are where the action is. London sits in the middle.
+
+Let's walk through the tenth, session by session.
+
+Gold reopened at six in the evening and made its high of the day in that first hour.
+
+Two hours later, it dropped more than sixty dollars in a single hour.
+
+London drifted, up a little, down a little, and never came close to the high.
+
+At eight thirty, the US inflation report came out and gold swung almost seventy dollars inside one hour. At its top it still stopped nine dollars under the high from the night before.
+
+Then it slid for the rest of New York and made its low in the last hour.
+
+High in Asia, low in New York. That's the down day pattern from the chart a minute ago, on a real day.
+
+Here's how you can use this tomorrow.
+
+At eight in the morning, New York time, look at one thing. Is gold above or below the price it opened at, six in the evening the night before?
+
+If it's below, the high of the day was usually already behind it. That happened on about three days out of four.
+
+On the tenth, gold was below its open at eight. The high from six the evening before was never broken.
+
+And if it's above its open at eight, the high came later, in New York, about two days in three.
+
+So the check doesn't tell you what to do. It tells you what kind of day it has usually been.
+
+If you're a beginner chasing a new high on a day that's already below its open, the past year says you'll usually be waiting for something that doesn't come.
+
+Now the day before, the ninth.
+
+At eight in the morning, gold was already above its six PM open.
+
+That's the kind of day where the high came later, in New York, two times in three.
+
+On the ninth, it waited until four in the afternoon.
+
+If you trade spot gold with a broker, your chart probably shows a different clock.
+
+Many brokers set their charts seven hours ahead of New York. So the six PM reopen shows as one in the morning on that chart, and the eight AM check shows as three in the afternoon.
+
+In Riyadh, in winter, the reopen is two in the morning, the check is four in the afternoon, and the busy New York hours run from five to seven in the evening.
+
+Look up your broker's server time once and write the three times on a sticky note. Then you never have to convert again.
+
+Before you use any of this, three honest limits.
+
+It's one year of gold. A different year can look different.
+
+I used hourly candles, so the exact minute of the high isn't in here.
+
+And it shows where highs have been, not where the next one will be. It's a map of the past, not a signal.
+
+If you want to see the three sessions on your own chart, the free session indicator is on our website. No sign up.
+
+Put it on gold for a week, and at eight each morning, check where price is against the six PM open.
+
+Then tell me in the comments what you saw. Your questions decide what I measure next.
+
+Research, not advice. I will see you on the next chart.
