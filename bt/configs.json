@@ -1,0 +1,29 @@
+{
+ "tdd-beg": {
+  "video": "bt/tdd-beginner-4k.mp4",
+  "fname": "gold-for-beginners-buy-after-3-red-days-4k.mp4",
+  "thumb": "bt/tdd-beginner-thumb-1280.jpg",
+  "title": "Gold Trading for Beginners: Buy After 3 Red Days?",
+  "orig": "A_adphgff34",
+  "desc": "Gold closed lower three days in a row. Do you buy day 4? I found every time it happened in almost 11 years of gold futures and bought all of them.\n\nDay 4 closed higher 81 times out of 138 (58.7%), against 53.2% on any day.\nBuying every day 4 still lost about $17,000 on one contract after costs, because the down days were almost twice the size of the up days.\nIn 90 of the 138 cases, day 4 first traded below day 3's low.\n\n0:00 Three red days\n0:29 What counts as a down day\n1:28 How often it happens\n1:39 Does day 4 go up?\n2:22 Buying all of them\n3:26 Small bounces, big drops\n4:22 The dip before the bounce\n5:30 When it didn’t bounce\n6:49 What to take from this\n7:25 Check it on your own chart\n7:56 Limits\n\nFull study, with every streak on one chart and the extra tests: https://youtu.be/A_adphgff34\nFree indicators and tools: https://badredge.com\n\nResearch on CME gold futures, daily candles, 3 Jan 2016 to 19 Nov 2026 (2,740 days). Down day = close below the previous close; signal = exactly three in a row. Trade = buy day 4 open, sell its close, 1 GC, $24.50 costs.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#gold #xauusd #tradingforbeginners",
+  "tags": "gold trading for beginners, buy the dip, three down days, gold futures, xauusd, day trading for beginners, trading psychology, backtest, gold, mean reversion,"
+ },
+ "bo-beg": {
+  "video": "bt/bo-beginner-4k.mp4",
+  "fname": "breakout-trading-strategy-for-beginners-4k.mp4",
+  "thumb": "bt/bo-beginner-thumb-1280.jpg",
+  "title": "Breakout Trading Strategy for Beginners: Buy It or Sell It?",
+  "orig": "8cQ0pzKXpqE",
+  "desc": "Gold breaks above its 10-hour high. Do you buy the breakout or sell it? I tested both on every breakout in a year of gold futures, with the same stop, target and costs.\n\n478 breakouts, about two a day. Buying won 47 in 100 and selling won 49 in 100; after costs both lost money.\nThe clock mattered more: in the Asian session buying won 56 in 100, in New York only 37. That split was found after looking, so it needs testing on new data.\n\n0:00 Gold broke out\n0:30 What a breakout is\n1:00 Two ways to trade it\n1:25 A fair test\n2:10 How often it happens\n2:23 Who won\n3:06 The cost nobody counts\n3:33 Up breaks and down breaks\n4:18 The clock changes the answer\n5:11 An Asian breakout\n5:47 A New York breakout\n6:22 Why the clock matters\n6:57 What to take from this\n7:38 Check it yourself\n8:04 Limits\n8:30 So, buy it or sell it?\n\nFull study, with calm and busy days and wider stops: https://youtu.be/8cQ0pzKXpqE\nFree indicators and tools: https://badredge.com\n\nResearch on CME gold futures, 30-minute candles, Nov 2025 to Nov 2026. Breakout = a close beyond the 20-candle high or low. Stop and target = one average 30-minute candle, 4-hour time exit, $24.50 costs a trade, 1 GC.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#breakouttrading #gold #tradingforbeginners",
+  "tags": "breakout trading strategy, breakout trading for beginners, gold futures, xauusd, day trading for beginners, trend following, mean reversion, trading sessions, backtest, gold,"
+ },
+ "rr-beg": {
+  "video": "bt/rr-beginner-4k.mp4",
+  "fname": "risk-reward-ratio-explained-for-beginners-4k.mp4",
+  "thumb": "bt/rr-beginner-thumb-1280.jpg",
+  "title": "Risk Reward Ratio Explained: How 9 Wins Can Still Lose",
+  "orig": "YyE0N40QxQI",
+  "desc": "Nine winning trades, one loss, and the account is down about $1,270. Real Nasdaq futures trades from October, and the one number that explains it.\n\nOver the year: 248 trades, about 9 in 10 winners, average win about $335, average loss about $4,500, down about $38,000 on one contract.\nWhen your loss is 13 times your win, you need about 93% winners just to break even.\nBreak-even win rate = average loss / (average loss + average win). Risk 1 to make 2 and you need about 1 win in 3.\n\n0:00 Nine wins, still down\n0:29 Risk and reward\n1:01 The ratio\n1:28 The test\n2:10 A winning day\n2:32 The losing day\n3:00 Adding it up\n3:22 The whole year\n3:49 Month by month\n4:12 The longest run\n4:35 The win rate you need\n5:11 A simple ladder\n5:46 Gold, same habit\n6:05 The plain version\n6:32 Why it feels good\n6:58 What I'd do instead\n7:21 Check it on your own chart\n7:51 Limits\n8:14 The next chart\n\nFull study, with gold and every month: https://youtu.be/YyE0N40QxQI\nFree indicators and tools: https://badredge.com\n\nResearch on CME Nasdaq 100 and gold futures, 30-minute candles, Nov 2025 to Nov 2026. One fixed entry after the first half hour, target 0.25 ATR, stop 3 ATR; when both sat inside one candle the stop was counted first. A test of exit habits, not a strategy.\nHow this was made: my own research and data, narrated in my own cloned voice. The method and sample size are shown in the video.\nResearch and education only. Not financial advice.\n\n#riskreward #daytrading #tradingforbeginners",
+  "tags": "risk reward ratio, risk reward ratio explained, win rate, break even win rate, trading for beginners, nasdaq futures, day trading for beginners, stop loss, prop firm, risk management,"
+ }
+}
