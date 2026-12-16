@@ -1110,5 +1110,13 @@
   "title": "Swept, then back inside. Is that a turn? #shorts",
   "desc": "The AMD Range boxes the last 4-hour candle and marks a sweep past one side followed by a close back inside. In 2026 gold printed 913 of these marks. In 503 of them price went back past the sweep before reaching the other side; it reached the other side first 123 times. It shows where the range was swept, not whether the turn will last.\n\nFree on TradingView: https://www.tradingview.com/script/KQ6Vsd2P/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #liquiditysweep #amd",
   "tags": "amd range, liquidity sweep, gold futures, 4 hour candle, tradingview indicator, range sweep"
+ },
+ "cb-short-A": {
+  "video": "media/ind/cb-short-A-1080.mp4",
+  "fname": "cb-short-A.mp4",
+  "thumb": null,
+  "title": "Quiet box, then a break. Does it keep going? #shorts",
+  "desc": "The Consolidation Box draws a box when 20 candles fit in a tight range, marks the first close outside it, and adds a grey cross if price closes back inside within five candles. On gold's 15-minute chart in 2026 there were 191 closes outside a box; 112 closed back inside within five candles. It shows where price went quiet, not which way it will leave.\n\nFree on TradingView: https://www.tradingview.com/script/Orubksmf/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #consolidation #breakout",
+  "tags": "consolidation box, range breakout, gold futures, 15 minute chart, tradingview indicator, false breakout"
  }
 }
