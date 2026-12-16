@@ -1118,5 +1118,13 @@
   "title": "Quiet box, then a break. Does it keep going? #shorts",
   "desc": "The Consolidation Box draws a box when 20 candles fit in a tight range, marks the first close outside it, and adds a grey cross if price closes back inside within five candles. On gold's 15-minute chart in 2026 there were 191 closes outside a box; 112 closed back inside within five candles. It shows where price went quiet, not which way it will leave.\n\nFree on TradingView: https://www.tradingview.com/script/Orubksmf/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #consolidation #breakout",
   "tags": "consolidation box, range breakout, gold futures, 15 minute chart, tradingview indicator, false breakout"
+ },
+ "vp-short-A": {
+  "video": "media/ind/vp-short-A-1080.mp4",
+  "fname": "vp-short-A.mp4",
+  "thumb": null,
+  "title": "Out of value, back in. Back to the middle? #shorts",
+  "desc": "The Prior Session Volume Profile draws yesterday's volume by price: the point of control and the value area high and low. A candle that trades through an edge and closes back inside gets a marker. Gold printed 265 of these markers in 2026; in 164 of them price closed back outside the value area before it reached the point of control. It shows where yesterday's volume sat, not what price does next.\n\nFree on TradingView: https://www.tradingview.com/script/g1nQgdQ5/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #volumeprofile #valuearea",
+  "tags": "volume profile, value area, point of control, gold futures, tradingview indicator, prior session"
  }
 }
