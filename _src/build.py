@@ -52,6 +52,7 @@ INDICATORS = [
     ("trend-desk", "Trend Desk", "Four common trend tools in one small table, and the bar where they first agree.", "nIks9loe"),
     ("first-half-hour-bias", "First Half-Hour Bias", "Compares the first and last 30 minutes of the New York session and counts how often they moved the same way.", "SJohkdWf"),
     ("volume-shock", "Volume Shock", "Marks bars with volume far above normal and counts what the next bar did.", "j9YK18Wl"),
+    ("gold-hours", "Gold Hours", "Gold's trading hours as time windows, each window's range against a normal hour, and how often price later reached the other side.", "HwCLpqvJ"),
     ("structure-breaks", "Structure Breaks", "Marks each break of structure and each change of character on confirmed swing points.", ""),
     ("swing-map", "Swing Map", "Labels every confirmed swing as a higher high, higher low, lower high or lower low.", ""),
     ("premium-discount-range", "Premium and Discount Range", "Splits the current swing range into premium, midpoint and discount.", ""),
@@ -82,6 +83,9 @@ INDICATORS = [
     ("volume-delta-candles", "Volume Delta Candles", "Estimated buying against selling volume inside each bar, built from lower-timeframe data.", ""),
 ]
 
+# Published as invite-only on TradingView (no charge, source closed). Tagged on the card.
+INVITE_ONLY = {"gold-hours"}
+
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
     ("Sessions and Ranges", ["session-opening-range", "session-initial-balance", "asian-range-breakout", "consolidation-box", "amd-range"]),
@@ -91,7 +95,7 @@ IND_FAMILIES = [
     ("Levels and Channels", ["key-level-break-retest", "pivots-swing-zones", "auto-trendlines", "support-resistance-flip", "regression-channel", "auto-fibonacci-levels"]),
     ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap"]),
     ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime"]),
-    ("Time and Volume", ["session-volume-profile", "first-half-hour-bias", "volume-shock", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles"]),
+    ("Time and Volume", ["session-volume-profile", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles"]),
 ]
 IND_FAMILY = {slug: fam for fam, slugs in IND_FAMILIES for slug in slugs}
 assert set(IND_FAMILY) == {i[0] for i in INDICATORS}, "every indicator needs exactly one family"
@@ -972,7 +976,7 @@ def indicators():
         if tv:
             cards.append(f"""<a class="ind-card" data-fam="{fam_id(fam)}" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
         {shot}
-        <div class="ind-body"><span class="ind-tag live"><i aria-hidden="true">&#10003;</i>Published</span><h3>{name}</h3><p>{line}</p><span class="go">Open on TradingView &#8599;</span></div></a>""")
+        <div class="ind-body"><span class="ind-tag live"><i aria-hidden="true">&#10003;</i>{"Invite-only" if slug in INVITE_ONLY else "Published"}</span><h3>{name}</h3><p>{line}</p><span class="go">Open on TradingView &#8599;</span></div></a>""")
         else:
             cards.append(f"""<div class="ind-card soon" data-fam="{fam_id(fam)}">
         {shot}
@@ -983,7 +987,7 @@ def indicators():
 <section class="page-head"><div class="wrap">
   <span class="eyebrow"><a href="/tools/">&larr; Tools</a> &middot; Free on TradingView</span>
   <h1>Free <span class="gold">indicators.</span></h1>
-  <p class="lede">Open-source Pine Script v6 indicators built from the research families. {live} are live now, and new ones publish every day.</p>
+  <p class="lede">Pine Script v6 indicators built from the research families, most of them open source. {live} are live now, and new ones publish every day.</p>
   <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
 <section><div class="wrap">
