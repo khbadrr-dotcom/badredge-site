@@ -975,7 +975,7 @@
   "video": "25s-intro.mp4",
   "fname": "25-sessions-intro.mp4",
   "thumb": "thumb-25s-intro.jpg",
-  "title": "$10K → $300K With My Own Money (25 Sessions)",
+  "title": "$10K \u2192 $300K With My Own Money (25 Sessions)",
   "desc": "Prop firms paid me $300K+. This time it's my own money: $10,000, 25 sessions, target $300,000.\n\nSessions aren't consecutive. A session only counts on a day I trade. Session one is Tuesday, 1 December.\n\nAfter every session I publish the broker statement, green or red. The ladder needs +14.6% a session, compounded. Rungs at $20K, $50K, $100K and $150K, then $300K.\n\nWhich session do I pass $50K? Guess in the comments.\n\nbadredge.com\n\nPersonal challenge, not financial advice. CFDs are high risk.\n\n#25Sessions",
   "tags": "25 sessions, trading challenge, small account challenge, compounding, compound interest trading, live trading, own money trading, prop firm trader, gold trading, trading journey,"
  },
@@ -990,15 +990,15 @@
  "st-short-A": {
   "video": "st-short-A.mp4",
   "fname": "short-A-which-came-first-1080.mp4",
-  "title": "Gold backtest: same rule, +$48 or −$619 a trade #gold #backtesting #shorts",
-  "desc": "Same gold rule, same 229 days, after costs.\n\nOne backtest says about +$48 a trade. The other says about −$619.\n\nThe difference is one guess. A 30-minute candle gives four prices, not their order. When a candle touches your stop and your target, the tester has to guess which came first.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingstrategy\n\nResearch and education only. Not financial advice.",
+  "title": "Gold backtest: same rule, +$48 or \u2212$619 a trade #gold #backtesting #shorts",
+  "desc": "Same gold rule, same 229 days, after costs.\n\nOne backtest says about +$48 a trade. The other says about \u2212$619.\n\nThe difference is one guess. A 30-minute candle gives four prices, not their order. When a candle touches your stop and your target, the tester has to guess which came first.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingstrategy\n\nResearch and education only. Not financial advice.",
   "thumb": "cov/st-short-A.png"
  },
  "st-short-B": {
   "video": "st-short-B.mp4",
   "fname": "short-B-13-november-1080.mp4",
   "title": "Gold backtest said +$1,336. The real order lost $705 #gold #backtesting #shorts",
-  "desc": "13 Nov 2026, gold. On 30-minute candles, a friendly backtest reads the trade as a winner: about +$1,300.\n\nOn 5-minute candles, the sell filled at 10:05 and was stopped at 10:10. The target came at 10:55, 45 minutes too late.\n\nReal result: about −$700. A $2,000 swing from one guess.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingview\n\nResearch and education only. Not financial advice.",
+  "desc": "13 Nov 2026, gold. On 30-minute candles, a friendly backtest reads the trade as a winner: about +$1,300.\n\nOn 5-minute candles, the sell filled at 10:05 and was stopped at 10:10. The target came at 10:55, 45 minutes too late.\n\nReal result: about \u2212$700. A $2,000 swing from one guess.\n\nGold futures, 2 Jan to 1 Dec 2026, in-sample, after costs. Past data, not a signal. Research, not advice. Full stress test: https://youtu.be/NPfX0pHnb0k\n\n#gold #backtesting #futurestrading #goldtrading #tradingview\n\nResearch and education only. Not financial advice.",
   "thumb": "cov/st-short-B.png"
  },
  "st-short-C": {
@@ -1166,5 +1166,13 @@
   "tags": "noise area, vwap, trend day, gold futures, nasdaq futures, tradingview indicator",
   "thumb": null,
   "video": "media/ind/nb-short-A-1080.mp4"
+ },
+ "fz-short-A": {
+  "title": "Fair value gaps explained: what happens when price closes through one? #shorts",
+  "desc": "A fair value gap is three fast candles that leave a space on the chart. When a candle closes through it, the gap becomes an inversion zone. In 2026, 6 in 10 gold gaps were closed through, and price was further that way two hours later 48% of the time on gold and 52% on Nasdaq. Indicators mostly show what happened. Test them yourself.\n\nFree on TradingView: https://www.tradingview.com/script/K5sXEShP/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #nasdaq #tradingview",
+  "fname": "fz-short-A.mp4",
+  "tags": "fair value gap, inversion fvg, fvg indicator, gold futures, nasdaq futures, tradingview indicator",
+  "thumb": null,
+  "video": "media/ind/fz-short-A-1080.mp4"
  }
 }
