@@ -1182,5 +1182,13 @@
   "tags": "smt divergence, gold and silver, nasdaq and s&p, gold futures, nasdaq futures, tradingview indicator",
   "thumb": null,
   "video": "media/ind/smt-short-A-1080.mp4"
+ },
+ "tdk-short-A": {
+  "title": "Trend Desk explained: four trend checks agree, is the trend on? #shorts",
+  "desc": "Trend Desk runs four common trend checks: the daily trend, price vs the 200 EMA, price vs VWAP and the parabolic SAR side. When all four first agree, it marks the candle. In 2026, price went that way two hours later 47% of the time on gold and 55% on Nasdaq, in a year when any two hours on the Nasdaq rose 53% of the time. Indicators mostly show what happened. Test them yourself.\n\nFree on TradingView: https://www.tradingview.com/script/nIks9loe/\nMore free tools: https://badredge.com/tools/indicators/\n\nResearch and education only. Not financial advice.\n\n#gold #nasdaq #tradingview",
+  "fname": "trend-desk-short-A.mp4",
+  "tags": "trend desk, trend indicator, 200 ema, vwap, parabolic sar, gold futures, nasdaq futures, tradingview indicator",
+  "thumb": null,
+  "video": "media/ind/td-short-A-1080.mp4"
  }
 }
