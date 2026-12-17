@@ -1,0 +1,56 @@
+{
+ "asof": "2026-12-17T19:15:00Z",
+ "max_age_h": 6,
+ "desk": "Gold desk",
+ "foot": "New York time. Odds from TradingView days, Dec 2025 to Dec 2026.",
+ "bias": {
+  "market": "Gold",
+  "headline": "Opened inside yesterday’s range",
+  "up": 49,
+  "lean": false,
+  "above": 68,
+  "label": "Open to close · 94 days",
+  "ref": "Vs yesterday’s close (0.6% above at London open)"
+ },
+ "fact": {
+  "h": "Asia range, 7 pm to 2 am NY",
+  "n": "32.5",
+  "sm": "$ · broke up 2:40 am",
+  "p": "Back inside 5 min later. Broke yesterday’s high at 12 pm."
+ },
+ "sc": {
+  "nm": "Asia Range Breakout",
+  "ev": "After the first 5-min close outside the Asia range in London hours.",
+  "rows": [
+   [
+    "Back inside within 1 h",
+    "65% of 63 days"
+   ],
+   [
+    "Typical further run",
+    "$10.6"
+   ],
+   [
+    "Today",
+    "back inside in 5 min"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "label": "Asia range ends",
+   "utc": "2026-12-18T07:00:00Z"
+  },
+  {
+   "label": "London open",
+   "utc": "2026-12-18T08:00:00Z"
+  }
+ ],
+ "check": {
+  "yday_high": 3704.21,
+  "yday_low": 3613.645,
+  "yday_close": 3657.745,
+  "ref_price": 3678.6,
+  "state": "inside_above_close"
+ }
+}
