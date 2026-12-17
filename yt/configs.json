@@ -1190,5 +1190,77 @@
   "tags": "trend desk, trend indicator, 200 ema, vwap, parabolic sar, gold futures, nasdaq futures, tradingview indicator",
   "thumb": null,
   "video": "media/ind/td-short-A-1080.mp4"
+ },
+ "launch-va": {
+  "title": "Does price come back to the POC? Value Area Desk #shorts",
+  "desc": "Yesterday's value area on today's chart. 2021-25: after touching an edge, gold went back to the point of control on 66% of 618 days, Nasdaq 73% of 544. Value Area Desk is now on TradingView, invite-only.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-va-short-A.mp4",
+  "tags": "value area desk, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-va-short-A-1080.mp4"
+ },
+ "launch-oi": {
+  "title": "Opening range: does price take both sides? #shorts",
+  "desc": "The first 15 minutes and the first hour after the 9:30 open. 2021-25: gold took both sides of the opening range on 54% of 1,004 days, Nasdaq 54% of 995. ORB & IB Desk is now on TradingView, invite-only.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-oi-short-A.mp4",
+  "tags": "orb & ib desk, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-oi-short-A-1080.mp4"
+ },
+ "launch-fs": {
+  "title": "Trend flips: how often did they run 2x? Flip Scorecard #shorts",
+  "desc": "A trailing line that flips with price, and a scoreboard of what happened after each flip. Gold 15 min, 2021-25: 34% of 2,426 flips reached twice the distance first. Flip Scorecard is free on TradingView.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-fs-short-A.mp4",
+  "tags": "flip scorecard, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-fs-short-A-1080.mp4"
+ },
+ "launch-fp": {
+  "title": "Stacked buying: does it hold on the retest? #shorts",
+  "desc": "Each candle split into price rows of selling and buying. Gold 5 min, this month: 35-38% of 300 first retests of a stacked zone closed back out. Order Flow Footprint is now on TradingView, invite-only.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-fp-short-A.mp4",
+  "tags": "order flow footprint, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-fp-short-A-1080.mp4"
+ },
+ "launch-kb": {
+  "title": "Price stretched far: does it snap back? Kernel Bands #shorts",
+  "desc": "A smooth centre line with bands at 1.5x and 3x the usual distance. Gold 15 min, 2021-25: back to the centre within 8 candles on 67% of 3,555 outer-band touches, against 78% from any candle off the line. Kernel Bands is free on TradingView.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-kb-short-A.mp4",
+  "tags": "kernel bands, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-kb-short-A-1080.mp4"
+ },
+ "launch-rn": {
+  "title": "Round numbers: turn or go through? #shorts",
+  "desc": "A grid of round prices that sets its own step. 2021-25: on a first touch, gold turned away 49% of 2,664 times, Nasdaq 48.5% of 2,682. Close to a coin toss. Round Number Levels is free on TradingView.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-rn-short-A.mp4",
+  "tags": "round number levels, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-rn-short-A-1080.mp4"
+ },
+ "launch-tr": {
+  "title": "How long does a strong trend last? Trend Regime Desk #shorts",
+  "desc": "One trend score from 0 to 10. 2021-25, 15 min: strong readings lasted a median of 13 candles on gold and Nasdaq, and about a third lasted 20 or more. Trend Regime Desk is now on TradingView, invite-only.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-tr-short-A.mp4",
+  "tags": "trend regime desk, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-tr-short-A-1080.mp4"
+ },
+ "launch-hm": {
+  "title": "Up at halfway, up at the close? HTF Candle Map #shorts",
+  "desc": "The daily candle behind your intraday chart. 2021-25: the halfway side matched the close on 70% of 1,023 gold days and 63% of 1,025 Nasdaq days, against about 50% for a coin flip. HTF Candle Map is now on TradingView, invite-only.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-hm-short-A.mp4",
+  "tags": "htf candle map, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-hm-short-A-1080.mp4"
+ },
+ "launch-rc": {
+  "title": "How far does price travel in a day? Range Cone #shorts",
+  "desc": "50% and 80% distance lines from the open, built from the last 60 days. 2021-25: gold's daily high stayed inside the 80% line on 77% of 938 days. About one day in five goes further. Range Projection Cone is free on TradingView.\n\nResearch and education only. Not financial advice.",
+  "fname": "launch-rc-short-A.mp4",
+  "tags": "range projection cone, tradingview indicator, gold futures, nasdaq futures",
+  "thumb": null,
+  "video": "media/ind/l-rc-short-A-1080.mp4"
  }
 }
