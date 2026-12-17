@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-17T19:15:00Z",
+ "asof": "2026-12-17T19:07:00Z",
  "max_age_h": 6,
  "desk": "Gold desk",
- "foot": "New York time. Odds from TradingView days, Dec 2025 to Dec 2026.",
+ "foot": "NY time. Odds from TradingView days, Dec 2025 to Dec 2026.",
  "bias": {
   "market": "Gold",
   "headline": "Opened inside yesterday’s range",
@@ -10,7 +10,7 @@
   "lean": false,
   "above": 68,
   "label": "Open to close · 94 days",
-  "ref": "Vs yesterday’s close (0.6% above at London open)"
+  "ref": "Vs yesterday’s close (0.6% above at London)"
  },
  "fact": {
   "h": "Asia range, 7 pm to 2 am NY",
