@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;background:transparent;color:#ECEBE6;font-family:Inter,sans-serif;font-feature-settings:"tnum";overflow:hidden;position:relative}
+.top{position:absolute;left:44px;right:44px;top:26px;height:60px;display:flex;align-items:center;gap:18px}
+.top>*{white-space:nowrap}
+.top img{width:42px;height:42px}
+.brand{font:600 28px Inter}.brand span{color:#8F939B;font-weight:500}
+.web{margin-left:auto;font:500 22px Inter;color:#D9B46C;border:1px solid #5A4C2C;border-radius:22px;padding:8px 18px}
+.cd{margin-left:auto;font:600 24px Inter}.cd span{color:#8F939B;font-weight:500}
+.clk{display:flex;gap:22px;font:500 22px Inter;color:#8F939B;margin-left:26px}.clk b{color:#ECEBE6;font-weight:600;margin-left:7px}
+#c{position:absolute;left:26px;top:100px}
+.mini{position:absolute;left:44px;top:778px;width:1234px;height:188px;background:#14161A;border:1px solid #23272C;border-radius:14px;display:flex;align-items:center;padding:0 28px;gap:26px}
+.mini .tx{width:560px}
+.mini h5{font:500 22px Inter;color:#8F939B}
+.mini .px{font:700 44px/1.15 Inter}.mini .px small{font:600 26px Inter;margin-left:12px}
+.mini p{font:400 23px/1.35 Inter;color:#B9BBBF;margin-top:4px}
+.rail{position:absolute;left:1316px;top:100px;width:560px;display:flex;flex-direction:column;gap:12px}
+.s{background:#14161A;border:1px solid #23272C;border-radius:14px;padding:18px 26px;overflow:hidden}
+.h{font:500 22px Inter;color:#8F939B;display:flex;align-items:center}
+.h em{margin-left:auto;font-style:normal;display:flex;gap:7px}.h em i{width:10px;height:10px;border-radius:50%;background:#3A3F45;display:block}.h em i.on{background:#ECEBE6}
+.bias{height:330px}.fact{height:230px}.sc{height:282px}
+.bv{font:700 28px/1.15 Inter;margin-top:2px}
+.lab{font:500 22px Inter;color:#8F939B;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.row b{font:800 40px Inter}.row span{font:500 24px Inter}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin-top:6px}.bar i,.bar u{display:block}.bar u{flex:1}
+.row.sm b{font:700 28px Inter}.row.sm span{font:500 22px Inter}
+.bar.sm{height:10px}
+.t{color:#4FB8A0}.r{color:#E07A6C}.g{color:#8F939B}.mt{color:#7FA89D}.mr{color:#B98479}
+.fn{font:700 58px/1.1 Inter;margin-top:6px}.fn small{font:500 26px Inter;color:#8F939B;margin-left:10px}
+.fp{font:400 24px/1.35 Inter;color:#B9BBBF;margin-top:8px}
+.nm{font:700 30px Inter;margin-top:4px}
+.ev{font:400 22px/1.3 Inter;color:#B9BBBF;margin-top:2px}
+.rows{margin-top:6px;display:grid;gap:3px}
+.rows div{display:flex;justify-content:space-between;font:500 23px Inter;color:#B9BBBF;border-top:1px solid #23272C;padding-top:4px}
+.rows div b{color:#ECEBE6;font-weight:700}
+.foot{position:absolute;left:44px;right:44px;bottom:22px;height:70px;display:flex;align-items:center;border-top:1px solid #23272C;padding-top:14px;gap:12px;font:500 22px Inter;color:#8F939B}
+.foot b{color:#ECEBE6;font-weight:600}
+.foot .rt{margin-left:auto;display:flex;align-items:center;gap:14px;color:#D9B46C}
+.foot img{width:56px;height:56px;border-radius:50%;border:2px solid #3A3F45;object-fit:cover}
+
+.bg{position:absolute;background:#0F1013}
+.chartframe{position:absolute;left:40px;top:100px;width:1250px;height:866px;border:1px solid #23272C;border-radius:14px}
+.paused{position:absolute;left:1316px;top:100px;width:560px;height:866px;background:#14161A;border:1px solid #23272C;border-radius:14px;display:none;align-items:center;justify-content:center;font:600 28px Inter;color:#8F939B}
+</style></head><body>
+<!-- opaque frame around a transparent chart window (x 40-1290, y 100-966): the TradingView capture sits under it in OBS -->
+<div class="bg" style="left:0;top:0;width:1920px;height:100px"></div>
+<div class="bg" style="left:0;top:100px;width:40px;height:866px"></div>
+<div class="bg" style="left:1290px;top:100px;width:630px;height:866px"></div>
+<div class="bg" style="left:0;top:966px;width:1920px;height:114px"></div>
+<div class="chartframe"></div>
+<div class="top"><img id="moon"><div class="brand">Badr Edge <span id="desk"></span></div>
+<div class="web">Free indicators on our website</div>
+<div class="cd" id="cd"></div><div class="clk" id="clk"></div></div>
+<div class="rail" id="rail"></div><div class="paused" id="pz">Paused, waiting for data</div>
+<div class="foot"><span><b>Live price. Odds from past data, not a signal.</b> <span id="ft"></span></span><div class="rt">Free indicators on our website<img id="av"></div></div>
+<script src="assets.js"></script>
+<script>
+const STATE_URL=new URLSearchParams(location.search).get('state')||'state.json';
+const $=i=>document.getElementById(i);
+$('moon').src=MOON;$('av').src=AV;
+function hm(tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}
+let S=null;
+function tick(){
+  $('clk').innerHTML=[['Tokyo','Asia/Tokyo'],['London','Europe/London'],['New York','America/New_York']].map(([n,z])=>`<span>${n}<b>${hm(z)}</b></span>`).join('');
+  if(!S)return;
+  const now=Date.now(),ev=(S.events||[]).find(e=>Date.parse(e.utc)>now);
+  if(ev){const m=Math.round((Date.parse(ev.utc)-now)/60000),h=Math.floor(m/60);$('cd').innerHTML=`<span>${ev.label} in</span> ${h?h+' h ':''}${m%60} min`}else $('cd').innerHTML='';
+}
+function bar(up,lean,cls){const a=lean?'#4FB8A0':'#5A5F66',b=lean?'#E07A6C':'#3A3F45';return `<div class="bar ${cls||''}"><i style="width:${up}%;background:${a}"></i><u style="background:${b}"></u></div>`}
+function render(){
+  const B=S.bias,F=S.fact,C=S.sc;
+  $('desk').textContent='\u00b7 '+S.desk;$('ft').textContent=S.foot;
+  const lean=B.lean;
+  const biasH=`<div class="s bias"><div class="h">Daily bias \u00b7 ${B.market}</div><div class="bv">${B.headline}</div>
+  <div class="lab">${B.label}${lean?'':' \u00b7 no clear lean'}</div>
+  <div class="row"><span><b class="${lean?'t':'g'}">${B.up}%</b> higher</span><span>lower <b class="${lean?'r':'g'}">${100-B.up}%</b></span></div>${bar(B.up,lean)}
+  <div class="lab" style="margin-top:8px">${B.ref}</div>
+  <div class="row sm"><span><b class="mt">${B.above}%</b> stays above</span><span>falls back below <b class="mr">${100-B.above}%</b></span></div>
+  <div class="bar sm"><i style="width:${B.above}%;background:#3F7E70"></i><u style="background:#8A5249"></u></div></div>`;
+  const factH=`<div class="s fact"><div class="h">${F.h}</div><div class="fn">${F.n}<small>${F.sm}</small></div><div class="fp">${F.p}</div></div>`;
+  const scH=`<div class="s sc"><div class="h">On the chart now</div><div class="nm">${C.nm}</div><div class="ev">${C.ev}</div><div class="rows">${C.rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>`;
+  $('rail').innerHTML=biasH+factH+scH;
+}
+async function load(){
+  try{const r=await fetch(STATE_URL+(STATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});S=await r.json();
+    const stale=(Date.now()-Date.parse(S.asof))/3600000>S.max_age_h;
+    $('pz').style.display=stale?'flex':'none';$('rail').style.visibility=stale?'hidden':'visible';render();
+  }catch(e){$('pz').style.display='flex';$('rail').style.visibility='hidden'}
+  tick();
+}
+load();setInterval(load,60000);setInterval(tick,1000);
+</script></body></html>
