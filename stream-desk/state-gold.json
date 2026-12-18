@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18T06:20:00Z",
+ "asof": "2026-12-18T07:23:00Z",
  "max_age_h": 6,
  "desk": "Gold desk",
  "foot": "NY time. Odds from TradingView days, Dec 2025 to Dec 2026.",
@@ -10,13 +10,13 @@
   "lean": false,
   "above": 24,
   "label": "If London opens here · 87 days",
-  "ref": "Vs yesterday’s close (0.5% below now)"
+  "ref": "Vs yesterday’s close (0.7% below now)"
  },
  "fact": {
   "h": "Asia range, 7 pm to 2 am NY",
   "n": "42.4",
-  "sm": "$ · still forming",
-  "p": "The range is still being set."
+  "sm": "$ · broke down 2 am",
+  "p": "Back inside 5 min later."
  },
  "sc": {
   "nm": "Asia Range Breakout",
@@ -32,15 +32,11 @@
    ],
    [
     "Today",
-    "no break yet"
+    "back inside in 5 min"
    ]
   ]
  },
  "events": [
-  {
-   "label": "Asia range ends",
-   "utc": "2026-12-18T07:00:00Z"
-  },
   {
    "label": "London open",
    "utc": "2026-12-18T08:00:00Z"
@@ -54,7 +50,7 @@
   "yday_high": 3719.3,
   "yday_low": 3653.015,
   "yday_close": 3695.06,
-  "ref_price": 3675.025,
+  "ref_price": 3669.74,
   "asia_high": 3712.645,
   "asia_low": 3670.21,
   "state": "inside_below_close"
