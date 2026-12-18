@@ -1,5 +1,5 @@
 """Build state-gold.json for the London gold desk overlay.
-Usage: python3 compute_gold.py <xau-5m.json> <at ISO UTC> [out]
+Usage: python3 compute_gold.py <xau-5m.json> <at ISO UTC> [out] [desk end HH:MM UTC, default 10:30]
 Bars json = TradingView MCP get-ohlcv output (OANDA:XAUUSD, 5m, format=columns).
 Days are TradingView trading days (roll 17:00 New York). Asia range = 00:00-07:00 UTC (7 pm-2 am NY in winter).
 Bias ref = price at London open (08:00 UTC) vs yesterday's TV-day range/close (bias_table.json 'gold').
@@ -46,10 +46,16 @@ else:
     sm='$ \u00b7 no break yet' if done else '$ \u00b7 still forming'
     p=(f"Range {ah:,.1f} to {al:,.1f}. Watching for a 5-min close outside." if done else "The range is still being set.")
     today_txt='no break yet'
+now=T[-1][4]
+if brk and AT>=brk[0]+3600:
+    if now<al: p+=f" Now ${al-now:.0f} under the Asia low" + (", below yesterday\u2019s low." if now<yl else ".")
+    elif now>ah: p+=f" Now ${now-ah:.0f} over the Asia high" + (", above yesterday\u2019s high." if now>yh else ".")
+    else: p+=" Now back inside the range."
 fact={'h':'Asia range, 7 pm to 2 am NY','n':f"{ar:.1f}",'sm':sm,'p':p}
 sc={'nm':'Asia Range Breakout','ev':'After the first 5-min close outside the Asia range in London hours.',
  'rows':[['Back inside within 1 h',f'{ARB[0]}% of {ARB[1]} days'],['Typical further run',f'${ARB[2]}'],['Today',today_txt]]}
-ev=[('Asia range ends',u(7)),('London open',u(8)),('Desk ends',u(10,30))]
+DESK_END=u(*[int(x) for x in (sys.argv[4] if len(sys.argv)>4 else '10:30').split(':')])
+ev=[('Asia range ends',u(7)),('London open',u(8)),('Desk ends',DESK_END)]
 ev=[e for e in ev if e[1]>AT] or ev[-1:]
 S={'asof':dt.datetime.fromtimestamp(AT,UTC).isoformat().replace('+00:00','Z'),'max_age_h':6,'desk':'Gold desk',
  'foot':'NY time. Odds from TradingView days, Dec 2025 to Dec 2026.','bias':bias,'fact':fact,'sc':sc,
