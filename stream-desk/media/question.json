@@ -1,1 +1,6 @@
-{"desk": "ny", "text": "Gold is back at today's low. Monthly open at 3,628 next, or a bounce to 3,644? Tell us in the chat.", "nas": "Cash open: does Nasdaq push toward yesterday's high at 27,447, or slip back under 27,259? Tell us in the chat.", "gold": "Gold is back at today's low. Monthly open at 3,628 next, or a bounce to 3,644? Tell us in the chat."}
+{
+ "desk": "ny",
+ "text": "Gold is back at today's low. Monthly open at 3,628 next, or a bounce to 3,644? Tell us in the chat.",
+ "nas": "Nasdaq is above yesterday's high at 27,447. Does it hold there, or slip back to yesterday's close at 27,259? Tell us in the chat.",
+ "gold": "Gold is back at today's low. Monthly open at 3,628 next, or a bounce to 3,644? Tell us in the chat."
+}
