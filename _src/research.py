@@ -68,34 +68,37 @@ def _stats(days):
     return n, round(100 * w / n, 1), round(gw / gl, 2), round(eq), round(-mdd)
 
 
-def _in_sample(strats):
+def _record(strats):
+    """Whole record per day: in-sample year, tuning weeks and forward data, the same rows the tracker ledger uses."""
     by_day = {}
     for st in strats:
         for d in st["days"]:
-            if d[0] < tracker.DATA["freeze"]:
+            if True:
                 a = by_day.setdefault(d[0], [d[0], 0.0, 0, 0, 0.0, 0.0])
                 for i in range(1, 6):
                     a[i] += d[i]
     return [by_day[k] for k in sorted(by_day)]
 
 
-# One source: every published figure is recomputed from the tracker's trade files (in-sample part only),
-# so the table, the charts and the tracker can never disagree. The typed figures above are only a fallback.
+# One source: every published figure is recomputed from the tracker's trade files (whole record, same as the ledger cards),
+# so the family cards, the table and the tracker can never disagree. The typed figures above are only a fallback.
 _BY_NAME = {x["name"]: x for x in tracker.STRATS}
-PICKS = [p[:4] + _stats(_in_sample([_BY_NAME[p[0].replace("&amp;", "&")]])) + p[9:] for p in PICKS]
-PICKS_TOTAL = _stats(_in_sample(tracker.STRATS)) + PICKS_TOTAL[5:]
+PICKS = [p[:4] + _stats(_record([_BY_NAME[p[0].replace("&amp;", "&")]])) + p[9:] for p in PICKS]
+PICKS_TOTAL = _stats(_record(tracker.STRATS)) + PICKS_TOTAL[5:]
 LAST_YEAR = tracker.IN_WIN.replace(" – ", " to ")
-PICKS_NOTE = (f"Last year means {LAST_YEAR}, the range the trade files cover. It sits inside the 12 months these settings were picked on. "
-              "That makes every number here in-sample: the best of a very large search, flattered by that search. "
+RECORD = tracker.ALL_WIN.replace(" – ", " to ")
+PICKS_NOTE = (f"The record runs {RECORD}, the same rows as the tracker cards: the in-sample year {LAST_YEAR}, where these settings were picked, "
+              "then forward data from 22 Oct 2026 on unchanged settings (strategies added later also carry their tuning weeks). "
+              "Most of it is in-sample: the best of a very large search, flattered by that search. "
               "Drawdown is measured on daily closes. "
               "None of these strategies is validated. Each one requires forward testing before any real-money use.")
 
 
 def _ratios(strats):
-    """Annualised Sharpe and Sortino from in-sample daily net, every weekday counted (no-trade days = 0), no risk-free rate."""
+    """Annualised Sharpe and Sortino from daily net over the whole record, every weekday counted (no-trade days = 0), no risk-free rate."""
     import datetime as _dt, math
-    a = _dt.date.fromisoformat(tracker.DATA["from"]); b = _dt.date.fromisoformat(tracker.DATA["freeze"])
-    days = [(a + _dt.timedelta(i)).isoformat() for i in range((b - a).days) if (a + _dt.timedelta(i)).weekday() < 5]
+    a = _dt.date.fromisoformat(tracker.DATA["from"]); b = _dt.date.fromisoformat(tracker.DATA["to"])
+    days = [(a + _dt.timedelta(i)).isoformat() for i in range((b - a).days + 1) if (a + _dt.timedelta(i)).weekday() < 5]
     pnl = dict.fromkeys(days, 0.0)
     for st in strats:
         for d in st["days"]:
@@ -107,8 +110,8 @@ def _ratios(strats):
     k = math.sqrt(252)
     return round(m / sd * k, 2) if sd else 0.0, round(m / dn * k, 2) if dn else 0.0
 
-RATIO_NOTE = ("Sharpe and Sortino are annualised from daily net after costs over every weekday of the same year (days without a trade count as zero), with no risk-free rate. "
-              "They are in-sample too, so expect them to be lower on new data. They are left out of the combined row, where stacking selected strategies would inflate them further.")
+RATIO_NOTE = ("Sharpe and Sortino are annualised from daily net after costs over every weekday of the record (days without a trade count as zero), with no risk-free rate. "
+              "Most of the record is in-sample, so expect them to be lower on new data. They are left out of the combined row, where stacking selected strategies would inflate them further.")
 
 
 def _usd(v):
@@ -127,20 +130,19 @@ def picks_table(slug=None):
         t, w, pf, net, dd, rn, rdd = PICKS_TOTAL
         rep = f"<td>{_usd(rn)}<small>max DD ${rdd:,}</small></td><td></td><td></td>" if SHOW_REPLAY else ""
         body += f"<tr class=\"tot\"><td>All together</td><td></td><td>{t:,}</td><td>{w:.1f}%</td><td>{pf:.2f}</td><td>{_usd(net)}</td><td>${dd:,}</td>{rep}</tr>"
-    cap = "Last year, in-sample" + (" vs the same settings on 2021&ndash;25" if SHOW_REPLAY else "") + " · 1 micro · after fees and slippage"
+    cap = "In-sample + forward" + (" vs the same settings on 2021&ndash;25" if SHOW_REPLAY else "") + " · 1 micro · after fees and slippage"
     return f'<div class="tbl-wrap"><table class="picks"><caption>{cap}</caption>{head}<tbody>{body}</tbody></table></div><p class="note">{PICKS_NOTE}</p>'
 
 
 def _curve(name):
-    """In-sample cumulative daily net for one strategy, from the tracker data."""
+    """Cumulative daily net for one strategy over the whole record, from the tracker data."""
     plain = name.replace("&amp;", "&")
     s = next((x for x in tracker.STRATS if x["name"] == plain), None)
     if not s:
         return [0, 0]
     eq = [0.0]
     for d in s["days"]:
-        if d[0] < tracker.DATA["freeze"]:
-            eq.append(eq[-1] + d[1])
+        eq.append(eq[-1] + d[1])
     return eq
 
 
@@ -201,7 +203,7 @@ def picks_list():
     <span class="pk-chev" aria-hidden="true"></span>
   </summary>
   <div class="pk-body">
-    <div class="pk-chart">{_spark(eq, 600, 120, "pk-big", area=True)}<span>Equity, last year &middot; in-sample &middot; after costs</span></div>
+    <div class="pk-chart">{_spark(eq, 600, 120, "pk-big", area=True)}<span>Equity, in-sample + forward &middot; after costs</span></div>
     <dl class="pk-k">
       <div><dt>Net after costs</dt><dd class="g">{_usd(net)}</dd></div>
       <div><dt>Win rate</dt><dd>{w:.1f}%</dd></div>
@@ -221,15 +223,15 @@ def picks_list():
     sort = "".join(f'<button type="button"{on(k, "net")} data-k="{k}">{lab}</button>'
                    for k, lab in [("net", "Net"), ("dd", "Max drawdown"), ("ratio", "Net / DD"), ("wr", "Win rate"), ("pf", "PF"), ("sh", "Sharpe")])
     view = "".join(f'<button type="button"{on(k, "rank")} data-k="{k}">{lab}</button>' for k, lab in [("rank", "Ranked"), ("mkt", "By market")])
-    return f'''<div class="lab-h lab-h2"><span class="eyebrow">Detail</span><h2 class="pk-h2">Results <span class="gold">by strategy.</span></h2><p>Every strategy on its own, same year, same costs. Switch to By market to see which markets carry more than one approach. Tap a row for its equity curve and full numbers.</p></div>
+    return f'''<div class="lab-h lab-h2"><span class="eyebrow">Detail</span><h2 class="pk-h2">Results <span class="gold">by strategy.</span></h2><p>Every strategy on its own, same record, same costs. Switch to By market to see which markets carry more than one approach. Tap a row for its equity curve and full numbers.</p></div>
 <div class="pk-wrap">
-  <div class="pk-top"><span class="pk-cap" aria-live="polite">Last year, in-sample &middot; 1 micro &middot; after fees and slippage</span><button type="button" class="pk-clear" hidden>Show all</button>
+  <div class="pk-top"><span class="pk-cap" aria-live="polite">In-sample + forward &middot; 1 micro &middot; after fees and slippage</span><button type="button" class="pk-clear" hidden>Show all</button>
     <div class="pk-ctl"><div class="pk-view" role="group" aria-label="View">{view}</div><div class="pk-sort" role="group" aria-label="Sort by"><span>Sort</span>{sort}</div></div></div>
   <div class="pk-head" aria-hidden="true"><span>Strategy</span><span>Equity</span><span>Win rate</span><span>Max DD</span><span>Net / DD</span><span>PF</span><span title="Annualised, daily net">Sharpe</span><span>Net</span><span></span></div>
   <div class="pk-rows">{grp}{"".join(rows)}</div>
   <div class="pk-tot"><span class="pk-name"><b>All together</b><small>{t:,} trades &middot; one contract each<span class="pk-mwr">{w:.1f}% win <i>&middot; DD ${dd:,}</i></span></small></span><span></span><span class="pk-wr"><i style="--w:{w}%"></i><em>{w:.1f}%</em></span><span class="pk-r pk-dd">&minus;${dd:,}</span><span class="pk-r">{net / dd:.1f}x</span><span class="pk-pf">{pf:.2f}</span><span class="pk-r pk-sh">&ndash;</span><span class="pk-net">{_usd(net)}</span><span></span></div>
 </div>
-<p class="note">{PICKS_NOTE} {RATIO_NOTE} Results for each market with the forward weeks included are in the tracker below.</p>
+<p class="note">{PICKS_NOTE} {RATIO_NOTE} The tracker below shows the same record day by day.</p>
 {PK_JS}'''
 
 
@@ -664,7 +666,7 @@ def _plain(name):
     return name.replace("&amp;", "&")
 
 
-PICK_WINDOW = f"Last year, {LAST_YEAR} · in-sample · 1 contract · after costs"
+PICK_WINDOW = f"In-sample + forward, {RECORD} · 1 contract · after costs"
 
 # Short labels for the family card on the Strategy Lab page.
 FAM_LABEL = {"orb-two-window": "ORB Two-Window", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
@@ -676,8 +678,8 @@ MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platin
 
 
 def _fam_series(strats):
-    """Daily in-sample equity and distance below the running high, thinned to about 110 points (trough kept)."""
-    d = _in_sample(strats)
+    """Daily equity over the whole record and distance below the running high, thinned to about 110 points (trough kept)."""
+    d = _record(strats)
     eq = pk = 0.0
     out = []
     for x in d:
@@ -740,14 +742,14 @@ def picks_overview():
     href = lambda p: f"/research/backtested/{p[3]}/"
     nd = sorted(PICKS, key=lambda p: -p[7])
     return f"""
-  <div class="lab-h"><span class="eyebrow">Overview</span><h2>Last year, <span class="gold">all strategies combined.</span></h2></div>
+  <div class="lab-h"><span class="eyebrow">Overview</span><h2>The whole record, <span class="gold">all strategies combined.</span></h2></div>
   <div class="stats reveal">
-    <div><b>{len({p[1] for p in PICKS})}</b><span>futures markets with last year's results</span></div>
-    <div><b>{t[0]:,}</b><span>trades across all of them, last year</span></div>
-    <div><b>{t[1]:.1f}%</b><span>combined win rate, in-sample</span></div>
-    <div><b>{t[2]:.2f}</b><span>combined profit factor, in-sample</span></div>
+    <div><b>{len({p[1] for p in PICKS})}</b><span>futures markets with results</span></div>
+    <div><b>{t[0]:,}</b><span>trades across all of them</span></div>
+    <div><b>{t[1]:.1f}%</b><span>combined win rate</span></div>
+    <div><b>{t[2]:.2f}</b><span>combined profit factor</span></div>
   </div>
-  <div class="lab-h lab-h2"><span class="eyebrow">Breakdown</span><h2>Results <span class="gold">by family.</span></h2><p>The same year split by approach. Tap a family to see only its strategies in the table below.</p></div>
+  <div class="lab-h lab-h2"><span class="eyebrow">Breakdown</span><h2>Results <span class="gold">by family.</span></h2><p>The same record split by approach. Tap a family to see only its strategies in the table below.</p></div>
   {family_card()}
 """
 
@@ -778,7 +780,7 @@ def stage_of(slug):
     return 2
 RESEARCH_VERDICT = ("Research note. Results from this study are not published as a strategy. "
                     "Any version of it requires forward testing before real-money use.")
-NEUTRAL_VERDICT = ("Research. The settings were picked on last year's data, so these results are in-sample. "
+NEUTRAL_VERDICT = ("Research. The settings were picked on last year's data, so most of these results are in-sample; the forward weeks run on unchanged settings. "
                    "This requires forward testing before any real-money use. No result here is a promise.")
 
 
