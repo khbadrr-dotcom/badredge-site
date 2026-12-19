@@ -47,7 +47,8 @@ INDICATORS = [
     ("fvg-inversion-zones", "FVG and Inversion Zones", "Fair value gaps and what happens to each: it stays open, or a close through it turns it into an inversion zone.", "K5sXEShP"),
     ("smt-divergence", "SMT Divergence", "Compares the chart with a related market and marks where one made a new swing high or low and the other did not.", "7o4R32Bn"),
     ("pivots-swing-zones", "Pivots and Swing Zones", "Daily pivot levels and recent swing zones on one chart, with the zones that sit next to a pivot highlighted.", "3Af8K60b"),
-    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session.", "g1nQgdQ5"),
+    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session. Value Area Desk adds how often price came back to them.", "g1nQgdQ5"),
+    ("value-area-desk", "Value Area Desk", "Yesterday's value area and POC on today's chart, with how often price returned to the POC on the symbol you are viewing.", "hw1OsgEv"),
     ("noise-area-bands", "Noise Area Bands", "A band around the session open showing how far price normally travels by each time of day.", "dUOtEYwu"),
     ("trend-desk", "Trend Desk", "Four common trend tools in one small table, and the bar where they first agree.", "nIks9loe"),
     ("first-half-hour-bias", "First Half-Hour Bias", "Compares the first and last 30 minutes of the New York session and counts how often they moved the same way.", "SJohkdWf"),
@@ -84,7 +85,7 @@ INDICATORS = [
 ]
 
 # Published as invite-only on TradingView (no charge, source closed). Tagged on the card.
-INVITE_ONLY = {"gold-hours"}
+INVITE_ONLY = {"gold-hours", "value-area-desk"}
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
@@ -95,7 +96,7 @@ IND_FAMILIES = [
     ("Levels and Channels", ["key-level-break-retest", "pivots-swing-zones", "auto-trendlines", "support-resistance-flip", "regression-channel", "auto-fibonacci-levels"]),
     ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap"]),
     ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime"]),
-    ("Time and Volume", ["session-volume-profile", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles"]),
+    ("Time and Volume", ["session-volume-profile", "value-area-desk", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles"]),
 ]
 IND_FAMILY = {slug: fam for fam, slugs in IND_FAMILIES for slug in slugs}
 assert set(IND_FAMILY) == {i[0] for i in INDICATORS}, "every indicator needs exactly one family"
