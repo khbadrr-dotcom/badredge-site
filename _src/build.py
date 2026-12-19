@@ -96,7 +96,8 @@ INVITE_ONLY = {"gold-hours", "value-area-desk", "orb-ib-desk", "order-flow-footp
 # Khaled 19 Dec: invite-only scripts stay off the site until TradingView approves the Paid Space.
 # Set to True once the Space is approved; the invite-only cards then show with their tag.
 SPACE_APPROVED = False
-SITE_INDICATORS = [i for i in INDICATORS if SPACE_APPROVED or i[0] not in INVITE_ONLY]
+IN_SPACE = {"gold-hours", "value-area-desk", "orb-ib-desk", "htf-candle-map", "trend-regime-desk"}  # Footprint is not in the Space
+SITE_INDICATORS = [i for i in INDICATORS if i[0] not in INVITE_ONLY or (SPACE_APPROVED and i[0] in IN_SPACE)]
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
