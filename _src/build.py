@@ -47,13 +47,20 @@ INDICATORS = [
     ("fvg-inversion-zones", "FVG and Inversion Zones", "Fair value gaps and what happens to each: it stays open, or a close through it turns it into an inversion zone.", "K5sXEShP"),
     ("smt-divergence", "SMT Divergence", "Compares the chart with a related market and marks where one made a new swing high or low and the other did not.", "7o4R32Bn"),
     ("pivots-swing-zones", "Pivots and Swing Zones", "Daily pivot levels and recent swing zones on one chart, with the zones that sit next to a pivot highlighted.", "3Af8K60b"),
-    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session. Value Area Desk adds how often price came back to them.", "g1nQgdQ5"),
+    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session.", "g1nQgdQ5"),
     ("value-area-desk", "Value Area Desk", "Yesterday's value area and POC on today's chart, with how often price returned to the POC on the symbol you are viewing.", "hw1OsgEv"),
     ("noise-area-bands", "Noise Area Bands", "A band around the session open showing how far price normally travels by each time of day.", "dUOtEYwu"),
     ("trend-desk", "Trend Desk", "Four common trend tools in one small table, and the bar where they first agree.", "nIks9loe"),
     ("first-half-hour-bias", "First Half-Hour Bias", "Compares the first and last 30 minutes of the New York session and counts how often they moved the same way.", "SJohkdWf"),
     ("volume-shock", "Volume Shock", "Marks bars with volume far above normal and counts what the next bar did.", "j9YK18Wl"),
     ("gold-hours", "Gold Hours", "Gold's trading hours as time windows, each window's range against a normal hour, and how often price later reached the other side.", "HwCLpqvJ"),
+    ("orb-ib-desk", "ORB &amp; IB Desk", "The New York opening range and first hour on one chart, with how often price took the other side later that session.", "JhLAZFM6"),
+    ("order-flow-footprint", "Order Flow Footprint", "Volume at each price inside the bar, stacked imbalance zones, and how often price closed back out of a zone after its first retest.", "COwhrfyG"),
+    ("htf-candle-map", "HTF Candle Map", "Each trading day drawn as one large candle behind the chart, with how often the side of the open at the halfway point matched the close.", "BIC3aKwf"),
+    ("trend-regime-desk", "Trend Regime Desk", "A trend score from 0 to 10 built from an adaptive line and the higher-timeframe slope, with how long strong readings usually lasted.", "SK7UGpbT"),
+    ("flip-scorecard", "Flip Scorecard", "An ATR trailing line that flips with the trend, and a scoreboard of how often each flip reached 2R before the line on your chart.", "UlSIlvaG"),
+    ("range-projection-cone", "Range Projection Cone", "How far the day usually stretches from its open by time of day, drawn as 50% and 80% bands from the last 60 days.", "roJPJwBi"),
+    ("hull-trend-enhanced", "Hull Trend Enhanced", "A rebuild of the Hull Trend ribbon, teal above and rose below, with an arrow on each confirmed flip and an optional filter.", "73ERO3es"),
     ("structure-breaks", "Structure Breaks", "Marks each break of structure and each change of character on confirmed swing points.", ""),
     ("swing-map", "Swing Map", "Labels every confirmed swing as a higher high, higher low, lower high or lower low.", ""),
     ("premium-discount-range", "Premium and Discount Range", "Splits the current swing range into premium, midpoint and discount.", ""),
@@ -61,7 +68,7 @@ INDICATORS = [
     ("liquidity-sweeps", "Liquidity Sweeps", "A wick through a prior swing high or low that closes back inside.", ""),
     ("equal-highs-lows", "Equal Highs and Lows", "Two or more swings at nearly the same price, held as a line until price takes it.", ""),
     ("liquidity-pools", "Liquidity Pools", "Clusters of untouched swing levels drawn as zones and removed once traded through.", ""),
-    ("round-number-levels", "Round Number Levels", "Round-number prices near the market and how price behaved at each touch.", ""),
+    ("round-number-levels", "Round Number Levels", "Round-number prices near the market and how price behaved at each touch.", "lffdnPNU"),
     ("order-blocks", "Order Blocks", "The last opposite candle before a move that broke structure, kept until price closes through it.", ""),
     ("breaker-blocks", "Breaker Blocks", "Order blocks that failed and now sit on the other side of price.", ""),
     ("wick-rejection-zones", "Wick Rejection Zones", "Long-wick candles at swing extremes, and whether a later retest held.", ""),
@@ -72,7 +79,7 @@ INDICATORS = [
     ("auto-fibonacci-levels", "Auto Fibonacci Levels", "Retracement levels drawn on the latest confirmed swing, with the level price reacted at.", ""),
     ("session-vwap-bands", "Session VWAP Bands", "VWAP for each session with deviation bands and a count of touches and returns.", ""),
     ("anchored-vwap-set", "Anchored VWAP Set", "VWAP from the day, week and month open on one chart.", ""),
-    ("kernel-envelope", "Kernel Envelope", "A smoothed average with bands, calculated on closed bars only.", ""),
+    ("kernel-envelope", "Kernel Regression Bands", "A kernel-smoothed line with bands, calculated on closed bars, and how often a touch of the outer band came back to the line.", "YL3IoseV"),
     ("stretch-from-vwap", "Stretch from VWAP", "How far price sits from VWAP, measured in average ranges, with the session extremes marked.", ""),
     ("squeeze-and-release", "Squeeze and Release", "Shades periods of compressed volatility and marks the bar where it expands.", ""),
     ("rsi-divergence-map", "RSI Divergence Map", "Places where a price swing and an RSI swing disagree, on confirmed swings.", ""),
@@ -85,18 +92,23 @@ INDICATORS = [
 ]
 
 # Published as invite-only on TradingView (no charge, source closed). Tagged on the card.
-INVITE_ONLY = {"gold-hours", "value-area-desk"}
+INVITE_ONLY = {"gold-hours", "value-area-desk", "orb-ib-desk", "order-flow-footprint", "htf-candle-map", "trend-regime-desk"}
+# Khaled 19 Dec: invite-only scripts stay off the site until TradingView approves the Paid Space.
+# Set to True once the Space is approved; the invite-only cards then show with their tag.
+SPACE_APPROVED = False
+IN_SPACE = {"gold-hours", "value-area-desk", "orb-ib-desk", "htf-candle-map", "trend-regime-desk"}  # Footprint is not in the Space
+SITE_INDICATORS = [i for i in INDICATORS if i[0] not in INVITE_ONLY or (SPACE_APPROVED and i[0] in IN_SPACE)]
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
-    ("Sessions and Ranges", ["session-opening-range", "session-initial-balance", "asian-range-breakout", "consolidation-box", "amd-range"]),
+    ("Sessions and Ranges", ["session-opening-range", "session-initial-balance", "asian-range-breakout", "consolidation-box", "amd-range", "orb-ib-desk", "htf-candle-map"]),
     ("Market Structure", ["structure-breaks", "swing-map", "premium-discount-range", "structure-table"]),
     ("Liquidity", ["liquidity-sweeps", "equal-highs-lows", "liquidity-pools", "round-number-levels"]),
     ("Zones", ["fvg-inversion-zones", "order-blocks", "breaker-blocks", "wick-rejection-zones", "supply-demand-zones"]),
     ("Levels and Channels", ["key-level-break-retest", "pivots-swing-zones", "auto-trendlines", "support-resistance-flip", "regression-channel", "auto-fibonacci-levels"]),
-    ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap"]),
-    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime"]),
-    ("Time and Volume", ["session-volume-profile", "value-area-desk", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles"]),
+    ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap", "range-projection-cone"]),
+    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime", "trend-regime-desk", "flip-scorecard", "hull-trend-enhanced"]),
+    ("Time and Volume", ["session-volume-profile", "value-area-desk", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles", "order-flow-footprint"]),
 ]
 IND_FAMILY = {slug: fam for fam, slugs in IND_FAMILIES for slug in slugs}
 assert set(IND_FAMILY) == {i[0] for i in INDICATORS}, "every indicator needs exactly one family"
@@ -913,7 +925,7 @@ def home():
   </div>
 </section>
 
-{tracker.two_ways(INDICATORS, tool_art.home())}
+{tracker.two_ways(SITE_INDICATORS, tool_art.home())}
 <section class="band">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Research</span><h2>Research, tested <span class="gold">in the open.</span></h2>
@@ -965,10 +977,10 @@ def fam_id(fam):
 
 
 def indicators():
-    live = sum(1 for i in INDICATORS if i[3])
+    live = sum(1 for i in SITE_INDICATORS if i[3])
     have_img = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets", "ind")) if f.endswith(".webp")}
     cards = []
-    for slug, name, line, tv in sorted(INDICATORS, key=lambda i: not i[3]):  # live first, original order kept
+    for slug, name, line, tv in sorted(SITE_INDICATORS, key=lambda i: not i[3]):  # live first, original order kept
         fam = IND_FAMILY[slug]
         if slug in have_img:
             shot = f'<span class="ind-shot"><img src="/assets/ind/{slug}.webp" alt="{name} on a futures chart" width="960" height="492" loading="lazy" decoding="async"></span>'
