@@ -47,7 +47,7 @@ INDICATORS = [
     ("fvg-inversion-zones", "FVG and Inversion Zones", "Fair value gaps and what happens to each: it stays open, or a close through it turns it into an inversion zone.", "K5sXEShP"),
     ("smt-divergence", "SMT Divergence", "Compares the chart with a related market and marks where one made a new swing high or low and the other did not.", "7o4R32Bn"),
     ("pivots-swing-zones", "Pivots and Swing Zones", "Daily pivot levels and recent swing zones on one chart, with the zones that sit next to a pivot highlighted.", "3Af8K60b"),
-    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session. Value Area Desk adds how often price came back to them.", "g1nQgdQ5"),
+    ("session-volume-profile", "Prior Session Volume Profile", "The last session's point of control, value area high and value area low, carried into the next session.", "g1nQgdQ5"),
     ("value-area-desk", "Value Area Desk", "Yesterday's value area and POC on today's chart, with how often price returned to the POC on the symbol you are viewing.", "hw1OsgEv"),
     ("noise-area-bands", "Noise Area Bands", "A band around the session open showing how far price normally travels by each time of day.", "dUOtEYwu"),
     ("trend-desk", "Trend Desk", "Four common trend tools in one small table, and the bar where they first agree.", "nIks9loe"),
@@ -93,6 +93,10 @@ INDICATORS = [
 
 # Published as invite-only on TradingView (no charge, source closed). Tagged on the card.
 INVITE_ONLY = {"gold-hours", "value-area-desk", "orb-ib-desk", "order-flow-footprint", "htf-candle-map", "trend-regime-desk"}
+# Khaled 19 Dec: invite-only scripts stay off the site until TradingView approves the Paid Space.
+# Set to True once the Space is approved; the invite-only cards then show with their tag.
+SPACE_APPROVED = False
+SITE_INDICATORS = [i for i in INDICATORS if SPACE_APPROVED or i[0] not in INVITE_ONLY]
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
@@ -920,7 +924,7 @@ def home():
   </div>
 </section>
 
-{tracker.two_ways(INDICATORS, tool_art.home())}
+{tracker.two_ways(SITE_INDICATORS, tool_art.home())}
 <section class="band">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Research</span><h2>Research, tested <span class="gold">in the open.</span></h2>
@@ -972,10 +976,10 @@ def fam_id(fam):
 
 
 def indicators():
-    live = sum(1 for i in INDICATORS if i[3])
+    live = sum(1 for i in SITE_INDICATORS if i[3])
     have_img = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets", "ind")) if f.endswith(".webp")}
     cards = []
-    for slug, name, line, tv in sorted(INDICATORS, key=lambda i: not i[3]):  # live first, original order kept
+    for slug, name, line, tv in sorted(SITE_INDICATORS, key=lambda i: not i[3]):  # live first, original order kept
         fam = IND_FAMILY[slug]
         if slug in have_img:
             shot = f'<span class="ind-shot"><img src="/assets/ind/{slug}.webp" alt="{name} on a futures chart" width="960" height="492" loading="lazy" decoding="async"></span>'
