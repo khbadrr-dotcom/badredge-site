@@ -20,8 +20,7 @@ MENU_JS = ("<script>(function(){var b=document.querySelector('.be-menu'),n=docum
 
 
 def bar(extra):
-    links = [f'<a href="{href}"{" class=\"be-hl\"" if i == 0 else ""}>{label}</a>' for i, (href, label) in enumerate(NAV)]
-    links.insert(1, '<a class="be-cta" href="/tools/" aria-current="page"><i class="be-dot"></i>Open the tools</a>')
+    links = [f'<a href="{href}"{" aria-current=\"page\"" if href == "/tools/" else ""}>{label}</a>' for href, label in NAV]
     return (f'<nav class="be-bar{extra}" aria-label="Site"><div class="be-in">\n'
             '  <a class="be-brand" href="/" aria-label="Badr Edge home"><span class="be-moon" aria-hidden="true"></span>'
             '<span class="be-word">Badr <span>Edge</span></span></a>\n'
