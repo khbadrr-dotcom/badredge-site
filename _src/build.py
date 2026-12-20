@@ -930,9 +930,9 @@ def home():
 {launch_list()}
 <section>
   <div class="wrap faq-split">
-    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Questions traders ask</h2></div>
+    <div class="sec-head"><h2>Questions traders ask</h2><p class="faq-ask">Something else? <a href="mailto:hello@badredge.com">hello@badredge.com</a></p></div>
     <div class="faq">
-      <details><summary>What is Badr Edge?</summary><p>The public side of a working futures trader's desk: the tools, guides and testing habits used to plan and review trading, shared for free. It isn't a signal service, a course or a fund.</p></details>
+      <details><summary>What is Badr Edge?</summary><p>The public side of a working futures trader's desk: the tools, guides and testing habits used to plan and review trading.</p></details>
       <details><summary>Is it free?</summary><p>Yes. The tools and guides need no account, no paywall and no trial.</p></details>
       <details><summary>Is my data uploaded anywhere?</summary><p>No. The tools run in your browser. Files you load are read on your device, and settings are saved only in your own browser's storage.</p></details>
       <details><summary>Do you sell signals or courses?</summary><p>No. There are no signals, alerts or courses here. Private Pine Scripts are <a href="/pine/">opening soon</a>.</p></details>
