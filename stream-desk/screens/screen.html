@@ -21,23 +21,25 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#07080a}
 </style></head><body>
 <div id="bg"></div><div id="glow"></div>
 <div class="wrap" id="w"></div>
-<div class="ticks">Gold · Nasdaq 100 · London and New York opens</div>
+<div class="ticks">Gold · Nasdaq 100 · Tokyo, London and New York opens</div>
 <script>
 const q=new URLSearchParams(location.search),mode=q.get('mode')||'start';
 const w=document.getElementById('w');
 const pad=n=>String(n).padStart(2,'0');
 function nyParts(d){const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);const o={};f.forEach(p=>o[p.type]=p.value);return o}
-// next desk start: London open 03:00 NY (winter) / NY cash 09:30 NY, Mon-Fri
+// next desk start (Riyadh = UTC+3, no DST): Tokyo 03:00, London 10:30, New York 16:00, Mon-Fri, holidays skipped
+const HOL=['2026-12-25','2027-01-01'];
 function nextDesk(now){
-  const opts=[['London open',3,0],['New York open',9,30]];
-  for(let add=0;add<8;add++){
+  const opts=[['Tokyo open',3,0],['London open',10,30],['New York open',16,0]];
+  const r=new Date(now.getTime()+3*3600e3); // Riyadh wall clock in UTC fields
+  for(let add=0;add<10;add++){
+    const d=new Date(Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()+add));
+    const wd=d.getUTCDay(); if(wd===0||wd===6) continue;
+    if(HOL.includes(d.toISOString().slice(0,10))) continue;
     for(const [nm,h,m] of opts){
-      // build candidate in NY time by stepping minutes from now
-      const p=nyParts(new Date(now.getTime()+add*864e5));
-      const day=p.weekday; if(day==='Sat'||day==='Sun') continue;
-      const curNY=nyParts(now); const nowMin=(+curNY.hour%24)*60+ +curNY.minute;
-      const target=h*60+m; let diff=add*1440+target-nowMin; if(add===0&&diff<=0) continue; if(add>0) {diff=add*1440+target-nowMin}
-      if(diff>0) return {nm,diff};
+      const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h,m)-3*3600e3;
+      const diff=Math.round((t-now.getTime())/60000);
+      if(diff>0) return {nm:(add>1||(add===1&&diff>1440))?nm.replace(' open','')+' open, '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][wd]:nm,diff};
     }
   }
 }
