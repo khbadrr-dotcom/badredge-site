@@ -46,10 +46,11 @@
       <span class="eyebrow">Independent futures research desk</span>
       <h1>Patience is <span class="gold">a position.</span></h1>
       <p class="lede">A day trader toolkit: free tools to plan risk before the open, and an open record of how trading ideas get tested after costs. Built by a working futures trader.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="/tools/">Explore the tools</a>
-        <a class="btn" href="/research/">See the research</a>
-      </div>
+      <nav class="hero-links" aria-label="Start here">
+        <a href="/tools/indicators/">Indicators <i>&rarr;</i></a>
+        <a href="/research/backtested/">Backtests <i>&rarr;</i></a>
+        <a href="/tools/">Prop tools <i>&rarr;</i></a>
+      </nav>
       <dl class="hero-facts">
         <div><dt>Access</dt><dd>Free, no sign&#8209;up</dd></div>
         <div><dt>Markets</dt><dd>Indices <span>·</span> Metals</dd></div>
@@ -95,7 +96,7 @@ function hm(t,tz){var o={hour:'2-digit',minute:'2-digit',hourCycle:'h23'};if(tz)
 function dur(ms){var m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return (d?d+'d ':'')+(h?h+'h ':'')+(d?'':(m%60)+'m')}
 var rws=[].slice.call(b.querySelectorAll('.fx-row[data-k]'));
 function tick(){var n=Date.now(),d0=new Date();d0.setHours(0,0,0,0);d0=+d0;var d1=new Date(d0);d1.setDate(d1.getDate()+1);d1=+d1;var L=d1-d0,we=wk(n),open=[],all=[];
-b.querySelector('.fx-clock-main').textContent=hm(n);b.querySelector('.fx-date').textContent=new Date(n).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+b.querySelector('.fx-clock-main').textContent=hm(n);b.querySelector('.fx-date').textContent=new Date(n).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 rws.forEach(function(r){var sp=spans(r,n).map(function(x){return wk(x[0])?[wkEnd(x[0]),x[1]]:x}).filter(function(x){return x[1]>x[0]}),cur=null,nx=null;all.push(sp);
 sp.forEach(function(x){if(x[0]<=n&&n<x[1])cur=x;else if(x[0]>n&&!nx)nx=x});if(cur)open.push(r.querySelector('b').textContent);
 r.classList.toggle('open',!!cur);r.querySelector('.fx-clock').textContent=hm(n,r.dataset.tz)+' local';
@@ -164,14 +165,6 @@ pick(1,true)})();</script>
       <div class="tw-head"><span class="eyebrow">Start here</span><h2>Pick your <span class="gold">starting point.</span></h2></div>
       <div class="tw-grid tw-3">
         <div class="tw-card">
-          <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Tools</span></div>
-          <h3>Plan the risk before the open.</h3>
-          <p>Browser simulators built around prop-firm rules. No sign-up.</p>
-          <div class="tw-vis"><div class="door-art tool-art tb ta-home" aria-hidden="true"><svg viewBox="0 0 316 172" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="tb-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb-g0"/><stop offset="1" class="tb-g1"/></linearGradient><linearGradient id="tb-goldh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="tb-g1"/><stop offset="1" class="tb-g0"/></linearGradient></defs><clipPath id="hf-clip"><rect x="14" y="30" width="218" height="112"/></clipPath><g clip-path="url(#hf-clip)"><polygon class="hf-band outer" points="14.0,108.0 21.3,97.4 28.5,89.2 35.8,83.7 43.1,78.8 50.3,74.2 57.6,69.9 64.9,65.6 72.1,61.6 79.4,57.4 86.7,53.5 93.9,49.6 101.2,45.8 108.5,42.2 115.7,38.4 123.0,34.4 130.3,30.6 137.5,27.2 144.8,24.2 152.1,21.4 159.3,18.7 166.6,15.7 173.9,12.6 181.1,9.2 188.4,5.9 195.7,2.4 202.9,0.0 210.2,0.0 217.5,0.0 224.7,0.0 232.0,0.0 232.0,102.1 224.7,102.9 217.5,104.3 210.2,105.6 202.9,106.0 195.7,106.6 188.4,107.1 181.1,108.2 173.9,109.5 166.6,110.5 159.3,111.3 152.1,111.9 144.8,112.9 137.5,114.0 130.3,115.1 123.0,116.3 115.7,117.6 108.5,118.3 101.2,118.8 93.9,118.6 86.7,118.9 79.4,119.3 72.1,119.9 64.9,120.5 57.6,120.8 50.3,120.9 43.1,120.4 35.8,119.7 28.5,118.3 21.3,114.4 14.0,108.0"/><polygon class="hf-band inner" points="14.0,108.0 21.3,101.6 28.5,96.2 35.8,92.3 43.1,88.7 50.3,85.4 57.6,81.6 64.9,78.1 72.1,74.8 79.4,71.8 86.7,69.0 93.9,66.3 101.2,63.2 108.5,59.8 115.7,56.2 123.0,53.2 130.3,50.4 137.5,48.0 144.8,45.5 152.1,43.3 159.3,41.0 166.6,38.4 173.9,35.9 181.1,33.3 188.4,30.5 195.7,27.7 202.9,24.6 210.2,21.8 217.5,19.0 224.7,16.3 232.0,15.1 232.0,75.1 224.7,75.6 217.5,77.2 210.2,78.9 202.9,80.9 195.7,82.5 188.4,83.9 181.1,85.1 173.9,86.3 166.6,87.8 159.3,89.4 152.1,90.9 144.8,92.6 137.5,94.2 130.3,95.5 123.0,97.0 115.7,98.2 108.5,99.7 101.2,101.2 93.9,102.7 86.7,104.1 79.4,105.3 72.1,106.5 64.9,107.5 57.6,108.5 50.3,109.3 43.1,110.1 35.8,111.0 28.5,111.4 21.3,110.4 14.0,108.0"/><polyline class="hf-med" points="14.0,108.0 21.3,106.1 28.5,103.9 35.8,101.5 43.1,99.2 50.3,97.0 57.6,94.8 64.9,92.6 72.1,90.2 79.4,88.0 86.7,86.0 93.9,84.0 101.2,82.0 108.5,79.8 115.7,77.7 123.0,75.6 130.3,73.6 137.5,71.6 144.8,69.5 152.1,67.2 159.3,65.1 166.6,63.0 173.9,61.0 181.1,58.8 188.4,56.7 195.7,54.5 202.9,52.5 210.2,50.4 217.5,48.4 224.7,45.9 232.0,44.6"/></g><line class="hf-target" x1="14" y1="30" x2="232" y2="30"/><line class="hf-floor" x1="14" y1="142" x2="232" y2="142"/><circle class="hf-start" cx="14" cy="108" r="3"/><circle class="hf-end" cx="232.0" cy="44.6" r="3"/><text class="da-lbl live" x="14" y="20">profit target</text><text class="da-lbl" x="14" y="158">max loss</text><text class="da-lbl" x="232" y="158" text-anchor="end">day 30</text><rect class="hf-seg pass" x="254" y="31.5" width="6" height="47.8" rx="3"/><text class="da-lbl hf-k pass" x="267" y="58.4">pass</text><rect class="hf-seg time" x="254" y="82.3" width="6" height="50.8" rx="3"/><text class="da-lbl hf-k time" x="267" y="110.7">time out</text><rect class="hf-seg fail" x="254" y="136.1" width="6" height="4.4" rx="3"/><text class="da-lbl hf-k fail" x="267" y="141.3">fail</text><text class="da-lbl" x="254" y="20">outcomes</text></svg></div></div>
-          <div class="tw-chips"><a href="/tools/pass/">Prop Pass Simulator</a><a href="/tools/payout/">Payout Simulator</a><a href="/tools/sizing/">Contract Sizing</a></div>
-          <a class="tw-cta" href="/tools/">Explore the tools <i>&rarr;</i></a>
-        </div>
-        <div class="tw-card">
           <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Indicators</span></div>
           <h3>Indicators for TradingView.</h3>
           <p>Open-source Pine Script v6, built from the research families.</p>
@@ -190,6 +183,14 @@ pick(1,true)})();</script>
           <div class="tw-chips"><span>After costs</span><span>1 micro</span><span class="st">Exploratory</span></div>
           <span class="tw-cta">See the backtests <i>&rarr;</i></span>
         </a>
+        <div class="tw-card">
+          <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Prop tools</span></div>
+          <h3>Plan the risk before the open.</h3>
+          <p>Browser simulators built around prop-firm rules. No sign-up.</p>
+          <div class="tw-vis"><div class="door-art tool-art tb ta-home" aria-hidden="true"><svg viewBox="0 0 316 172" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="tb-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb-g0"/><stop offset="1" class="tb-g1"/></linearGradient><linearGradient id="tb-goldh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="tb-g1"/><stop offset="1" class="tb-g0"/></linearGradient></defs><clipPath id="hf-clip"><rect x="14" y="30" width="218" height="112"/></clipPath><g clip-path="url(#hf-clip)"><polygon class="hf-band outer" points="14.0,108.0 21.3,97.4 28.5,89.2 35.8,83.7 43.1,78.8 50.3,74.2 57.6,69.9 64.9,65.6 72.1,61.6 79.4,57.4 86.7,53.5 93.9,49.6 101.2,45.8 108.5,42.2 115.7,38.4 123.0,34.4 130.3,30.6 137.5,27.2 144.8,24.2 152.1,21.4 159.3,18.7 166.6,15.7 173.9,12.6 181.1,9.2 188.4,5.9 195.7,2.4 202.9,0.0 210.2,0.0 217.5,0.0 224.7,0.0 232.0,0.0 232.0,102.1 224.7,102.9 217.5,104.3 210.2,105.6 202.9,106.0 195.7,106.6 188.4,107.1 181.1,108.2 173.9,109.5 166.6,110.5 159.3,111.3 152.1,111.9 144.8,112.9 137.5,114.0 130.3,115.1 123.0,116.3 115.7,117.6 108.5,118.3 101.2,118.8 93.9,118.6 86.7,118.9 79.4,119.3 72.1,119.9 64.9,120.5 57.6,120.8 50.3,120.9 43.1,120.4 35.8,119.7 28.5,118.3 21.3,114.4 14.0,108.0"/><polygon class="hf-band inner" points="14.0,108.0 21.3,101.6 28.5,96.2 35.8,92.3 43.1,88.7 50.3,85.4 57.6,81.6 64.9,78.1 72.1,74.8 79.4,71.8 86.7,69.0 93.9,66.3 101.2,63.2 108.5,59.8 115.7,56.2 123.0,53.2 130.3,50.4 137.5,48.0 144.8,45.5 152.1,43.3 159.3,41.0 166.6,38.4 173.9,35.9 181.1,33.3 188.4,30.5 195.7,27.7 202.9,24.6 210.2,21.8 217.5,19.0 224.7,16.3 232.0,15.1 232.0,75.1 224.7,75.6 217.5,77.2 210.2,78.9 202.9,80.9 195.7,82.5 188.4,83.9 181.1,85.1 173.9,86.3 166.6,87.8 159.3,89.4 152.1,90.9 144.8,92.6 137.5,94.2 130.3,95.5 123.0,97.0 115.7,98.2 108.5,99.7 101.2,101.2 93.9,102.7 86.7,104.1 79.4,105.3 72.1,106.5 64.9,107.5 57.6,108.5 50.3,109.3 43.1,110.1 35.8,111.0 28.5,111.4 21.3,110.4 14.0,108.0"/><polyline class="hf-med" points="14.0,108.0 21.3,106.1 28.5,103.9 35.8,101.5 43.1,99.2 50.3,97.0 57.6,94.8 64.9,92.6 72.1,90.2 79.4,88.0 86.7,86.0 93.9,84.0 101.2,82.0 108.5,79.8 115.7,77.7 123.0,75.6 130.3,73.6 137.5,71.6 144.8,69.5 152.1,67.2 159.3,65.1 166.6,63.0 173.9,61.0 181.1,58.8 188.4,56.7 195.7,54.5 202.9,52.5 210.2,50.4 217.5,48.4 224.7,45.9 232.0,44.6"/></g><line class="hf-target" x1="14" y1="30" x2="232" y2="30"/><line class="hf-floor" x1="14" y1="142" x2="232" y2="142"/><circle class="hf-start" cx="14" cy="108" r="3"/><circle class="hf-end" cx="232.0" cy="44.6" r="3"/><text class="da-lbl live" x="14" y="20">profit target</text><text class="da-lbl" x="14" y="158">max loss</text><text class="da-lbl" x="232" y="158" text-anchor="end">day 30</text><rect class="hf-seg pass" x="254" y="31.5" width="6" height="47.8" rx="3"/><text class="da-lbl hf-k pass" x="267" y="58.4">pass</text><rect class="hf-seg time" x="254" y="82.3" width="6" height="50.8" rx="3"/><text class="da-lbl hf-k time" x="267" y="110.7">time out</text><rect class="hf-seg fail" x="254" y="136.1" width="6" height="4.4" rx="3"/><text class="da-lbl hf-k fail" x="267" y="141.3">fail</text><text class="da-lbl" x="254" y="20">outcomes</text></svg></div></div>
+          <div class="tw-chips"><a href="/tools/pass/">Prop Pass Simulator</a><a href="/tools/payout/">Payout Simulator</a><a href="/tools/sizing/">Contract Sizing</a></div>
+          <a class="tw-cta" href="/tools/">See the prop tools <i>&rarr;</i></a>
+        </div>
       </div>
       <p class="tw-note">Research only. Every strategy requires forward testing before any real-money use.</p>
     </div></section>
