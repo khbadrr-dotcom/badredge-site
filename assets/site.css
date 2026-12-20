@@ -1916,3 +1916,7 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 .ft-icons a { color: var(--muted); }
 .ft-icons a:hover { color: var(--text); }
 @media (max-width: 760px) { .ft-id { flex-direction: column; align-items: flex-start; gap: 12px; } .ft-sign { align-items: flex-start; flex-direction: column; gap: 22px; } }
+/* 20 Dec (Khaled): no dots on the daily results ledger, no flashing dot at the chart's end, no dots before the chart labels */
+.trk .cal-d.fw::after { content: none; display: none; }
+.trk .ch .tip, .trk .ch .tipring { display: none; animation: none; }
+.trk .lbl i { display: none; }
