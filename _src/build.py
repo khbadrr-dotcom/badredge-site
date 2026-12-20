@@ -580,7 +580,7 @@ function hm(t,tz){{var o={{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}};if(
 function dur(ms){{var m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return (d?d+'d ':'')+(h?h+'h ':'')+(d?'':(m%60)+'m')}}
 var rws=[].slice.call(b.querySelectorAll('.fx-row[data-k]'));
 function tick(){{var n=Date.now(),d0=new Date();d0.setHours(0,0,0,0);d0=+d0;var d1=new Date(d0);d1.setDate(d1.getDate()+1);d1=+d1;var L=d1-d0,we=wk(n),open=[],all=[];
-b.querySelector('.fx-clock-main').textContent=hm(n);b.querySelector('.fx-date').textContent=new Date(n).toLocaleDateString(undefined,{{weekday:'long',day:'numeric',month:'long'}});
+b.querySelector('.fx-clock-main').textContent=hm(n);b.querySelector('.fx-date').textContent=new Date(n).toLocaleDateString(undefined,{{weekday:'short',day:'numeric',month:'short'}});
 rws.forEach(function(r){{var sp=spans(r,n).map(function(x){{return wk(x[0])?[wkEnd(x[0]),x[1]]:x}}).filter(function(x){{return x[1]>x[0]}}),cur=null,nx=null;all.push(sp);
 sp.forEach(function(x){{if(x[0]<=n&&n<x[1])cur=x;else if(x[0]>n&&!nx)nx=x}});if(cur)open.push(r.querySelector('b').textContent);
 r.classList.toggle('open',!!cur);r.querySelector('.fx-clock').textContent=hm(n,r.dataset.tz)+' local';
@@ -887,10 +887,11 @@ def home():
       <span class="eyebrow">Independent futures research desk</span>
       <h1>Patience is <span class="gold">a position.</span></h1>
       <p class="lede">A day trader toolkit: free tools to plan risk before the open, and an open record of how trading ideas get tested after costs. Built by a working futures trader.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="/tools/">Explore the tools</a>
-        <a class="btn" href="/research/">See the research</a>
-      </div>
+      <nav class="hero-links" aria-label="Start here">
+        <a href="/tools/indicators/">Indicators <i>&rarr;</i></a>
+        <a href="/research/backtested/">Backtests <i>&rarr;</i></a>
+        <a href="/tools/">Prop tools <i>&rarr;</i></a>
+      </nav>
       <dl class="hero-facts">
         <div><dt>Access</dt><dd>Free, no sign&#8209;up</dd></div>
         <div><dt>Markets</dt><dd>Indices <span>·</span> Metals</dd></div>
