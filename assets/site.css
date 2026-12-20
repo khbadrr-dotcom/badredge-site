@@ -1837,3 +1837,36 @@ html[data-theme="light"] .clock-shot .cs-dark { display: none; }
 @media (max-width: 1080px) {
   .nav a::after, .nav a[aria-current="page"]::after { left: 2px; right: auto; width: 32px; bottom: 6px; transform-origin: left; }
 }
+
+/* ---------- 20 Dec: no dots before text, no highlighted buttons (Khaled). Dots stay only inside charts. ---------- */
+.eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .14em; gap: 0; }
+.eyebrow::before, .hero-facts dt::before, .lsn-top h2::before, .status::before { content: none; display: none; }
+.eyebrow a, a.eyebrow { color: inherit; }
+a.eyebrow:hover, .eyebrow a:hover { color: var(--text); }
+/* Facts row: three columns split by hairlines, no box */
+.hero-facts { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.hero-facts > div { border-top: 0; padding: 16px 18px 16px 0; }
+.hero-facts > div + div { padding-left: 18px; }
+.hero-facts > div:first-child { border-left: 0; }
+.hero-facts dt { color: var(--muted); font-size: 11px; letter-spacing: .14em; }
+/* Live states read from the text colour alone */
+.fx-status i, .fx-st i, .ev-next .dot { display: none; }
+.fx-status { white-space: nowrap; }
+.tw-live, .ind-tag.live { color: var(--muted); background: none; box-shadow: 0 0 0 1px var(--line-2); }
+.tw-live::before, .tw-live i, .ind-tag.live::before { display: none; }
+/* Hero: three quiet links in menu order */
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 6px; }
+.hero-links a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none; }
+.hero-links a i { font-style: normal; color: var(--muted); transition: transform .2s var(--ease), color .2s var(--ease); }
+.hero-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .22s var(--ease); }
+.hero-links a:hover::after, .hero-links a:focus-visible::after { transform: scaleX(1); }
+.hero-links a:hover i { transform: translateX(2px); color: var(--accent); }
+@media (max-width: 760px) {
+  .hero-links { flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+  .hero-links a { justify-content: space-between; height: 52px; padding: 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .hero-links a::after { bottom: -1px; }
+}
+/* Buttons: one quiet gold outline, no gradient fill */
+.btn.primary, .tw-cta.gold-btn { background: transparent; color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: none; }
+.btn.primary:hover, .tw-cta.gold-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent-2); border-color: var(--accent); }
+html[data-theme="light"] .btn.primary, html[data-theme="light"] .btn.primary:hover, html[data-theme="light"] .tw-cta.gold-btn { color: var(--accent); }

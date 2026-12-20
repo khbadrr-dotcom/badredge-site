@@ -133,14 +133,6 @@ def two_ways(indicators=None, tools_art=""):
       <div class="tw-head"><span class="eyebrow">Start here</span><h2>Pick your <span class="gold">starting point.</span></h2></div>
       <div class="tw-grid tw-3">
         <div class="tw-card">
-          <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Tools</span></div>
-          <h3>Plan the risk before the open.</h3>
-          <p>Browser simulators built around prop-firm rules. No sign-up.</p>
-          <div class="tw-vis">{tools_art}</div>
-          <div class="tw-chips">{tl}</div>
-          <a class="tw-cta" href="/tools/">Explore the tools <i>&rarr;</i></a>
-        </div>
-        <div class="tw-card">
           <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Indicators</span></div>
           <h3>Indicators for TradingView.</h3>
           <p>Open-source Pine Script v6, built from the research families.</p>
@@ -156,6 +148,14 @@ def two_ways(indicators=None, tools_art=""):
           <div class="tw-chips"><span>After costs</span><span>1 micro</span><span class="st">Exploratory</span></div>
           <span class="tw-cta">See the backtests <i>&rarr;</i></span>
         </a>
+        <div class="tw-card">
+          <div class="tw-top"><span class="tw-live">Free</span><span class="tw-kind">Prop tools</span></div>
+          <h3>Plan the risk before the open.</h3>
+          <p>Browser simulators built around prop-firm rules. No sign-up.</p>
+          <div class="tw-vis">{tools_art}</div>
+          <div class="tw-chips">{tl}</div>
+          <a class="tw-cta" href="/tools/">See the prop tools <i>&rarr;</i></a>
+        </div>
       </div>
       <p class="tw-note">Research only. Every strategy requires forward testing before any real-money use.</p>
     </div></section>'''
