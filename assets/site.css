@@ -1909,3 +1909,10 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
   .ft-copy { order: 3; }
 }
 
+
+/* Footer social icons back at the top (20 Dec) */
+.ft-id { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.ft-icons { margin-top: 0; }
+.ft-icons a { color: var(--muted); }
+.ft-icons a:hover { color: var(--text); }
+@media (max-width: 760px) { .ft-id { flex-direction: column; align-items: flex-start; gap: 12px; } .ft-sign { align-items: flex-start; flex-direction: column; gap: 22px; } }
