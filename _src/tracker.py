@@ -149,12 +149,12 @@ def two_ways(indicators=None, tools_art=""):
           <a class="tw-cta" href="/tools/indicators/">See the indicators <i>&rarr;</i></a>
         </div>
         <a class="tw-card" href="/research/backtested/">
-          <div class="tw-top"><span class="tw-live">Updated weekly</span><span class="tw-kind">Strategy Lab</span></div>
+          <div class="tw-top"><span class="tw-live">Updated weekly</span><span class="tw-kind">Strategies</span></div>
           <h3>Strategies tested after costs.</h3>
           <p>Gold is last year, in-sample. Teal is forward data, updated weekly.</p>
           <div class="tw-chart">{spark}<div class="tw-axis"><span>Nov 2025</span><span>Nov 2026</span></div></div>
           <div class="tw-chips"><span>After costs</span><span>1 micro</span><span class="st">Exploratory</span></div>
-          <span class="tw-cta">See the Strategy Lab <i>&rarr;</i></span>
+          <span class="tw-cta">See the strategies <i>&rarr;</i></span>
         </a>
       </div>
       <p class="tw-note">Research only. Every strategy requires forward testing before any real-money use.</p>

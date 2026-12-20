@@ -31,7 +31,7 @@ SHOW_PAYOUT_FIGURE = False
 PAYOUT_FIGURE = "$300,000+"
 PAYOUT_PROOF_URL = ""  # link to the payout records page or PDF, once it exists
 
-NAV = [("/research/backtested/", "Strategy Lab"), ("/research/", "Research"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Opening soon</small>')]
+NAV = [("/tools/indicators/", "Indicators"), ("/research/backtested/", "Strategies"), ("/tools/", "Free tools"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Opening soon</small>')]
 
 TV_PROFILE = "https://www.tradingview.com/u/kh_badrr/"
 BUILD_DATE = datetime.date.today().strftime("%-d %b %Y")
@@ -175,7 +175,7 @@ def og_cards():
             h, _, g = name.rpartition(" ")
         cards[research.family_url(f["slug"])] = (h, g, "Research family", edu)
         if research.has_results(f["slug"]):
-            cards[f"/research/backtested/{f['slug']}/"] = (h, g, "Strategy Lab · exploratory", edu)
+            cards[f"/research/backtested/{f['slug']}/"] = (h, g, "Strategies · exploratory", edu)
     return cards
 
 
@@ -233,19 +233,10 @@ def head(title, desc, path, extra=""):
 <div class="sky" aria-hidden="true"><i class="sky-stars"></i><i class="sky-stars s2"></i><i class="sky-aurora a1"></i><i class="sky-aurora a2"></i><i class="sky-aurora a3"></i><svg class="sky-orbits" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice"><g><ellipse cx="600" cy="600" rx="560" ry="170" transform="rotate(-14 600 600)"/><ellipse cx="600" cy="600" rx="430" ry="128" transform="rotate(20 600 600)"/><ellipse cx="600" cy="600" rx="720" ry="230" transform="rotate(4 600 600)"/></g></svg><svg class="sky-chart" viewBox="0 0 800 800"><g><circle cx="400" cy="400" r="380" class="c1"/><circle cx="400" cy="400" r="372" class="tk"/><circle cx="400" cy="400" r="300" class="c2"/><circle cx="400" cy="400" r="210" class="c2"/><line x1="400" y1="10" x2="400" y2="790"/><line x1="10" y1="400" x2="790" y2="400"/></g></svg></div>
 """
 
-# Nav icon: only Strategy Lab has one (fine-line flask with teal liquid, no motion).
-ICON_LAB = ('<svg class="nav-ico ico-lab" viewBox="0 0 24 24" aria-hidden="true">'
-            '<path class="liq" d="M6.6 14.5h10.8l1.8 3.1a2 2 0 0 1-1.7 3H6.5a2 2 0 0 1-1.7-3z"/>'
-            '<path class="gl" d="M9 3h6M10 3v5.5L4.8 17.6a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.5V3"/></svg>')
-
-
 def header(active):
+    # Menu: Indicators, Strategies, Free tools, Pine Scripts. No highlighted button; a gold line shows under a tab on hover.
     links = "".join(
-        f'<a href="{href}"{" class=\"nav-hl\"" if href == NAV[0][0] else ""}{" aria-current=\"page\"" if href == active else ""}>'
-        f'{ICON_LAB if href == NAV[0][0] else ""}{label}</a>' for href, label in NAV)
-    cta = '<a class="cta" href="/tools/">Open the tools</a>'  # only Strategy Lab keeps an icon
-    first = links.index("</a>") + 4  # menu order: Strategy Lab, Open the tools, then the rest
-    links = links[:first] + cta + links[first:]
+        f'<a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>' for href, label in NAV)
     return f"""<header class="site-head">
   <div class="wrap">
     {BRAND}
@@ -292,7 +283,7 @@ def footer():
       </ul></div>
       <div><h4>Badr Edge</h4><ul>
         <li><a href="/about/">Who is behind Badr Edge</a></li>
-        <li><a href="/research/backtested/">Strategy Lab</a></li>
+        <li><a href="/research/backtested/">Strategies</a></li>
         <li><a href="/research/">Research</a></li>
         <li><a href="/pine/">Private Pine Scripts</a></li>
         <li><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView profile</a></li>
@@ -932,7 +923,7 @@ def home():
       <p class="lede">A public log of a futures research desk: the method, every strategy family tested and last year's results after costs. All of it is research and requires forward testing.</p></div>
     <div class="grid-3">
       <a class="card reveal" href="/research/method/">{research_art('method')}<h3>Method</h3><p>Explore, lock, validate. Random-direction nulls, unseen years and real costs.</p><span class="go">Read the method</span></a>
-      <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Strategy Lab</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
+      <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Strategies</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
       <a class="card reveal" href="/research/under-observation/">{research_art('forward')}<h3>In forward testing</h3><p>Noise-area momentum on MNQ, logged on new data with no changes.</p><span class="go">Read the note</span></a>
     </div>
     <h3 class="tests-title">How every idea gets tested <span class="tests-tag">Illustrations, not results</span></h3>
@@ -998,8 +989,8 @@ def indicators():
         f'<button type="button" data-fam="{fam_id(fam)}" aria-pressed="false">{fam}</button>' for fam, _ in IND_FAMILIES]
     body = f"""
 <section class="page-head"><div class="wrap">
-  <span class="eyebrow"><a href="/tools/">&larr; Tools</a> &middot; Free on TradingView</span>
-  <h1>Free <span class="gold">indicators.</span></h1>
+  <span class="eyebrow">Free on TradingView</span>
+  <h1><span class="gold">Indicators.</span></h1>
   <p class="lede">Pine Script v6 indicators built from the research families, most of them open source. {live} are live now, and new ones publish every day.</p>
   <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
@@ -1014,14 +1005,14 @@ def indicators():
 </div></section>
 {launch_list()}
 """
-    return page("/tools/indicators/", "Free TradingView indicators", "Free, open-source Pine Script v6 indicators for futures traders on TradingView: opening ranges, Initial Balance, key levels and more.", "/tools/", body)
+    return page("/tools/indicators/", "Free TradingView indicators", "Free, open-source Pine Script v6 indicators for futures traders on TradingView: opening ranges, Initial Balance, key levels and more.", "/tools/indicators/", body)
 
 
 def tools_index():
     body = f"""
 <section class="page-head"><div class="wrap">
-  <span class="eyebrow">Free tools</span>
-  <h1>Prop-firm simulators</h1>
+  <span class="eyebrow">Prop-firm simulators</span>
+  <h1>Free <span class="gold">tools.</span></h1>
   <p class="lede">Three Monte Carlo tools for planning evaluations, payouts and position size under trailing drawdown rules. Free, no sign-up, and everything runs in your browser.</p>
 </div></section>
 <section style="padding-top:24px"><div class="wrap">
@@ -1318,7 +1309,7 @@ def pine():
     <div class="pine-preview reveal" aria-hidden="true">{door_art('pine')}<span class="pine-lock"><svg viewBox="0 0 16 16"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Invite-only &middot; opening soon</span></div>
     <ul class="pine-points">
       <li class="reveal"><b>Invite-only on TradingView</b><span>Access is granted to your TradingView username. Nothing to install.</span></li>
-      <li class="reveal"><b>From the Strategy Lab</b><span>Built from the families in the <a href="/research/backtested/">Strategy Lab</a>, with results shown after costs and labelled in-sample.</span></li>
+      <li class="reveal"><b>From the strategies</b><span>Built from the families on the <a href="/research/backtested/">Strategies</a> page, with results shown after costs and labelled in-sample.</span></li>
       <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls to follow and no promised results. Every strategy requires forward testing.</span></li>
     </ul>
   </div>
