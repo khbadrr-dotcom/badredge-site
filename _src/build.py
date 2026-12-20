@@ -284,7 +284,7 @@ def footer():
     </div>
     <div class="ft-bar">
       <span class="ft-copy">&copy; {YEAR} Badr Edge</span>
-      <span class="ft-links"><a href="/about/">Who is behind Badr Edge</a><a href="/legal/disclaimer/">Disclaimer</a><a href="/legal/privacy/">Privacy</a></span>
+      <span class="ft-links"><a href="/about/">Who is behind Badr Edge</a><a href="/faq/">FAQ</a><a href="/legal/disclaimer/">Disclaimer</a><a href="/legal/privacy/">Privacy</a></span>
       <span class="ft-social"><a href="https://www.youtube.com/@badredge" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/badr_edge/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@badr_edge" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/Badredge" target="_blank" rel="noopener">X</a><a href="https://www.threads.com/@badr_edge" target="_blank" rel="noopener">Threads</a><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView</a></span>
     </div>
   </div>
@@ -1432,6 +1432,26 @@ def legal_privacy():
     return page("/legal/privacy/", "Privacy", "Badr Edge privacy: no accounts, no ad trackers; tool data stays in your browser.", "", body)
 
 
+def faq():
+    qa = [
+        ("What is Badr Edge?", "The public side of a working futures trader's desk: the tools, guides and testing habits used to plan and review trading, shared for free. It isn't a signal service, a course or a fund."),
+        ("Is it free?", "Yes. The tools and guides need no account, no paywall and no trial."),
+        ("Is my data uploaded anywhere?", "No. The tools run in your browser. Files you load are read on your device, and settings are saved only in your own browser's storage. Details are in the <a href=\"/legal/privacy/\">privacy note</a>."),
+        ("Do you sell signals or courses?", "No. There are no signals, alerts or courses here. Private Pine Scripts are <a href=\"/pine/\">opening soon</a>."),
+        ("Is any of this financial advice?", "No. Everything here is educational. Simulations are hypothetical and rely on the inputs you give them. Your trading decisions are your own. See the <a href=\"/legal/disclaimer/\">disclaimer</a>."),
+    ]
+    items = "\n".join(f"<h2>{q}</h2>\n<p>{a}</p>" for q, a in qa)
+    body = f"""
+<header class="article-head"><div class="wrap"><span class="eyebrow">Help</span><h1>FAQ</h1></div></header>
+<article class="prose">
+{items}
+<h2>Something else?</h2>
+<p><a href="mailto:hello@badredge.com">hello@badredge.com</a></p>
+</article>
+"""
+    return page("/faq/", "FAQ", "Badr Edge FAQ: what the site is, what is free, where your data stays, and why nothing here is advice.", "", body)
+
+
 def not_found():
     body = """
 <section class="page-head" style="padding:120px 0"><div class="wrap" style="align-items:flex-start">
@@ -1553,7 +1573,7 @@ if __name__ == "__main__":
                 cta='The range height is your risk. The <a href="/tools/sizing/">Contract Sizing tool</a> turns a stop in points into a contract size your cushion can carry.'),
         article("/guides/initial-balance/", GUIDES[4][1], GUIDES[4][2], GUIDES[4][3], ARTICLE_IB, "/tools/sizing/", "Contract Sizing tool",
                 cta='A wide IB means a wide stop. The <a href="/tools/sizing/">Contract Sizing tool</a> shows how many contracts that stop allows under your max loss.'),
-        pine(), about(), about_videos(), indicators(), clock(), legal_disclaimer(), legal_privacy(),
+        pine(), about(), about_videos(), indicators(), clock(), legal_disclaimer(), legal_privacy(), faq(),
     ] + research.build_all(page, ICONS)
     not_found()
     statics(built)
