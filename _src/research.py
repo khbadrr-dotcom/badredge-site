@@ -835,7 +835,7 @@ def result_page(page, f):
     trk = tracker.card(f["slug"])
     body = f"""
 <header class="article-head"><div class="wrap">
-  <a class="eyebrow" href="/research/backtested/" style="text-decoration:none">&larr; Strategy Lab</a>
+  <a class="eyebrow" href="/research/backtested/" style="text-decoration:none">&larr; Backtests</a>
   <h1>{f['name']}</h1>
   <p class="meta">Markets: {f['markets']} · <a href="{family_url(f['slug'])}">How it works</a></p>
 </div></header>
@@ -875,7 +875,7 @@ def research_index(page):
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Research desk</span>
   <h1>Research, tested <span class="gold">in the open.</span></h1>
-  <p class="lede">The rules and the method behind each strategy. Results are in <a href="/research/backtested/">Strategy Lab</a>. Everything here is research and requires forward testing. Nothing here is a strategy to follow or a promise of results.</p>
+  <p class="lede">The rules and the method behind each strategy. Results are in <a href="/research/backtested/">Backtests</a>. Everything here is research and requires forward testing. Nothing here is a strategy to follow or a promise of results.</p>
 </div></section>
 
 <section style="padding-top:12px"><div class="wrap">
@@ -904,7 +904,7 @@ def graveyard(page):
     body = f"""
 <section class="page-head"><div class="wrap">
   <a class="eyebrow" href="/research/" style="text-decoration:none">&larr; Research</a>
-  <h1>Strategy <span class="gold">Lab.</span></h1>
+  <h1><span class="gold">Backtests.</span></h1>
   <p class="lede">Last year's results after costs, labelled in-sample. Research only; every strategy requires forward testing. How each one works is in <a href="/research/#families">Research</a>.</p>
 </div></section>
 <section style="padding-top:12px"><div class="wrap">
@@ -915,7 +915,7 @@ def graveyard(page):
 </div></section>
 {tracker.data_tag()}
 """
-    return page("/research/backtested/", "Strategy Lab", "Last year's backtest results after costs for futures strategies, with charts and a results tracker. In-sample research; requires forward testing.", "/research/backtested/", body)
+    return page("/research/backtested/", "Backtests", "Last year's backtest results after costs for futures strategies, with charts and a results tracker. In-sample research; requires forward testing.", "/research/backtested/", body)
 
 
 def method(page):

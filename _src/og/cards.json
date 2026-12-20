@@ -122,7 +122,7 @@
   "file": "research-backtested-orb-imbalance.jpg",
   "h": "Opening range:",
   "g": "Imbalance",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -136,7 +136,7 @@
   "file": "research-backtested-orb-break-and-hold.jpg",
   "h": "Opening range:",
   "g": "Break and Hold",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -150,7 +150,7 @@
   "file": "research-backtested-orb-overnight-bias.jpg",
   "h": "Opening range:",
   "g": "Overnight Bias",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -164,7 +164,7 @@
   "file": "research-backtested-orb-two-window.jpg",
   "h": "Opening range:",
   "g": "Two-Window",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -178,7 +178,7 @@
   "file": "research-backtested-initial-balance.jpg",
   "h": "Initial",
   "g": "Balance",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -192,7 +192,7 @@
   "file": "research-backtested-nightly-drift.jpg",
   "h": "Nightly rule:",
   "g": "evening reopen to next session",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -206,7 +206,7 @@
   "file": "research-backtested-index-book.jpg",
   "h": "Index Book B3:",
   "g": "three session rules on index micros",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -220,7 +220,7 @@
   "file": "research-backtested-metals-stretch.jpg",
   "h": "Metals stretch fades:",
   "g": "silver and gold",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  },
  {
@@ -360,7 +360,7 @@
   "file": "research-backtested-cross-market-portfolio.jpg",
   "h": "Cross-market",
   "g": "portfolio",
-  "e": "Strategy Lab · exploratory",
+  "e": "Backtests · exploratory",
   "f": "EDUCATIONAL · NOT ADVICE"
  }
 ]
