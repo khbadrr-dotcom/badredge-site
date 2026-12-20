@@ -1827,3 +1827,13 @@ html[data-theme="light"] .clock-shot .cs-dark { display: none; }
 }
 .by-mkt .pk-mk { display: none; }
 .pk-mwr i { font-style: normal; color: var(--dim); }
+
+/* ---------- Menu (20 Dec): plain tabs, no highlighted button; gold line under a tab only on hover ---------- */
+.nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: center; transition: transform .22s var(--ease); }
+.nav a[aria-current="page"]::after { left: 14px; right: 14px; top: auto; bottom: -1px; width: auto; height: 2px; margin: 0; transform: scaleX(0); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.nav a[aria-current="page"] { color: var(--text); }
+@media (max-width: 1080px) {
+  .nav a::after, .nav a[aria-current="page"]::after { left: 2px; right: auto; width: 32px; bottom: 6px; transform-origin: left; }
+}
