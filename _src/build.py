@@ -886,17 +886,12 @@ def home():
     <div class="hero-copy">
       <span class="eyebrow">Independent futures research desk</span>
       <h1>Patience is <span class="gold">a position.</span></h1>
-      <p class="lede">A day trader toolkit: free tools to plan risk before the open, and an open record of how trading ideas get tested after costs. Built by a working futures trader.</p>
+      <p class="lede">A day trader toolkit: free tools to plan risk before the open, and an open record of how trading ideas get tested after costs. Built by a working futures trader. No sign-up, no signals.</p>
       <nav class="hero-links" aria-label="Start here">
         <a href="/tools/indicators/">Indicators <i>&rarr;</i></a>
         <a href="/research/backtested/">Backtests <i>&rarr;</i></a>
         <a href="/tools/">Prop tools <i>&rarr;</i></a>
       </nav>
-      <dl class="hero-facts">
-        <div><dt>Access</dt><dd>Free, no sign&#8209;up</dd></div>
-        <div><dt>Markets</dt><dd>Indices <span>·</span> Metals</dd></div>
-        <div><dt>Signals</dt><dd>Never offered</dd></div>
-      </dl>
 {lesson_card()}
     </div>
     <div class="hero-visual">
