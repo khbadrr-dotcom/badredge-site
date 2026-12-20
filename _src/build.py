@@ -31,7 +31,7 @@ SHOW_PAYOUT_FIGURE = False
 PAYOUT_FIGURE = "$300,000+"
 PAYOUT_PROOF_URL = ""  # link to the payout records page or PDF, once it exists
 
-NAV = [("/tools/indicators/", "Indicators"), ("/research/backtested/", "Strategies"), ("/tools/", "Free tools"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Opening soon</small>')]
+NAV = [("/tools/indicators/", "Indicators"), ("/research/backtested/", "Backtests"), ("/tools/", "Prop tools"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Opening soon</small>')]
 
 TV_PROFILE = "https://www.tradingview.com/u/kh_badrr/"
 BUILD_DATE = datetime.date.today().strftime("%-d %b %Y")
@@ -175,7 +175,7 @@ def og_cards():
             h, _, g = name.rpartition(" ")
         cards[research.family_url(f["slug"])] = (h, g, "Research family", edu)
         if research.has_results(f["slug"]):
-            cards[f"/research/backtested/{f['slug']}/"] = (h, g, "Strategies · exploratory", edu)
+            cards[f"/research/backtested/{f['slug']}/"] = (h, g, "Backtests · exploratory", edu)
     return cards
 
 
@@ -234,7 +234,7 @@ def head(title, desc, path, extra=""):
 """
 
 def header(active):
-    # Menu: Indicators, Strategies, Free tools, Pine Scripts. No highlighted button; a gold line shows under a tab on hover.
+    # Menu: Indicators, Backtests, Prop tools, Pine Scripts. No highlighted button; a gold line shows under a tab on hover.
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>' for href, label in NAV)
     return f"""<header class="site-head">
@@ -283,7 +283,7 @@ def footer():
       </ul></div>
       <div><h4>Badr Edge</h4><ul>
         <li><a href="/about/">Who is behind Badr Edge</a></li>
-        <li><a href="/research/backtested/">Strategies</a></li>
+        <li><a href="/research/backtested/">Backtests</a></li>
         <li><a href="/research/">Research</a></li>
         <li><a href="/pine/">Private Pine Scripts</a></li>
         <li><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView profile</a></li>
@@ -923,7 +923,7 @@ def home():
       <p class="lede">A public log of a futures research desk: the method, every strategy family tested and last year's results after costs. All of it is research and requires forward testing.</p></div>
     <div class="grid-3">
       <a class="card reveal" href="/research/method/">{research_art('method')}<h3>Method</h3><p>Explore, lock, validate. Random-direction nulls, unseen years and real costs.</p><span class="go">Read the method</span></a>
-      <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Strategies</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
+      <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Backtests</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
       <a class="card reveal" href="/research/under-observation/">{research_art('forward')}<h3>In forward testing</h3><p>Noise-area momentum on MNQ, logged on new data with no changes.</p><span class="go">Read the note</span></a>
     </div>
     <h3 class="tests-title">How every idea gets tested <span class="tests-tag">Illustrations, not results</span></h3>
@@ -1012,7 +1012,7 @@ def tools_index():
     body = f"""
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Prop-firm simulators</span>
-  <h1>Free <span class="gold">tools.</span></h1>
+  <h1>Prop <span class="gold">tools.</span></h1>
   <p class="lede">Three Monte Carlo tools for planning evaluations, payouts and position size under trailing drawdown rules. Free, no sign-up, and everything runs in your browser.</p>
 </div></section>
 <section style="padding-top:24px"><div class="wrap">
@@ -1309,7 +1309,7 @@ def pine():
     <div class="pine-preview reveal" aria-hidden="true">{door_art('pine')}<span class="pine-lock"><svg viewBox="0 0 16 16"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Invite-only &middot; opening soon</span></div>
     <ul class="pine-points">
       <li class="reveal"><b>Invite-only on TradingView</b><span>Access is granted to your TradingView username. Nothing to install.</span></li>
-      <li class="reveal"><b>From the strategies</b><span>Built from the families on the <a href="/research/backtested/">Strategies</a> page, with results shown after costs and labelled in-sample.</span></li>
+      <li class="reveal"><b>From the backtests</b><span>Built from the families on the <a href="/research/backtested/">Backtests</a> page, with results shown after costs and labelled in-sample.</span></li>
       <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls to follow and no promised results. Every strategy requires forward testing.</span></li>
     </ul>
   </div>
