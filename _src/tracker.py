@@ -46,7 +46,7 @@ def _tuned(ss):
     last = _d((date.fromisoformat(max(s["fz"] for s in t)) - timedelta(days=1)).isoformat())
     one = len(t) == 1
     return (f" {names} {'was' if one else 'were'} added later, with settings picked on data through {last}, "
-            f"so {'its' if one else 'their'} days up to then are in-sample and carry no teal dot.")
+            f"so {'its' if one else 'their'} days up to then are in-sample.")
 
 
 def _k(label, key):
@@ -75,7 +75,7 @@ def card(family=None):
 <section class="trk" data-family="{family or ''}">
   {head}
   <div class="trk-card">
-    <div class="lbls"><span class="lbl"><i></i>Hypothetical backtest · after costs</span><span class="lbl">Exploratory · in forward testing</span><span class="lbl f"><i></i>Forward data · updated every Saturday · one set of settings across the whole chart</span></div>
+    <div class="lbls"><span class="lbl">Hypothetical backtest · after costs</span><span class="lbl">Exploratory · in forward testing</span><span class="lbl f">Forward data · updated every Saturday · one set of settings across the whole chart</span></div>
     <div class="trk-chart" aria-label="Equity curve with drawdown underneath"></div>
     <div class="sec-t">In-sample + forward · {ALL_WIN} · updated every Saturday · <span class="trk-sel"></span></div>
     <dl class="k row isk">{_k('Net after costs','net')}{_k('Max drawdown','dd')}{_k('Profit factor','pf')}{_k('Win rate','wr')}{_k('Trades','tr')}{_k('Green days','g')}{_k('Red days','r')}{_k('Longest green streak','mg')}{_k('Longest red streak','mr')}</dl>
@@ -89,7 +89,7 @@ def card(family=None):
           <div class="cal-nav"><button type="button" class="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" class="cal-next" aria-label="Next month">&rsaquo;</button></div>
         </div>
         <div class="cal-grid" role="grid"></div>
-        <p class="cal-tip" aria-live="polite">Tap a day for its trades. The last column is the week&rsquo;s total. A teal dot marks forward data on unchanged settings.</p>
+        <p class="cal-tip" aria-live="polite">Tap a day for its trades. The last column is the week&rsquo;s total.</p>
       </div>
   </div>
 </section>"""
