@@ -612,6 +612,11 @@ EXTRA = {
     4: ((plan_outcome, "Grade the decision"), (before_click, "Write it before the click")),
 }
 
+
+def _extras():
+    import lesson_extras
+    return {**lesson_extras.EXTRA, **EXTRA}
+
 CAPTION = {4: "Before the click"}
 
 
@@ -629,8 +634,9 @@ def panels(i, lessons):
     """HTML for the card's figure: up to three captioned drawings for lesson i."""
     topic = lessons[i][0]
     items = [(ART[i], CAPTION.get(i, "The idea"))]
-    if i in EXTRA:
-        items += list(EXTRA[i])
+    extra = _extras()
+    if i in extra:
+        items += list(extra[i])
     else:
         same = [k for k, x in enumerate(lessons) if x[0] == topic and k != i]
         after = [k for k in same if k > i] + [k for k in same if k < i]
