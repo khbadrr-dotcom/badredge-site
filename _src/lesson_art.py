@@ -577,3 +577,63 @@ ART = [
 def svg(i):
     return (f'<svg class="lsn-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'{ART[i]()}</svg>')
+
+
+# ---- Extra panels -------------------------------------------------------------
+# The card has room for up to three drawings. Panel 1 is the lesson's own drawing.
+# Panels 2 and 3 come from EXTRA when a lesson has its own, otherwise from two other
+# lessons on the same topic, captioned with their headline.
+
+def plan_outcome():
+    """Followed the plan or not, against won or lost. Broke the plan and won = a mistake that paid."""
+    s = txt(166, 16, "won", "lt", "middle") + txt(284, 16, "lost", "lr", "middle")
+    s += txt(98, 49, "followed plan", anchor="end") + txt(98, 95, "broke plan", anchor="end")
+    cells = (((104, 26), "q", "good trade", "l"), ((232, 26), "q", "good trade", "l"),
+             ((104, 72), "rr", "mistake that paid", "lr"), ((232, 72), "rr", "mistake", "lr"))
+    for (x, y), c, lab, lc in cells:
+        s += rect(x, y, 124 if x < 200 else 104, 40, c, 4) + txt(x + (62 if x < 200 else 52), y + 24, lab, lc, "middle")
+    return s
+
+
+def before_click():
+    """The record is written before the order, not after the result."""
+    P = walk(11, 26, 150, 344, 70, .55, 4, 26, 100)
+    s = line(16, 104, 344, 104) + poly(P, "q")
+    s += rect(20, 30, 108, 56, "q", 5)
+    for k in range(4):
+        s += line(30, 42 + k * 11, 30 + (88 if k < 3 else 54), 42 + k * 11, "g")
+    s += line(150, 22, 150, 104, "g", dash=True) + dot(150, P[0][1], "g", 3.5)
+    s += txt(74, 22, "written first", "lg", "middle") + txt(156, 22, "click", "lg")
+    s += txt(344, 116, "P&amp;L comes last", anchor="end")
+    return s
+
+
+EXTRA = {
+    4: ((plan_outcome, "Grade the decision"), (before_click, "Write it before the click")),
+}
+
+CAPTION = {4: "Before the click"}
+
+
+def _svg(fn):
+    return (f'<svg class="lsn-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+            f'{fn()}</svg>')
+
+
+def _short(h):
+    import html
+    return html.escape(h.rstrip("."), quote=False)
+
+
+def panels(i, lessons):
+    """HTML for the card's figure: up to three captioned drawings for lesson i."""
+    topic = lessons[i][0]
+    items = [(ART[i], CAPTION.get(i, "The idea"))]
+    if i in EXTRA:
+        items += list(EXTRA[i])
+    else:
+        same = [k for k, x in enumerate(lessons) if x[0] == topic and k != i]
+        after = [k for k in same if k > i] + [k for k in same if k < i]
+        items += [(ART[k], _short(lessons[k][1])) for k in after[:2]]
+    return "".join(f'<figure class="lsn-panel"><figcaption>{c}</figcaption>{_svg(fn)}</figure>'
+                   for fn, c in items[:3])
