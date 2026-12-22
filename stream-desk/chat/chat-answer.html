@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Badr Edge chat answers</title>
+<!-- OBS browser source, 1920x1080, URL http://127.0.0.1:8765/chat-answer.html (served by chat_commands.py).
+     Transparent page. ?x=&y= move the card (px from left/bottom). ?hint=0 hides the command pill. -->
+<style>
+  @font-face { font-family: Inter; src: local('Inter'), local('Inter Regular'); }
+  html, body { margin: 0; background: transparent; overflow: hidden; width: 1920px; height: 1080px;
+    font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #EDEAE3; }
+  #card { position: absolute; left: 48px; bottom: 120px; width: 600px; box-sizing: border-box;
+    padding: 22px 28px 20px; border-radius: 18px;
+    background: rgba(18, 20, 24, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(217, 180, 108, 0.55); box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .35s ease; }
+  #card.on { opacity: 1; transform: translateY(0); }
+  .ask { font-size: 21px; color: #A9A69F; letter-spacing: .2px; margin-bottom: 8px; }
+  .ask b { color: #D9B46C; font-weight: 600; }
+  .title { font-size: 38px; font-weight: 650; letter-spacing: -.3px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .line { font-size: 25px; line-height: 1.38; color: #DCD8CF; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 23px; font-variant-numeric: tabular-nums; }
+  td { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  td.v { text-align: right; color: #EDEAE3; }
+  td.k { color: #BDB9B0; }
+  tr.now td { color: #D9B46C; font-weight: 650; }
+  .foot { margin-top: 10px; font-size: 19px; color: #8E8B84; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: #D9B46C; border-radius: 0 0 0 18px; width: 0; }
+  #hint { position: absolute; left: 48px; bottom: 56px; padding: 9px 18px; border-radius: 999px; font-size: 21px;
+    background: rgba(18, 20, 24, 0.66); border: 1px solid rgba(217, 180, 108, 0.35); color: #CFCBC2; letter-spacing: .2px; }
+  #hint b { color: #D9B46C; font-weight: 600; margin: 0 4px; }
+</style></head>
+<body>
+<div id="card"><div id="inner"></div><div class="bar" id="bar"></div></div>
+<div id="hint">Type in chat <b>!gold</b><b>!nas</b><b>!levels</b></div>
+<script>
+var q = new URLSearchParams(location.search);
+var card = document.getElementById('card'), inner = document.getElementById('inner'), bar = document.getElementById('bar');
+if (q.get('x')) card.style.left = q.get('x') + 'px';
+if (q.get('y')) card.style.bottom = q.get('y') + 'px';
+if (q.get('hint') === '0') document.getElementById('hint').style.display = 'none';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var shown = 0;
+function render(c) {
+  var who = esc(c.asked_by) + (c.asked_more ? ' and ' + c.asked_more + ' more' : '');
+  var h = '<div class="ask"><b>' + esc(c.cmd) + '</b> asked by ' + who + '</div><div class="title">' + esc(c.title) + '</div>';
+  (c.lines || []).forEach(function (l) { h += '<div class="line">' + esc(l) + '</div>'; });
+  if (c.rows) {
+    h += '<table>';
+    c.rows.forEach(function (r) { h += '<tr' + (r[2] === 'now' ? ' class="now"' : '') + '><td class="k">' + esc(r[0]) + '</td><td class="v">' + esc(r[1]) + '</td></tr>'; });
+    h += '</table>';
+  }
+  if (c.foot) h += '<div class="foot">' + esc(c.foot) + '</div>';
+  inner.innerHTML = h;
+}
+function tick() {
+  fetch('answer.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    var c = j.card;
+    if (!c) { card.classList.remove('on'); return; }
+    if (c.id !== shown) { shown = c.id; render(c); }
+    card.classList.add('on');
+    bar.style.width = Math.max(0, 100 * c.left_sec / (c.show_sec || 12)) + '%';
+  }).catch(function () { card.classList.remove('on'); });
+}
+setInterval(tick, 500); tick();
+</script>
+</body></html>
