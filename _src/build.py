@@ -960,7 +960,9 @@ def indicators():
     live = sum(1 for i in SITE_INDICATORS if i[3])
     have_img = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets", "ind")) if f.endswith(".webp")}
     cards = []
-    for slug, name, line, tv in sorted(SITE_INDICATORS, key=lambda i: not i[3]):  # live first, original order kept
+    for slug, name, line, tv in SITE_INDICATORS:
+        if not tv:
+            continue  # unpublished tools stay off the gallery until they are live (Khaled, 22 Dec)
         fam = IND_FAMILY[slug]
         if slug in have_img:
             shot = f'<span class="ind-shot"><img src="/assets/ind/{slug}.webp" alt="{name} on a futures chart" width="960" height="492" loading="lazy" decoding="async"></span>'
@@ -975,12 +977,13 @@ def indicators():
         {shot}
         <div class="ind-body"><span class="ind-tag">Publishing soon</span><h3>{name}</h3><p>{line}</p></div></div>""")
     chips = ['<button type="button" data-fam="all" aria-pressed="true">All</button>'] + [
-        f'<button type="button" data-fam="{fam_id(fam)}" aria-pressed="false">{fam}</button>' for fam, _ in IND_FAMILIES]
+        f'<button type="button" data-fam="{fam_id(fam)}" aria-pressed="false">{fam}</button>' for fam, _ in IND_FAMILIES
+        if any(IND_FAMILY[i[0]] == fam and i[3] for i in SITE_INDICATORS)]
     body = f"""
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Free on TradingView</span>
   <h1><span class="gold">Indicators.</span></h1>
-  <p class="lede">Pine Script v6 indicators built from the research families, most of them open source. {live} are live now, and new ones publish every day.</p>
+  <p class="lede">Pine Script v6 indicators built from the research families, most of them open source. {live} are live now.</p>
   <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
 <section><div class="wrap">
