@@ -61,6 +61,7 @@ INDICATORS = [
     ("flip-scorecard", "Flip Scorecard", "An ATR trailing line that flips with the trend, and a scoreboard of how often each flip reached 2R before the line on your chart.", "UlSIlvaG"),
     ("range-projection-cone", "Range Projection Cone", "How far the day usually stretches from its open by time of day, drawn as 50% and 80% bands from the last 60 days.", "roJPJwBi"),
     ("hull-trend-enhanced", "Hull Trend Enhanced", "A rebuild of the Hull Trend ribbon, teal above and rose below, with an arrow on each confirmed flip and an optional filter.", "73ERO3es"),
+    ("gaussian-candles", "Gaussian Candles", "Bell-weighted smoothed candles with a trail line, a 2R test after each flip, and a scoreboard of how those tests ended on your chart.", "enHS31B3"),
     ("structure-breaks", "Structure Breaks", "Marks each break of structure and each change of character on confirmed swing points.", ""),
     ("swing-map", "Swing Map", "Labels every confirmed swing as a higher high, higher low, lower high or lower low.", ""),
     ("premium-discount-range", "Premium and Discount Range", "Splits the current swing range into premium, midpoint and discount.", ""),
@@ -107,7 +108,7 @@ IND_FAMILIES = [
     ("Zones", ["fvg-inversion-zones", "order-blocks", "breaker-blocks", "wick-rejection-zones", "supply-demand-zones"]),
     ("Levels and Channels", ["key-level-break-retest", "pivots-swing-zones", "auto-trendlines", "support-resistance-flip", "regression-channel", "auto-fibonacci-levels"]),
     ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap", "range-projection-cone"]),
-    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime", "trend-regime-desk", "flip-scorecard", "hull-trend-enhanced"]),
+    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime", "trend-regime-desk", "flip-scorecard", "hull-trend-enhanced", "gaussian-candles"]),
     ("Time and Volume", ["session-volume-profile", "value-area-desk", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles", "order-flow-footprint"]),
 ]
 IND_FAMILY = {slug: fam for fam, slugs in IND_FAMILIES for slug in slugs}
