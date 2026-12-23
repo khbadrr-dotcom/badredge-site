@@ -15,12 +15,13 @@ import guide_viz
 import lessons
 import lesson_art
 import tool_art
+import videos
 from html import escape as esc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://badredge.com"
 YEAR = datetime.date.today().year
-UPDATED = "November 2026"  # legal pages only. Khaled (Nov 21): NEVER show an "Updated <date>" in the footer or on the homepage.
+UPDATED = "December 2026"  # legal pages only. Khaled (Nov 21): NEVER show an "Updated <date>" in the footer or on the homepage.
 
 # The Badr Edge logo: the full moon (badr), drawn in CSS (.moon in assets/site.css).
 MARK = '<span class="moon" aria-hidden="true"></span>'
@@ -335,6 +336,8 @@ def footer():
 def page(path, title, desc, active, body, extra=""):
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.strip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    if "vid-btn" in body:
+        extra += videos.SCRIPT   # click-to-play videos (guides, indicator cards)
     with open(out, "w", encoding="utf-8") as f:
         f.write(head(title, desc, path, extra) + header(active) + body + footer())
     return path
@@ -977,9 +980,11 @@ def ind_cards(items):
         else:
             tag = f'<span class="ind-tag">{fam}</span>'
             go = "Open on TradingView &#8599;"
-        cards.append(f"""<a class="ind-card" data-fam="{fam_id(fam)}" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
+        vid = videos.IND_VIDEO.get(slug)
+        watch = videos.card_button(vid) if vid else ""
+        cards.append(f"""<div class="ind-card{' has-vid' if vid else ''}" data-fam="{fam_id(fam)}"><a class="ind-main" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
         {shot}
-        <div class="ind-body">{tag}<h3>{name}</h3><p>{line}</p><span class="go">{go}</span></div></a>""")
+        <div class="ind-body">{tag}<h3>{name}</h3><p>{line}</p><span class="go">{go}</span></div></a>{watch}</div>""")
     return "".join(cards)
 
 
@@ -1082,6 +1087,14 @@ def guides_index():
 
 def article(path, title, desc, minutes, body_html, tool_href, tool_name, cta=None):
     body_html = re.sub(r"<!--V:(\w+)-->", lambda m: getattr(guide_viz, m.group(1))(), body_html)
+    vid = videos.GUIDE_VIDEO.get(path)
+    extra = ""
+    if vid:
+        # The video sits after the first section, before the second heading
+        at = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
+        cut = at[1] if len(at) > 1 else len(body_html)
+        body_html = body_html[:cut] + videos.facade(vid) + "\n" + body_html[cut:]
+        extra = videos.video_jsonld(vid, f"Badr Edge video for the guide: {html.unescape(title)}.")
     cta = cta or f'The <a href="{tool_href}">{tool_name}</a> runs this on your own win rate, averages or TradingView trade list.'
     body = f"""
 <header class="article-head"><div class="wrap">
@@ -1096,7 +1109,7 @@ def article(path, title, desc, minutes, body_html, tool_href, tool_name, cta=Non
 <p class="note">Educational content only, not investment advice. Rules differ by firm and change often, so always check your firm's current rules. Examples use round numbers for clarity.</p>
 </article>
 """
-    return page(path, title, desc, "/guides/", body)
+    return page(path, title, desc, "/guides/", body, extra)
 
 
 ARTICLE_DD = """
@@ -1471,6 +1484,8 @@ def legal_privacy():
 <p>The site is hosted on Cloudflare. Like any web host, Cloudflare processes basic technical data (such as IP addresses) to deliver pages and protect the site from abuse. See Cloudflare's privacy policy for details.</p>
 <h2>Third-party resources</h2>
 <p>Some tool pages load fonts from Google Fonts and code libraries from a public CDN (cdnjs). Those providers receive standard request data when your browser fetches them.</p>
+<h2>Videos</h2>
+<p>Guide and indicator pages show a still image from YouTube for each video. The YouTube player loads only when you press play, using YouTube's privacy-enhanced mode (youtube-nocookie.com). From then on YouTube's own privacy policy applies to the video.</p>
 <h2>Email</h2>
 <p>If you email hello@badredge.com, your message is used only to reply to you.</p>
 <h2>Contact</h2>
