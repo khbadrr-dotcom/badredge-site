@@ -1,7 +1,7 @@
 {
  "desk": "ny",
- "text": "Does gold reach yesterday's close at 3,600, or fall back below 3,590?",
- "nas": "Does Nasdaq break through 708 toward the day high at 742, or turn back to 669?",
+ "text": "Does Nasdaq hold the daily open at 669, or slip toward yesterday's close at 622?",
+ "nas": "Does Nasdaq hold the daily open at 669, or slip toward yesterday's close at 622?",
  "gold": "Does gold reach yesterday's close at 3,600, or fall back below 3,590?",
  "tokyo": "Does gold climb back to 3,612, or slip back under 3,600?"
 }
