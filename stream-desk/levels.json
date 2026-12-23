@@ -1,45 +1,51 @@
 {
- "date": "2026-12-23",
- "source": "FINAL 23:15 UTC 22 Dec by the Wed day thread. Gold from the Mac OANDA XAUUSD scan (Tue O 3621.84 H 3630.00 L 3567.93 C 3599.78; Wed open 3603.78 at the 23:05 UTC reopen). Nasdaq corrected 00:05 UTC 23 Dec from OANDA:NAS100USD 1D via TV connector (Tue O 27911.4 H 28014.5 L 27316.4 C 27622.0; Wed open 27669.0). Earlier NQ-224.5 estimate (H 28053.5 L 27353.3 C 27657.8) replaced.",
+ "date": "2026-12-24",
+ "source": "Built 22:15 UTC 23 Dec by the Wed day thread. Gold: Mac pack (Binance XAUUSDT -5.6) Wed O 3601.54 H 3627.89 L 3569.49 C 3626.81; Thu daily open provisional 3626.81 (22:00Z), refresh at 23:00Z reopen. Nasdaq: NQ=F -262.0 (basis +-10) Wed H 27943.0 L 27323.0 C 27919.2; daily open provisional = Wed close; verify with OANDA:NAS100USD 1D via TV connector after 00:00Z. Value area (yday_poc/vah/val): CME GC=F/NQ=F 5m volume 23:00Z Tue-22:00Z Wed, 70% VA, gold bins $1 basis GC-12.1, nas bins 5 pts basis NQ-262.",
  "gold": {
-  "yday_high": 3630.0,
-  "yday_low": 3567.93,
-  "yday_close": 3599.78,
-  "prev_low": 3612.22,
+  "yday_high": 3627.89,
+  "yday_low": 3569.49,
+  "yday_close": 3626.81,
+  "prev_low": 3567.93,
   "monthly_open": 3628.69,
   "week_high_last": 3747.66,
   "week_low_last": 3613.65,
   "week_mid_last": 3680.65,
-  "daily_open": 3603.78,
+  "daily_open": 3626.81,
   "typical_day": 94,
   "typical_day_n": 269,
   "typical_asia": 50,
   "typical_tokyo": 26.1,
-  "weekly_open": 3662.58
+  "weekly_open": 3662.58,
+  "yday_poc": 3608.4,
+  "yday_vah": 3612.9,
+  "yday_val": 3583.9
  },
  "nas": {
-  "yday_high": 28014.5,
-  "yday_low": 27316.4,
-  "yday_close": 27622.0,
-  "prev_low": 27707.6,
+  "yday_high": 27943.0,
+  "yday_low": 27323.0,
+  "yday_close": 27919.2,
+  "prev_low": 27316.4,
   "monthly_open": 27023.1,
   "week_high_last": 27878.4,
   "week_low_last": 25533.6,
   "week_mid_last": 26706.0,
-  "daily_open": 27669.0,
+  "daily_open": 27919.2,
   "weekly_open": 27833.1,
   "typical_day": 488,
   "typical_day_n": 270,
   "typical_asia": 188,
-  "typical_tokyo": 110
+  "typical_tokyo": 110,
+  "yday_poc": 27665.5,
+  "yday_vah": 27778.0,
+  "yday_val": 27463.0
  },
  "notes": [
-  "Prev low = Mon low (gold 3612.22 = also near last week low 3613.65; nas 27707.6). Monthly open, weekly open, last week H/L/50% unchanged."
+  "Prev low = Tue low (gold 3567.93, nas 27316.4). Monthly open, weekly open, last week H/L/50% unchanged. Thu 24 Dec: US cash closes 18:00Z, NQ halts 18:15Z, GC 18:45Z."
  ],
  "events": [
   {
    "label": "Desk ends",
-   "utc": "2026-12-23T18:00:00Z"
+   "utc": "2026-12-24T18:00:00Z"
   }
  ],
  "cal": {
