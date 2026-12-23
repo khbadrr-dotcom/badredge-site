@@ -29,7 +29,7 @@
   "week_high_last": 27878.4,
   "week_low_last": 25533.6,
   "week_mid_last": 26706.0,
-  "daily_open": 27919.2,
+  "daily_open": 27926.6,
   "weekly_open": 27833.1,
   "typical_day": 488,
   "typical_day_n": 270,
@@ -40,7 +40,8 @@
   "yday_val": 27463.0
  },
  "notes": [
-  "Prev low = Tue low (gold 3567.93, nas 27316.4). Monthly open, weekly open, last week H/L/50% unchanged. Thu 24 Dec: US cash closes 18:00Z, NQ halts 18:15Z, GC 18:45Z."
+  "Prev low = Tue low (gold 3567.93, nas 27316.4). Monthly open, weekly open, last week H/L/50% unchanged. Thu 24 Dec: US cash closes 18:00Z, NQ halts 18:15Z, GC 18:45Z.",
+  "Thu thread 02:10 Riyadh: gold daily open confirmed 3626.81 (Mac pack, 22:00Z bar). Nasdaq daily open set 27926.6 (OANDA widget at 23:02Z reopen, Mac check). Nasdaq yday close kept 27919.2 (Yahoo pre-halt 27936.5 differs; TV connector over limit)."
  ],
  "events": [
   {
