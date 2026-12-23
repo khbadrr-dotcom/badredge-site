@@ -1613,13 +1613,46 @@ a.ind-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--acce
 .ind-shot.ph { aspect-ratio: 960 / 492; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--panel) 60%, var(--bg)); }
 .ind-shot.ph b { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .ind-card, a.ind-card:hover { transition: none; transform: none; }
-a.ind-card:hover { box-shadow: 0 0 0 1px var(--accent-line); }
+a.ind-card:hover, .ind-card:hover { box-shadow: 0 0 0 1px var(--accent-line); }
 .ind-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .ind-filter button { font: 500 13px/1 var(--sans); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 14px; box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; }
 .ind-filter button:hover { color: var(--text); }
 .ind-filter button[aria-pressed="true"] { color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-line); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .ind-filter button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ind-card[hidden] { display: none; }
+.ind-main { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.ind-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- Click-to-play YouTube videos (24 Dec). Only a still loads until play is pressed. ---------- */
+.ind-watch { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 13px 20px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent-2); font: 600 14px/1 var(--sans); text-align: left; cursor: pointer; }
+.ind-watch svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.ind-watch small { margin-left: auto; font: 500 12px/1 var(--mono); color: var(--dim); }
+.ind-watch:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.ind-watch:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.prose figure.vid { margin: 40px 0 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: center; padding: 14px; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--panel); }
+.vid-btn:not(.ind-watch) { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--r); overflow: hidden; background: #07090a; cursor: pointer; }
+.vid-btn:not(.ind-watch) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+figure.vid[data-kind="short"] .vid-btn img { object-fit: contain; }
+.vid-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(7, 8, 10, .72); box-shadow: 0 0 0 1px rgba(217, 180, 108, .55); transition: background .2s var(--ease); }
+.vid-play svg { width: 24px; height: 24px; fill: #f3deb0; margin-left: 3px; }
+.vid-btn:hover .vid-play { background: rgba(7, 8, 10, .9); }
+.vid-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prose figure.vid figcaption { display: flex; flex-direction: column; gap: 8px; }
+.prose figure.vid figcaption b { color: var(--text); font: 650 17px/1.35 var(--sans); }
+.prose figure.vid figcaption small { font: 500 12px/1.4 var(--mono); color: var(--dim); }
+.vid-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #000; }
+.vid-box[data-kind="short"] { aspect-ratio: 9 / 16; height: min(78vh, 560px); width: auto; margin: 0 auto; }
+.vid-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 700px) { .prose figure.vid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.vid-dlg { width: min(960px, 94vw); max-width: none; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--panel); color: var(--text); }
+.vid-dlg:has(.vid-box[data-kind="short"]) { width: min(420px, 94vw, calc(82vh * 9 / 16)); }
+.vid-dlg::backdrop { background: rgba(4, 5, 7, .78); }
+.vid-dlg-top { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; }
+.vid-dlg-top b { flex: 1; font: 600 14px/1.35 var(--sans); }
+.vid-close { width: 34px; height: 34px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 24px/1 var(--sans); cursor: pointer; box-shadow: 0 0 0 1px var(--line-2); }
+.vid-close:hover { color: var(--text); }
+.vid-dlg .vid-box { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.vid-dlg .vid-box[data-kind="short"] { width: 100%; height: auto; }
 
 /* ---------- One trading lesson (home hero, under the facts card). Static: no motion. ---------- */
 .tlesson { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 22px 24px 20px; border: 1px solid var(--glass-line); border-radius: var(--r-lg); background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--glass-shadow); }
