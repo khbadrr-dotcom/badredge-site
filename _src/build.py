@@ -1013,9 +1013,8 @@ def indicators():
   <span class="eyebrow">On TradingView</span>
   <h1><span class="gold">Indicators.</span></h1>
   <p class="lede">Pine Script v6 indicators built from the research families. {live} are free and open source, {inv} are invite-only.</p>
-  <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a><a class="hero-link" href="#invite-only">Invite-only tools <i>&rarr;</i></a></div>
+  <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
-{invite_band()}
 <section><div class="wrap">
   <div class="inv-head free-head"><div><span class="eyebrow">Free</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
   <div class="ind-filter" role="group" aria-label="Filter indicators by family">{"".join(chips)}</div>
@@ -1026,6 +1025,7 @@ def indicators():
   {IND_FILTER_JS}
   <p class="note" style="margin-top:28px;max-width:820px">Markers show what happened on a closed bar. They are not signals, and nothing here is financial advice. Charts are illustrations drawn from each script's own values on real bars.</p>
 </div></section>
+{invite_band()}
 {launch_list()}
 """
     return page("/tools/indicators/", "TradingView indicators", "Pine Script v6 indicators for futures traders on TradingView: free open-source tools for opening ranges, Initial Balance and key levels, and invite-only desk tools.", "/tools/indicators/", body)
@@ -1323,7 +1323,7 @@ def pine():
   <p class="lede">Closed-source Pine Script v6 tools on TradingView, built from the same research as the free indicators. Access is added to your TradingView username on request.</p>
   <div class="hero-actions">
     <a class="btn primary" href="{ACCESS_MAIL}">Request access</a>
-    <a class="hero-link" href="/tools/indicators/">Free indicators <i>&rarr;</i></a>
+    <a class="hero-link" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView <i>&rarr;</i></a>
   </div>
   <p class="note">Opens an email to hello@badredge.com. Send your TradingView username and the tool you want.</p>
 </div></section>
