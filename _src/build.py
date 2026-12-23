@@ -270,7 +270,7 @@ def footer():
     </div>
     <nav class="ft-index" aria-label="Footer">
       <details class="ft-col" open><summary><a href="/tools/indicators/">Indicators</a></summary><ul>
-        <li><a href="/tools/indicators/">Free indicators</a></li>
+        <li><a href="/tools/indicators/">All indicators</a></li>
         <li><a href="/tools/clock/">Session clock</a></li>
         <li><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView profile</a></li>
         <li><a href="/pine/">Pine Scripts <span class="ft-soon">Invite-only</span></a></li>
@@ -851,8 +851,8 @@ def launch_list(kind="band"):
     """Launch-list block. Opens an email for now; swaps to a form when the sign-up backend is live."""
     return f"""<section class="band launch"><div class="wrap"><div class="launch-card reveal">
       <div><span class="eyebrow">Launch list</span>
-      <h2>Hear first when the <span class="gold">private scripts open.</span></h2>
-      <p>One email when Private Pine Scripts open, and a note when new free indicators go live. No signals, no promised results.</p></div>
+      <h2>Hear when a <span class="gold">new tool is published.</span></h2>
+      <p>One email when a new free indicator or invite-only tool goes live. No signals, no promised results.</p></div>
       <div class="launch-act"><a class="btn primary" href="mailto:hello@badredge.com?subject=Launch%20list&amp;body=Please%20add%20me%20to%20the%20launch%20list.">Join the launch list</a>
       <small>Opens an email to hello@badredge.com</small></div>
     </div></div></section>"""
@@ -975,7 +975,7 @@ def ind_cards(items):
             tag = f'<span class="ind-tag invite">{LOCK_SVG}Invite-only</span>'
             go = "View on TradingView &#8599;"
         else:
-            tag = '<span class="ind-tag live"><i aria-hidden="true">&#10003;</i>Published</span>'
+            tag = f'<span class="ind-tag">{fam}</span>'
             go = "Open on TradingView &#8599;"
         cards.append(f"""<a class="ind-card" data-fam="{fam_id(fam)}" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
         {shot}
@@ -989,11 +989,11 @@ LOCK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 
 def invite_band(head=True):
     """Invite-only tools: the same cards as the free gallery, with a request-access action."""
     top = f"""<div class="inv-head">
-    <div><span class="eyebrow">Invite-only</span>
-    <h2>Desk tools, <span class="gold">by invitation.</span></h2>
-    <p>Closed-source tools on TradingView. Each one shows its measured rates on your chart. Access is added to your TradingView username on request.</p></div>
+    <div><span class="eyebrow">On request</span>
+    <h2>Invite-only <span class="gold">tools.</span></h2>
+    <p>Closed-source tools on TradingView. Each one counts what happened on the symbol and timeframe you are viewing. Access is added to your TradingView username on request.</p></div>
     <div class="inv-act"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
-  </div>""" if head else ""
+  </div>""" if head else '<h2 class="eyebrow inv-count">Six tools</h2>'
     return f"""<section class="inv" id="invite-only"><div class="wrap">
   {top}
   <div class="ind-grid inv-grid">
@@ -1016,7 +1016,7 @@ def indicators():
   <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
 <section><div class="wrap">
-  <div class="inv-head free-head"><div><span class="eyebrow">Free</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
+  <div class="inv-head free-head"><div><span class="eyebrow">Free on TradingView</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
   <div class="ind-filter" role="group" aria-label="Filter indicators by family">{"".join(chips)}</div>
   <div class="ind-grid" id="free-grid">
     {ind_cards(FREE_INDICATORS)}
@@ -1329,11 +1329,17 @@ def pine():
 </div></section>
 {invite_band(head=False)}
 <section><div class="wrap">
+  <h2 class="inv-steps-h">How access <span class="gold">works.</span></h2>
+  <ol class="inv-steps">
+    <li><b>1</b><span>Email your TradingView username and the tool you want.</span></li>
+    <li><b>2</b><span>Access is added to that username.</span></li>
+    <li><b>3</b><span>Open TradingView, Indicators, Invite-only scripts. Nothing to install.</span></li>
+  </ol>
   <ul class="pine-points inv-points">
-    <li class="reveal"><b>Invite-only on TradingView</b><span>Access is added to your TradingView username. The tool then shows under Indicators, Invite-only scripts. Nothing to install.</span></li>
     <li class="reveal"><b>Measured on your chart</b><span>Each tool counts what happened on the symbol and timeframe you are viewing.</span></li>
     <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls, no alerts to follow and no promised results. Not financial advice.</span></li>
   </ul>
+  <div class="inv-close"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
 </div></section>
 """
     return page("/pine/", "Invite-only Pine Scripts", "Invite-only Pine Script v6 tools for TradingView: Gold Hours, Value Area Desk, ORB and IB Desk and more. Access on request.", "/pine/", body)
