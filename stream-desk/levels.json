@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "source": "FINAL 23:15 UTC 22 Dec by the Wed day thread. Gold from the Mac OANDA XAUUSD scan (Tue O 3621.84 H 3630.00 L 3567.93 C 3599.78; Wed open 3603.78 at the 23:05 UTC reopen). Nasdaq from Yahoo NQ=F (H 28278.0 23:15Z Mon, L 27577.75 17:30Z Tue, last 27882.25) minus basis 224.5 measured at the 23:00 UTC reopen (OANDA NAS100USD first print ~27656 vs NQ 27880.5); Nasdaq values +-20. TV connector at daily limit.",
+ "source": "FINAL 23:15 UTC 22 Dec by the Wed day thread. Gold from the Mac OANDA XAUUSD scan (Tue O 3621.84 H 3630.00 L 3567.93 C 3599.78; Wed open 3603.78 at the 23:05 UTC reopen). Nasdaq corrected 00:05 UTC 23 Dec from OANDA:NAS100USD 1D via TV connector (Tue O 27911.4 H 28014.5 L 27316.4 C 27622.0; Wed open 27669.0). Earlier NQ-224.5 estimate (H 28053.5 L 27353.3 C 27657.8) replaced.",
  "gold": {
   "yday_high": 3630.0,
   "yday_low": 3567.93,
@@ -18,15 +18,15 @@
   "weekly_open": 3662.58
  },
  "nas": {
-  "yday_high": 28053.5,
-  "yday_low": 27353.3,
-  "yday_close": 27657.8,
+  "yday_high": 28014.5,
+  "yday_low": 27316.4,
+  "yday_close": 27622.0,
   "prev_low": 27707.6,
   "monthly_open": 27023.1,
   "week_high_last": 27878.4,
   "week_low_last": 25533.6,
   "week_mid_last": 26706.0,
-  "daily_open": 27656.0,
+  "daily_open": 27669.0,
   "weekly_open": 27833.1,
   "typical_day": 488,
   "typical_day_n": 270,
