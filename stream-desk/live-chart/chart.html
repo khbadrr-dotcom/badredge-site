@@ -510,9 +510,12 @@ var LEVEL_DEFS = [   // order matters for merged labels ("Daily + weekly open")
   { k: 'prev_low',       label: 'Previous day low', style: 'dashed' },
   { k: 'monthly_open',   label: 'Monthly open', color: TEAL },
   { k: 'daily_open',     label: 'Daily open' },
-  { k: 'weekly_open',    label: 'Weekly open' }
+  { k: 'weekly_open',    label: 'Weekly open' },
+  { k: 'yday_vah',       label: 'Yesterday value high', style: 'dashed' },
+  { k: 'yday_val',       label: 'Yesterday value low',  style: 'dashed' },
+  { k: 'yday_poc',       label: 'Yesterday POC', color: TEAL, style: 'dotted' }
 ];
-var MERGE_ORDER = ['yday_high', 'yday_low', 'daily_open', 'weekly_open', 'monthly_open', 'week_high_last', 'week_low_last', 'week_mid_last', 'prev_low'];
+var MERGE_ORDER = ['yday_high', 'yday_low', 'daily_open', 'weekly_open', 'monthly_open', 'week_high_last', 'week_low_last', 'week_mid_last', 'prev_low', 'yday_poc', 'yday_vah', 'yday_val'];
 var levelItems = [], priceLines = [], calSource = null, levelsSig = '';
 
 function joinLabels(a, b) {
