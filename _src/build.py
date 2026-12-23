@@ -31,7 +31,7 @@ SHOW_PAYOUT_FIGURE = False
 PAYOUT_FIGURE = "$300,000+"
 PAYOUT_PROOF_URL = ""  # link to the payout records page or PDF, once it exists
 
-NAV = [("/tools/indicators/", "Indicators"), ("/research/backtested/", "Backtests"), ("/tools/", "Prop tools"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Opening soon</small>')]
+NAV = [("/tools/indicators/", "Indicators"), ("/research/backtested/", "Backtests"), ("/tools/", "Prop tools"), ("/pine/", '<svg class="nav-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Pine Scripts<small class="nav-soon">Invite-only</small>')]
 
 TV_PROFILE = "https://www.tradingview.com/u/kh_badrr/"
 BUILD_DATE = datetime.date.today().strftime("%-d %b %Y")
@@ -57,6 +57,7 @@ INDICATORS = [
     ("orb-ib-desk", "ORB &amp; IB Desk", "The New York opening range and first hour on one chart, with how often price took the other side later that session.", "JhLAZFM6"),
     ("order-flow-footprint", "Order Flow Footprint", "Volume at each price inside the bar, stacked imbalance zones, and how often price closed back out of a zone after its first retest.", "COwhrfyG"),
     ("htf-candle-map", "HTF Candle Map", "Each trading day drawn as one large candle behind the chart, with how often the side of the open at the halfway point matched the close.", "BIC3aKwf"),
+    ("command-center", "Command Center", "Thirty readings from trend, sessions, levels, flow and momentum in one panel, and whether the groups line up on the symbol you are viewing.", "xX5MfLga"),
     ("trend-regime-desk", "Trend Regime Desk", "A trend score from 0 to 10 built from an adaptive line and the higher-timeframe slope, with how long strong readings usually lasted.", "SK7UGpbT"),
     ("flip-scorecard", "Flip Scorecard", "An ATR trailing line that flips with the trend, and a scoreboard of how often each flip reached 2R before the line on your chart.", "UlSIlvaG"),
     ("range-projection-cone", "Range Projection Cone", "How far the day usually stretches from its open by time of day, drawn as 50% and 80% bands from the last 60 days.", "roJPJwBi"),
@@ -93,13 +94,16 @@ INDICATORS = [
     ("volume-delta-candles", "Volume Delta Candles", "Estimated buying against selling volume inside each bar, built from lower-timeframe data.", ""),
 ]
 
-# Published as invite-only on TradingView (no charge, source closed). Tagged on the card.
-INVITE_ONLY = {"gold-hours", "value-area-desk", "orb-ib-desk", "order-flow-footprint", "htf-candle-map", "trend-regime-desk"}
-# Khaled 19 Dec: invite-only scripts stay off the site until TradingView approves the Paid Space.
-# Set to True once the Space is approved; the invite-only cards then show with their tag.
-SPACE_APPROVED = False
-IN_SPACE = {"gold-hours", "value-area-desk", "orb-ib-desk", "htf-candle-map", "trend-regime-desk"}  # Footprint is not in the Space
-SITE_INDICATORS = [i for i in INDICATORS if i[0] not in INVITE_ONLY or (SPACE_APPROVED and i[0] in IN_SPACE)]
+# Published as invite-only on TradingView (source closed). Tagged on the card.
+INVITE_ONLY = {"gold-hours", "value-area-desk", "orb-ib-desk", "order-flow-footprint", "htf-candle-map", "trend-regime-desk", "command-center"}
+# Khaled 23 Dec: show the invite-only tools on the Indicators and Pine Scripts tabs (replaces the 19 Dec
+# "wait for the Paid Space" rule; the Space was declined 22 Dec). Access is by request to a TradingView username.
+# Order Flow Footprint is moving to free, so its old invite-only page stays off the site.
+ON_SITE_INVITE = ["gold-hours", "value-area-desk", "orb-ib-desk", "trend-regime-desk", "htf-candle-map", "command-center"]
+SITE_INDICATORS = [i for i in INDICATORS if i[0] not in INVITE_ONLY or i[0] in ON_SITE_INVITE]
+FREE_INDICATORS = [i for i in SITE_INDICATORS if i[0] not in INVITE_ONLY]
+INVITE_INDICATORS = sorted((i for i in SITE_INDICATORS if i[0] in INVITE_ONLY), key=lambda i: ON_SITE_INVITE.index(i[0]))
+ACCESS_MAIL = "mailto:hello@badredge.com?subject=Invite-only%20access&amp;body=TradingView%20username%3A%20%0ATool%3A%20"
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
@@ -109,7 +113,7 @@ IND_FAMILIES = [
     ("Zones", ["smart-money-concepts-signals", "fvg-inversion-zones", "order-blocks", "breaker-blocks", "wick-rejection-zones", "supply-demand-zones"]),
     ("Levels and Channels", ["key-level-break-retest", "pivots-swing-zones", "auto-trendlines", "support-resistance-flip", "regression-channel", "auto-fibonacci-levels"]),
     ("Fair Value and Bands", ["noise-area-bands", "session-vwap-bands", "anchored-vwap-set", "kernel-envelope", "stretch-from-vwap", "range-projection-cone"]),
-    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime", "trend-regime-desk", "flip-scorecard", "hull-trend-enhanced", "gaussian-candles"]),
+    ("Momentum and Volatility", ["smt-divergence", "trend-desk", "squeeze-and-release", "rsi-divergence-map", "daily-range-meter", "volatility-regime", "trend-regime-desk", "flip-scorecard", "hull-trend-enhanced", "gaussian-candles", "command-center"]),
     ("Time and Volume", ["session-volume-profile", "value-area-desk", "first-half-hour-bias", "volume-shock", "gold-hours", "session-map", "opening-gap-levels", "relative-volume-by-time", "volume-delta-candles", "order-flow-footprint"]),
 ]
 IND_FAMILY = {slug: fam for fam, slugs in IND_FAMILIES for slug in slugs}
@@ -165,7 +169,7 @@ def og_cards():
         "/research/method/": ("Two tracks,", "one gate.", "Research method", edu),
         "/research/backtested/": ("Strategy", "Lab.", "Exploratory · in forward testing", edu),
         "/research/under-observation/": ("Noise-area momentum", "on MNQ", "In forward testing", edu),
-        "/pine/": ("Private", "Pine Scripts", "Opening soon", "LAUNCH LIST OPEN"),
+        "/pine/": ("Invite-only", "Pine Scripts", "Access on request", "TRADINGVIEW"),
         "/about/": ("Who is behind", "Badr Edge", "The desk behind the tools", free),
         "/about/videos/": ("How these videos", "are made", "One question, one count", edu),
     }
@@ -269,7 +273,7 @@ def footer():
         <li><a href="/tools/indicators/">Free indicators</a></li>
         <li><a href="/tools/clock/">Session clock</a></li>
         <li><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView profile</a></li>
-        <li><a href="/pine/">Pine Scripts <span class="ft-soon">Opening soon</span></a></li>
+        <li><a href="/pine/">Pine Scripts <span class="ft-soon">Invite-only</span></a></li>
       </ul></details>
       <details class="ft-col" open><summary><a href="/research/backtested/">Backtests</a></summary><ul>
         <li><a href="/research/backtested/">Results after costs</a></li>
@@ -946,7 +950,7 @@ def home():
 
 # Family filter for the indicator gallery. Without JavaScript every card simply stays visible.
 IND_FILTER_JS = '''<script>(function(){var bar=document.querySelector('.ind-filter');if(!bar)return;
-var cards=document.querySelectorAll('.ind-card'),empty=document.querySelector('.ind-empty');
+var cards=document.querySelectorAll('#free-grid .ind-card'),empty=document.querySelector('.ind-empty');
 function show(f){var n=0;cards.forEach(function(c){var on=f==='all'||c.getAttribute('data-fam')===f;c.hidden=!on;if(on)n++});
 bar.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-fam')===f?'true':'false')});if(empty)empty.hidden=n>0}
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-fam'))})})();</script>'''
@@ -956,11 +960,10 @@ def fam_id(fam):
     return fam.lower().replace(" ", "-")
 
 
-def indicators():
-    live = sum(1 for i in SITE_INDICATORS if i[3])
+def ind_cards(items):
     have_img = {f[:-5] for f in os.listdir(os.path.join(ROOT, "assets", "ind")) if f.endswith(".webp")}
     cards = []
-    for slug, name, line, tv in SITE_INDICATORS:
+    for slug, name, line, tv in items:
         if not tv:
             continue  # unpublished tools stay off the gallery until they are live (Khaled, 22 Dec)
         fam = IND_FAMILY[slug]
@@ -968,28 +971,56 @@ def indicators():
             shot = f'<span class="ind-shot"><img src="/assets/ind/{slug}.webp" alt="{name} on a futures chart" width="960" height="492" loading="lazy" decoding="async"></span>'
         else:
             shot = f'<span class="ind-shot ph" aria-hidden="true"><b>{fam}</b></span>'
-        if tv:
-            cards.append(f"""<a class="ind-card" data-fam="{fam_id(fam)}" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
-        {shot}
-        <div class="ind-body"><span class="ind-tag live"><i aria-hidden="true">&#10003;</i>{"Invite-only" if slug in INVITE_ONLY else "Published"}</span><h3>{name}</h3><p>{line}</p><span class="go">Open on TradingView &#8599;</span></div></a>""")
+        if slug in INVITE_ONLY:
+            tag = f'<span class="ind-tag invite">{LOCK_SVG}Invite-only</span>'
+            go = "View on TradingView &#8599;"
         else:
-            cards.append(f"""<div class="ind-card soon" data-fam="{fam_id(fam)}">
+            tag = '<span class="ind-tag live"><i aria-hidden="true">&#10003;</i>Published</span>'
+            go = "Open on TradingView &#8599;"
+        cards.append(f"""<a class="ind-card" data-fam="{fam_id(fam)}" href="https://www.tradingview.com/script/{tv}/" target="_blank" rel="noopener">
         {shot}
-        <div class="ind-body"><span class="ind-tag">Publishing soon</span><h3>{name}</h3><p>{line}</p></div></div>""")
+        <div class="ind-body">{tag}<h3>{name}</h3><p>{line}</p><span class="go">{go}</span></div></a>""")
+    return "".join(cards)
+
+
+LOCK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>'
+
+
+def invite_band(head=True):
+    """Invite-only tools: the same cards as the free gallery, with a request-access action."""
+    top = f"""<div class="inv-head">
+    <div><span class="eyebrow">Invite-only</span>
+    <h2>Desk tools, <span class="gold">by invitation.</span></h2>
+    <p>Closed-source tools on TradingView. Each one shows its measured rates on your chart. Access is added to your TradingView username on request.</p></div>
+    <div class="inv-act"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
+  </div>""" if head else ""
+    return f"""<section class="inv" id="invite-only"><div class="wrap">
+  {top}
+  <div class="ind-grid inv-grid">
+    {ind_cards(INVITE_INDICATORS)}
+  </div>
+</div></section>"""
+
+
+def indicators():
+    live = sum(1 for i in FREE_INDICATORS if i[3])
+    inv = sum(1 for i in INVITE_INDICATORS if i[3])
     chips = ['<button type="button" data-fam="all" aria-pressed="true">All</button>'] + [
         f'<button type="button" data-fam="{fam_id(fam)}" aria-pressed="false">{fam}</button>' for fam, _ in IND_FAMILIES
-        if any(IND_FAMILY[i[0]] == fam and i[3] for i in SITE_INDICATORS)]
+        if any(IND_FAMILY[i[0]] == fam and i[3] for i in FREE_INDICATORS)]
     body = f"""
 <section class="page-head"><div class="wrap">
-  <span class="eyebrow">Free on TradingView</span>
+  <span class="eyebrow">On TradingView</span>
   <h1><span class="gold">Indicators.</span></h1>
-  <p class="lede">Pine Script v6 indicators built from the research families, most of them open source. {live} are live now.</p>
-  <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
+  <p class="lede">Pine Script v6 indicators built from the research families. {live} are free and open source, {inv} are invite-only.</p>
+  <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a><a class="hero-link" href="#invite-only">Invite-only tools <i>&rarr;</i></a></div>
 </div></section>
+{invite_band()}
 <section><div class="wrap">
+  <div class="inv-head free-head"><div><span class="eyebrow">Free</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
   <div class="ind-filter" role="group" aria-label="Filter indicators by family">{"".join(chips)}</div>
-  <div class="ind-grid">
-    {"".join(cards)}
+  <div class="ind-grid" id="free-grid">
+    {ind_cards(FREE_INDICATORS)}
   </div>
   <p class="ind-empty note" hidden>No indicators in this family yet.</p>
   {IND_FILTER_JS}
@@ -997,7 +1028,7 @@ def indicators():
 </div></section>
 {launch_list()}
 """
-    return page("/tools/indicators/", "Free TradingView indicators", "Free, open-source Pine Script v6 indicators for futures traders on TradingView: opening ranges, Initial Balance, key levels and more.", "/tools/indicators/", body)
+    return page("/tools/indicators/", "TradingView indicators", "Pine Script v6 indicators for futures traders on TradingView: free open-source tools for opening ranges, Initial Balance and key levels, and invite-only desk tools.", "/tools/indicators/", body)
 
 
 def tools_index():
@@ -1286,28 +1317,26 @@ ARTICLE_IB = """
 
 def pine():
     body = f"""
-<section class="page-head pine-soon"><div class="wrap">
-  <span class="eyebrow">Opening soon</span>
-  <h1>Private <span class="gold">Pine Scripts.</span></h1>
-  <p class="lede">Invite-only TradingView strategies in Pine Script v6. Join the launch list to hear first when it opens.</p>
+<section class="page-head"><div class="wrap">
+  <span class="eyebrow">Invite-only</span>
+  <h1>Pine <span class="gold">Scripts.</span></h1>
+  <p class="lede">Closed-source Pine Script v6 tools on TradingView, built from the same research as the free indicators. Access is added to your TradingView username on request.</p>
   <div class="hero-actions">
-    <a class="btn primary" href="mailto:hello@badredge.com?subject=Private%20Pine%20Scripts%20waitlist&amp;body=Please%20add%20me%20to%20the%20waitlist.">Join the launch list</a>
+    <a class="btn primary" href="{ACCESS_MAIL}">Request access</a>
     <a class="hero-link" href="/tools/indicators/">Free indicators <i>&rarr;</i></a>
   </div>
-  <p class="note">Opens an email to hello@badredge.com. No signals, no promised results. Not financial advice.</p>
+  <p class="note">Opens an email to hello@badredge.com. Send your TradingView username and the tool you want.</p>
 </div></section>
+{invite_band(head=False)}
 <section><div class="wrap">
-  <div class="pine-grid">
-    <div class="pine-preview reveal" aria-hidden="true">{door_art('pine')}<span class="pine-lock"><svg viewBox="0 0 16 16"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>Invite-only &middot; opening soon</span></div>
-    <ul class="pine-points">
-      <li class="reveal"><b>Invite-only on TradingView</b><span>Access is granted to your TradingView username. Nothing to install.</span></li>
-      <li class="reveal"><b>From the backtests</b><span>Built from the families on the <a href="/research/backtested/">Backtests</a> page, with results shown after costs and labelled in-sample.</span></li>
-      <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls to follow and no promised results. Every strategy requires forward testing.</span></li>
-    </ul>
-  </div>
+  <ul class="pine-points inv-points">
+    <li class="reveal"><b>Invite-only on TradingView</b><span>Access is added to your TradingView username. The tool then shows under Indicators, Invite-only scripts. Nothing to install.</span></li>
+    <li class="reveal"><b>Measured on your chart</b><span>Each tool counts what happened on the symbol and timeframe you are viewing.</span></li>
+    <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls, no alerts to follow and no promised results. Not financial advice.</span></li>
+  </ul>
 </div></section>
 """
-    return page("/pine/", "Private Pine Scripts", "Private, invite-only Pine Script v6 strategies for TradingView. Opening soon: join the launch list.", "/pine/", body)
+    return page("/pine/", "Invite-only Pine Scripts", "Invite-only Pine Script v6 tools for TradingView: Gold Hours, Value Area Desk, ORB and IB Desk and more. Access on request.", "/pine/", body)
 
 
 def about():
@@ -1450,7 +1479,7 @@ def faq():
         ("What is Badr Edge?", "The public side of a working futures trader's desk: the tools, guides and testing habits used to plan and review trading, shared for free. It isn't a signal service, a course or a fund."),
         ("Is it free?", "Yes. The tools and guides need no account, no paywall and no trial."),
         ("Is my data uploaded anywhere?", "No. The tools run in your browser. Files you load are read on your device, and settings are saved only in your own browser's storage. Details are in the <a href=\"/legal/privacy/\">privacy note</a>."),
-        ("Do you sell signals or courses?", "No. There are no signals, alerts or courses here. Private Pine Scripts are <a href=\"/pine/\">opening soon</a>."),
+        ("Do you sell signals or courses?", "No. There are no signals, alerts or courses here. Our <a href=\"/pine/\">invite-only tools</a> are measurement tools, not trade calls."),
         ("Is any of this financial advice?", "No. Everything here is educational. Simulations are hypothetical and rely on the inputs you give them. Your trading decisions are your own. See the <a href=\"/legal/disclaimer/\">disclaimer</a>."),
     ]
     items = "\n".join(f"<h2>{q}</h2>\n<p>{a}</p>" for q, a in qa)

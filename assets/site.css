@@ -1548,6 +1548,19 @@ a.ind-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--acce
 .ind-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding: 6px 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line-2); }
 .ind-tag.live i { font-style: normal; }
 .ind-tag.live { color: var(--live); box-shadow: 0 0 0 1px color-mix(in srgb, var(--live) 35%, transparent); background: color-mix(in srgb, var(--live) 8%, transparent); }
+.ind-tag.invite { color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-line); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.ind-tag.invite svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.inv { padding-top: 8px; padding-bottom: 24px; }
+.inv + section { padding-top: 48px; }
+.inv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.inv-head h2 { margin: 10px 0 8px; }
+.inv-head p { margin: 0; max-width: 640px; color: var(--muted); }
+.inv-act { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+.inv-act small { color: var(--dim); font-size: 12px; }
+.free-head { margin-top: 8px; }
+.inv-grid .ind-card { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent); }
+.inv-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .inv-head { flex-direction: column; align-items: flex-start; } .inv-act { align-items: flex-start; } .inv-points { grid-template-columns: minmax(0, 1fr); } }
 .pine-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 @media (max-width: 860px) { .pine-grid { grid-template-columns: minmax(0, 1fr); } }
 .pine-preview { position: relative; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--panel); padding: 22px; overflow: hidden; }
