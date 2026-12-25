@@ -5,6 +5,7 @@
 /research/graveyard/* /research/backtested/:splat 301
 /research/lessons /research/ 301
 /research/lessons/ /research/ 301
+/research/profitable-backtests/paper.pdf /research/profitable-backtests/files/do-profitable-backtests-survive.pdf 302
 /research/backtested/asian-range-breakout/ /research/families/asian-range-breakout/ 301
 /research/backtested/smt-divergence/ /research/families/smt-divergence/ 301
 /research/backtested/ifvg-breaker/ /research/families/ifvg-breaker/ 301

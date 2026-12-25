@@ -20,6 +20,7 @@ TOOL_SEO = {
                "Free futures position size calculator for prop accounts. Shows how many micro or mini contracts a trailing max loss allows on gold and Nasdaq. Education only."),
 }
 
+EXTRA = {}   # path -> list of schema.org nodes that replace the default WebPage node (filled by studies.py)
 SECTIONS = {"tools": "Tools", "guides": "Guides", "research": "Research", "about": "About", "pine": "Pine Scripts"}   # only sections that have an index page
 
 
@@ -50,6 +51,6 @@ def jsonld(path, title, desc, image):
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": ORG}
         else:
             main = {"@type": "WebPage", "name": title, "description": desc, "url": url, "isPartOf": {"@type": "WebSite", "name": "Badr Edge", "url": SITE + "/"}}
-        graph = [main, crumbs(path, title)]
+        graph = EXTRA.get(path, [main]) + [crumbs(path, title)]
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     return '<script type="application/ld+json">' + data.replace("</", "<\\/") + "</script>"
