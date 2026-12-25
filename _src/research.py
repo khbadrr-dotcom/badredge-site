@@ -57,6 +57,7 @@ PICKS = [
     ("MES ORB Overnight Bias", "Micro S&amp;P 500", "15m", "orb-overnight-bias", 94, 55.3, 1.41, 1697, 603, 0, 0.0, 0.0),
     ("MNQ Kernel Band Momentum", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MYM Session Opening Range", "Micro Dow", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("M2K Session Opening Range", "Micro Russell 2000", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ Opening Drive", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ Last Hour Momentum", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ London to New York Handoff", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
