@@ -2004,3 +2004,6 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 @media (max-width: 760px) { .st-feat { grid-template-columns: 1fr; padding: 24px 22px 0; gap: 0; } .st-fi { order: 2; height: 120px; width: 190px; } }
 .st-feat, .st-feat:hover { text-decoration: none; color: inherit; margin-bottom: 28px; }
 .st-feat span { text-decoration: none; }
+.paper-note { margin: 6px 0 0; color: var(--dim); font: 400 11px/1.4 var(--mono); letter-spacing: .02em; }
+.paper-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pick-card .paper-note { margin: 2px 0 8px; font-size: 10.5px; }

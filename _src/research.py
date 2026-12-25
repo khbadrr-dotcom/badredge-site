@@ -395,7 +395,7 @@ FAMILIES = [
         lesson="A target a fraction of the stop gives a win rate above 90% by construction, and the year still depends on a few weeks. Silver made three quarters of its year from January to March while the metal ran. Read the size of the average loss and the months the profit came from before the win rate.",
     ),
     dict(
-        slug="study-candidates", name="Candidates from the 325-variant study", status="exploratory", group="Portfolio",
+        slug="study-candidates", name="Candidates from the 325-variant study", status="exploratory", group="Portfolio", paper=True,
         markets="MNQ, MES, MYM, M2K, PL", scope="Two-year development window, then unseen weeks from 22 Oct 2026 · rules and settings unchanged",
         idea="Strategies the study <a href=\"/research/profitable-backtests/\">Do Profitable Backtests Survive?</a> named as candidates for prospective validation and that were not on this page yet. Each one made money over the two-year window and on the three years before it. The study explains how they were chosen; exact rules and settings are not published.",
         tested=["325 variants of 67 strategies across ten markets, one contract, after fees and slippage.",
@@ -676,6 +676,9 @@ ALSO_TESTED = [
 ]
 
 
+PAPER_SLUGS = {f["slug"] for f in FAMILIES if f.get("paper")}
+
+
 LOSS = re.compile(r"&minus;|\blost\b|\blose\b|\bloses\b|\bloss|negative|fail|loser|losing|no better|zero-edge", re.I)
 PICK_SLUGS = {p[3] for p in PICKS}
 
@@ -782,6 +785,10 @@ def picks_overview():
 """
 
 
+PAPER_NOTE = ('<p class="paper-note">Included in the public research paper '
+              '<a href="/research/profitable-backtests/">Do Profitable Backtests Survive?</a></p>')
+
+
 def pick_cards(slug):
     cards = []
     for p in PICKS:
@@ -789,6 +796,7 @@ def pick_cards(slug):
             continue
         cards.append(f"""<div class="pick-card">
   <div class="pc-head"><b>{p[0]}</b><span>{p[1]} · {p[2]} chart</span></div>
+  {PAPER_NOTE if p[3] in PAPER_SLUGS else ""}
   {split_bar(p[5])}
   <dl class="pc-k">
     <div><dt>Profit factor</dt><dd>{p[6]:.2f}</dd></div>
@@ -839,6 +847,7 @@ def family_page(page, f, prev_f, next_f):
   <h1>{f['name']}</h1>
   <p class="lede">{f['idea']}</p>
   <p class="meta">Markets: {f['markets']}<br>Scope: {f['scope']}</p>
+  {PAPER_NOTE if f.get('paper') else ""}
 </div></header>
 <article class="prose rs">
   <h2>Where it stands</h2>
@@ -866,6 +875,7 @@ def result_page(page, f):
   <a class="eyebrow" href="/research/backtested/" style="text-decoration:none">&larr; Backtests</a>
   <h1>{f['name']}</h1>
   <p class="meta">Markets: {f['markets']} · <a href="{family_url(f['slug'])}">How it works</a></p>
+  {PAPER_NOTE if f.get('paper') else ""}
 </div></header>
 <article class="prose rs">
   {f"<h2>Last year's results</h2>{pick_cards(f['slug'])}{results}<p class='note'>{COST_NOTE}</p>" if results else ""}
