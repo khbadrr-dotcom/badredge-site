@@ -1,0 +1,62 @@
+column,unit_or_type,description
+variant_id,text,"Permanent identifier, BE-001 to BE-325. Never reused. BE-001 to BE-175 are the first group and BE-176 to BE-325 the second. The order never depends on the result."
+test_group,integer,"1: the first 175 variants. 2: the 150 variants added on 25 December 2026, with one fixed setting each (Section 2.4)."
+strategy,text,Public strategy name. Entry rules and parameters are not disclosed.
+family,text,One of six strategy families.
+market,text,Futures market.
+symbol,text,CME Group product symbol of the contract used for sizing and costs.
+bar_minutes,integer,Bar size in minutes.
+version,text,original or optimized.
+paired_variant_id,text,The other member of the original/optimized pair. NA when the strategy has no optimized version.
+prior_exposure,text,"Whether the author had seen part of the evaluation period before: none recorded, published by the author, examined by the author, or related rule examined. The primary analysis uses originals with none recorded."
+dev_trades,integer,"Closed trades in the development period, 22 October 2024 to 21 October 2026."
+dev_win_rate_pct,percent (0-100),Share of development trades with a net profit.
+dev_profit_factor,ratio,"Gross profit divided by gross loss after costs, development."
+dev_net_usd,US dollars,"Net result of one contract after fees and slippage, development."
+dev_year1_net_usd,US dollars,"Net result from 22 October 2024 to 21 October 2025, from the first run."
+dev_year2_net_usd,US dollars,Net result from 22 October 2025 to 21 October 2026.
+dev_max_drawdown_usd,"US dollars, positive","Largest fall from a peak in closed-trade profit, development."
+earlier_2021_22_net_usd,US dollars,"Net result from 22 October 2021 to 21 October 2022, same rules and costs, from the five-year run."
+earlier_2022_23_net_usd,US dollars,"Net result from 22 October 2022 to 21 October 2023, same rules and costs, from the five-year run."
+earlier_2023_24_net_usd,US dollars,"Net result from 22 October 2023 to 21 October 2024, same rules and costs, from the five-year run."
+earlier_2021_22_trades,integer,Closed trades from 22 October 2021 to 21 October 2022.
+earlier_2022_23_trades,integer,Closed trades from 22 October 2022 to 21 October 2023.
+earlier_2023_24_trades,integer,Closed trades from 22 October 2023 to 21 October 2024.
+earlier_net_usd,US dollars,"Net result over the three earlier years, 22 October 2021 to 21 October 2024."
+earlier_net_higher_costs_usd,US dollars,"The same with double slippage and fees up 50%, estimated from the finished trades."
+earlier_years_check,pass/fail/too few trades,"Pass: above zero after costs, at least two of three years above zero, above zero at higher costs, and at least 100 trades with 20 or more in each year (Section 3.5)."
+earlier_years_seen,yes/no,"Yes when the rules, or closely related ones, were developed, tested or chosen with the earlier years in view, so the check is not a clean test. Yes for the whole second group."
+five_year_max_drawdown_usd,"US dollars, positive","Largest fall from a peak in closed-trade profit, 22 October 2021 to 21 October 2026, from the five-year run. In 14 variants that run differs from the first run (Appendix E of the paper)."
+eval_start,date,Stated first day of the evaluation period: 2026-10-22 or 2026-11-09. It ends on 2026-12-23.
+eval_trades,integer,"Closed trades in the evaluation period, as reported in the paper."
+eval_win_rate_pct,percent (0-100),Share of evaluation trades with a net profit.
+eval_profit_factor,ratio,"Gross profit divided by gross loss, evaluation. NA when there was no losing trade."
+eval_net_usd,US dollars,"Net result of one contract after fees and slippage, evaluation."
+eval_max_drawdown_usd,"US dollars, positive","Largest fall from a peak in closed-trade profit, evaluation. 0 is a real zero: no closed loss."
+eval_trades_before_start,integer,"Trades dated 22 to 30 October 2026, before the stated start of 9 November. They were removed and are not in any other evaluation column (Section 2.2 and Appendix E). 0 for variants with none."
+eval_net_before_start_usd,US dollars,"Net result of those removed trades, kept here so that the correction can be checked."
+profitable_dev,yes/no,Net result above zero in development.
+profitable_eval,yes/no,Net result above zero in evaluation.
+profitable_both,yes/no,Above zero in both periods.
+shortlisted,yes/no,One of the 54 that went through the stress tests.
+outcome,text,Where the variant left the process.
+outcome_detail,text,Which part of the shortlist rule was missed. NA when not relevant.
+cost_test,pass/fail/NA,Profitable in development with double slippage and fees up 50%.
+net_double_slippage_usd,US dollars,Development net with double slippage and fees up 50%.
+net_triple_slippage_usd,US dollars,Development net with triple slippage and fees up 50%.
+random_entry_test,pass/fail/NA,"Beats at least 95% of 2,000 random-entry simulations."
+random_entry_beaten_pct,percent (0-100),Share of random-entry simulations beaten.
+neighbour_test,pass/fail/not applicable/NA,At least 60% of nearby parameter sets profitable. Not applicable when the rules have no parameters to vary.
+neighbours_tested,integer,Nearby parameter sets tested.
+neighbours_profitable,integer,How many of them were profitable.
+monte_carlo_test,pass/inconclusive/fail/NA,"Pass: 80% of 5,000 resamples end in profit and 60% gain $3,000 before losing $2,000. Inconclusive: only the first condition is met."
+mc_end_profit_pct,percent (0-100),Resamples that end in profit.
+mc_target_first_pct,percent (0-100),"Resamples that gain $3,000 before losing $2,000."
+mc_loss_first_pct,percent (0-100),"Resamples that lose $2,000 first."
+mc_neither_pct,percent (0-100),Resamples that reach neither level.
+mc_drawdown_95_usd,"US dollars, positive",Drawdown exceeded in 5% of resamples.
+correlation_test,pass/fail/NA,Highest daily correlation with another shortlisted variant below 0.5.
+max_correlation,ratio,"That highest correlation, days without a trade counted as zero."
+forward_group,text,"Conclusion of the author on 25 December 2026. qualified: a candidate for prospective validation, which made money over the two years and passed the check on the three earlier years (23). comparison: does not qualify, runs beside them for comparison (14). NA: does not qualify and is not in the forward test (288)."
+profitable_earlier_years,yes/no,Net result above zero over the three earlier years.
+research_version,text,Version of the dataset.

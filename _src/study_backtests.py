@@ -1,0 +1,70 @@
+"""Content of /research/profitable-backtests/. The layout is in studies.py; copy this file to start the next study."""
+STUDY = {
+    "id": "profitable-backtests", "path": "/research/profitable-backtests/", "version": "1.0", "date": "2026-12-25", "date_h": "25 December 2026", "read": "40 min paper, 2-page summary",
+    "title": "Do Profitable Backtests Survive?", "short": "Do Profitable Backtests Survive?",
+    "subtitle": "Evidence from 325 Futures Strategy Variants Across Ten Markets",
+    "seo_title": "Do Profitable Backtests Survive? 325 variants tested",
+    "desc": "73.5% of profitable backtests lost money on the three years before. 325 futures strategy variants in 10 markets, after costs, with the full dataset.",
+    "lede": "We tested 325 futures strategy variants across 10 markets and searched about 7.9 million settings. Then we ran every variant, unchanged, on the weeks after and the three years before. Of the 147 with a profitable backtest, 108 (73.5%) lost money on those earlier years.",
+    "for": "Written mainly for day traders who judge strategies by short backtests.",
+    "keywords": ["futures trading", "day trading", "backtest overfitting", "data snooping", "multiple testing", "out-of-sample performance", "parameter optimization", "selection bias", "robustness testing"],
+    "jel": "C12, C15, C52, G11, G13, G17",
+    "abstract": "Day traders often choose a strategy because its backtest made money. This paper asks whether that record says anything about other periods. We tested 325 intraday strategy variants from 67 strategies in ten futures markets, with full costs, on two years of data. Each variant was then run on the following six to nine weeks and, unchanged, on the three years before. A separate walk-forward test re-tuned 283 strategy and market pairs year by year. The searches covered about 7.9 million parameter settings. Of the 147 variants that were profitable during the two-year development period, 108 (73.5%) lost money when applied unchanged to the preceding three years. Among 257 originals with no recorded prior exposure, 41 of 81 with a profitable two-year record made money again, against 75 of 176 of the others. The difference is not statistically significant. Optimization raised later net profit in 18 of 34 pairs and lowered it in 16. Twenty-three of the 147 passed all four historical checks set in advance. For 19 of the 23, the earlier years had been in view when the rules were developed or chosen, and 13 of the 23 never went through the stress tests. The evidence is preliminary. The 23 are candidates for prospective validation on new data, and the list will be updated after six months.",
+    "files": {
+        "paper": "do-profitable-backtests-survive.pdf", "summary": "executive-summary.pdf", "method": "methodology-supplement.pdf",
+        "csv": "badr-edge-325-variants.csv", "xlsx": "badr-edge-325-variants.xlsx", "dict": "data-dictionary.csv"},
+    "numbers": [
+        ("325", "strategy variants", "From 67 strategies in six families. 291 originals and 34 optimized."),
+        ("10", "futures markets", "Index, metal, oil and currency futures, traded one contract at a time."),
+        ("7.9M", "settings searched", "1.4 million in the two-year tuning and 6.5 million in a year-by-year walk-forward test."),
+        ("54", "shortlisted", "Profitable in both periods and past the minimum rule. Only these went through the stress tests."),
+        ("13", "passed every stress test", "That is 24.1% of the 54 and 4.0% of all 325."),
+        ("23", "candidates for prospective validation", "Of 147 with a profitable two-year record. 13 of the 23 never went through the stress tests."),
+    ],
+    # step, title, what was done, data used, result
+    "steps": [
+        ("Choose strategy and entry model", "67 strategies on ten markets. The rules are written down before the run.", "No data yet", "325 variants"),
+        ("Backtest on two years", "One contract, with fees and slippage charged on every trade.", "Oct 2024 to Oct 2026", "147 of 325 made money"),
+        ("Tune the settings", "About 1.4 million combinations, searched on the same two years.", "Oct 2024 to Oct 2026", "34 tuned variants"),
+        ("Run on the unseen weeks after", "Same rules on the six to nine weeks that followed. 54 variants make the shortlist.", "To 23 Dec 2026", "85 of 147 made money again"),
+        ("Stress test the shortlist", "5,000 Monte Carlo runs, 2,000 random entries, higher costs, nearby settings and overlap with the others.", "Oct 2024 to Oct 2026", "13 of 54 passed every test"),
+        ("Walk forward, then repeat", "Tune on three years, trade the next one unseen. Tune again on four years, trade the next one unseen. Then trade the unseen weeks after.", "Oct 2021 to Dec 2026", "109, 111 and 124 of 283 made money"),
+        ("Go back three years", "Same rules, nothing changed. Four checks set in advance.", "Oct 2021 to Oct 2024", "23 of 147 passed all four"),
+        ("Forward test on new data", "Starts 24 and 28 December 2026. Results after six and twelve months.", "New data", "23 qualify"),
+    ],
+    # stage: count, rule-based, kernel, title, tested, needed, went on, excluded, information available
+    "funnel": [
+        (325, 314, 11, "Tested", "291 original variants and 34 optimized versions.", "A complete set of rules that could be replayed at full costs.", "147 made money over the two years.", "178 lost money over the two years after fees and slippage.", "Two years of data, October 2024 to October 2026. The evaluation weeks had not been used yet, except for 34 originals with earlier exposure."),
+        (147, 136, 11, "Profitable over two years", "The 147 variants with a profit after costs.", "A net result above zero over the two years.", "85 also made money in the evaluation weeks.", "62 made money for two years and then lost in the next six to nine weeks.", "Two years of data only. From the next step on, evaluation results are used."),
+        (85, 74, 11, "Profitable in both periods", "The 85 variants with two profitable periods.", "A net result above zero in the evaluation weeks as well.", "54 were shortlisted.", "25 missed the minimum rule: 10 trades, a profit factor of 1.2 and $100 of profit. Six more met it, but their paired version scored higher.", "Evaluation results. The weeks no longer count as an independent test."),
+        (54, 43, 11, "Shortlisted", "43 variants chosen by the rule and 11 kernel band variants added by the author outside the rule.", "The minimum rule. The 11 kernel bands were added as they were.", "13 passed every stress test that applied to them.", "41 failed at least one test or had an inconclusive one.", "The same two years again, reused for the stress tests."),
+        (13, 9, 4, "Passed every applicable test", "Higher costs, random entry, nearby parameters, Monte Carlo and correlation.", "A pass in all five tests, or in four when a strategy has no parameters to vary.", "The last check is the three years before. 2 of the 13 passed it, BE-161 and BE-032, and they are the lead candidates for prospective validation.", "None at this stage. The next filter is new data.", "Everything up to 23 December 2026. New data starts on 24 December 2026."),
+    ],
+    "rates": [  # label, sub, later profitable, group size, tone
+        ("Profitable over the two years", "81 variants", 41, 81, "a"),
+        ("Lost over the two years", "176 variants", 75, 176, "b"),
+    ],
+    "why": [
+        ("A single best setting", "7 of the 11 optimized variants on the shortlist failed when their settings moved slightly. Among originals it was 10 of 40.", "Section 5.1"),
+        ("Small samples", "180 variants had fewer than 30 trades in the evaluation weeks. All 21 profit factors of 3 or more came from 32 trades or fewer.", "Section 4.4"),
+        ("Data snooping", "After a correction for the number of strategies tried, no original kept a significant two-year record. The best one had a p-value of about 0.24.", "Section 4.2"),
+        ("Trading costs", "11 of the 54 lost their profit when slippage doubled and fees rose by half. 14 lost it when slippage tripled.", "Section 7.1"),
+        ("One market regime", "108 of the 147 variants with a winning two-year record (73.5%) lost money on the three years before. Together the 147 lost $211,070 there.", "Section 8.1"),
+        ("Strategies that move together", "18 variants had a daily correlation of 0.5 or more with another. Those count as fewer separate results.", "Section 7.3"),
+        ("Selection bias", "The evaluation weeks were used to choose the shortlist, so good results there partly explain why a variant is on it.", "Section 3.3"),
+        ("Prior exposure", "For 34 originals the author had already seen part of the evaluation weeks. 24 of them were profitable in both periods, so they are reported apart.", "Section 2.4"),
+        ("Limits of past results", "Six to nine weeks is one market environment. Even a clean pass says little about the next year.", "Section 9"),
+    ],
+    "conclusion": ['<b>My conclusion as the author:</b> 23 of the 325 variants qualify as candidates for prospective validation, which means a test on new data. The two lead candidates, BE-161 and BE-032, also passed every stress test. The other 21 qualify with reservations, and the remaining 302 do not.', 'To qualify, a variant had to make money over the two years and pass all four checks on the three years before. Qualifying means that a variant has earned a test on new data, and the forward test decides whether it keeps its place. Ten of the 23 went through the stress tests and 13 never did. <b>Khaled Badr, 25 December 2026. Next update after 23 June 2027.</b>'],
+    # stage table of the 23: label, count (None = heading row)
+    "stages": [("All variants", None), ("Tested", 325), ("Profitable during the two-year development period", 147), ("Of those, also profitable during the preceding three years", 39), ("Passed all four historical checks: the candidates", 23), ("The 23 candidates", None), ("Went through the stress tests", 10), ("Never went through the stress tests", 13), ("Passed both screening processes: the historical checks and every stress test", 2), ("No recorded prior exposure to the earlier years", 4), ("The same under a stricter definition of exposure (Section 8.5 of the paper)", 3)],
+    "doubt": {'BE-161': 'Drawdown of $3,256. The weeks after had been seen before', 'BE-032': 'Earlier years were in view. 15 trades in the weeks after', 'BE-018': 'Keeps $150 over three years at higher costs', 'BE-033': 'Same strategy as BE-032, so not a separate result', 'BE-034': 'Made $274 over two years', 'BE-043': 'Few trades: 7 in the weeks after', 'BE-050': 'Keeps $8 at higher costs. Failed the nearby settings test', 'BE-172': '93 trades in two years', 'BE-173': '66 trades in two years', 'BE-174': 'Lost $197 in the weeks after', 'BE-175': 'Drawdown of $2,416 is more than its two-year profit', 'BE-176': 'Missed only the correlation test, 0.503 against a limit of 0.5', 'BE-196': 'Passed one of five stress tests. Made $878 over two years', 'BE-206': 'Keeps $8 at higher costs. 7 trades in the weeks after', 'BE-211': 'Full-size contract with a drawdown of $9,852', 'BE-226': 'Drawdown of $3,884. Beat 92% of random entries (limit 95%)', 'BE-227': 'Loses at higher costs over two years. Overlaps BE-226', 'BE-256': 'Lost $3,997 in the weeks after', 'BE-276': 'Drawdown of $5,200. Failed two stress tests', 'BE-277': 'Keeps $214 at higher costs. Drawdown of $3,281', 'BE-303': 'Lost $412 on 9 trades in the weeks after', 'BE-306': 'Drawdown of $9,680 against a two-year profit of $1,917', 'BE-311': 'Full-size contract with a drawdown of $39,756'},
+    "tools": [  # name, line, link, access
+        ("Gold Hours", "The trading hours of gold as time windows, with each window's range against a normal hour.", "/tools/indicators/", "Invite-only"),
+        ("ORB &amp; IB Desk", "The New York opening range and first hour on one chart.", "/tools/indicators/", "Invite-only"),
+        ("Value Area Desk", "Yesterday's value area and point of control on today's chart.", "/tools/indicators/", "Invite-only"),
+        ("Order Flow Footprint", "Volume at each price inside the bar, with stacked imbalance zones.", "https://www.tradingview.com/script/ixAPgQbg-Order-Flow-Footprint-Free-Badr-Edge/", "Free on TradingView"),
+        ("Trend Regime Desk", "A trend score from 0 to 10.", "/tools/indicators/", "Invite-only"),
+        ("HTF Candle Map", "Each trading day drawn as one large candle behind the chart.", "/tools/indicators/", "Invite-only"),
+    ],
+}

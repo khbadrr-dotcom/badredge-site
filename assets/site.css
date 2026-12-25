@@ -1990,3 +1990,17 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 }
 @media (max-width: 1000px) { .lsn-panel:nth-child(3) { display: none; } }
 .lsn-panel .lsn-art text { font-size: 11.5px; }
+
+/* ---------- Study feature card: home page and research index ---------- */
+.st-feat { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 34px; align-items: center; padding: 28px 32px 0 32px; margin-bottom: 16px; border-radius: 16px; background: var(--glass); box-shadow: 0 0 0 1px var(--accent-line), var(--glass-shadow); overflow: hidden; }
+.st-fi { align-self: end; display: block; height: 176px; overflow: hidden; border-radius: 5px 5px 0 0; box-shadow: 0 0 0 1px var(--line-2); transition: transform .3s var(--ease); }
+.st-fi img { display: block; width: 100%; height: auto; }
+.st-ft { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; }
+.st-ft strong { font-size: clamp(23px, 2.7vw, 32px); letter-spacing: -.025em; line-height: 1.12; font-weight: 600; }
+.st-fd { color: var(--muted); max-width: 62ch; line-height: 1.6; }
+.st-ft .go { color: var(--accent-2); font-weight: 600; font-size: 14px; }
+.st-ft .go::after { content: " \2192"; }
+.st-feat:hover .st-fi { transform: translateY(-4px); }
+@media (max-width: 760px) { .st-feat { grid-template-columns: 1fr; padding: 24px 22px 0; gap: 0; } .st-fi { order: 2; height: 120px; width: 190px; } }
+.st-feat, .st-feat:hover { text-decoration: none; color: inherit; margin-bottom: 28px; }
+.st-feat span { text-decoration: none; }
