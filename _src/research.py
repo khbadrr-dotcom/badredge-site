@@ -55,6 +55,20 @@ PICKS = [
     ("MGC RSI3 NY Short", "Micro Gold", "15m", "metals-stretch", 159, 91.8, 2.47, 3411, 618, 0, 0.0, 0.0),
     ("MNQ ORB Overnight Bias", "Micro Nasdaq", "15m", "orb-overnight-bias", 97, 52.6, 1.43, 3961, 1278, 0, 0.0, 0.0),
     ("MES ORB Overnight Bias", "Micro S&amp;P 500", "15m", "orb-overnight-bias", 94, 55.3, 1.41, 1697, 603, 0, 0.0, 0.0),
+    ("MNQ Kernel Band Momentum", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MYM Session Opening Range", "Micro Dow", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Opening Drive", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Last Hour Momentum", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ London to New York Handoff", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("PL London to New York Handoff", "Platinum", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Noise Area Momentum", "Micro Nasdaq", "30m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MES Noise Area Momentum", "Micro S&amp;P 500", "30m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Opening Gap", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Previous Day High Low Sweep", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MES Previous Day High Low Sweep", "Micro S&amp;P 500", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("M2K Daily Range Exhaustion", "Micro Russell 2000", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("MNQ Two-Period RSI Pullback", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
+    ("PL Two-Period RSI Pullback", "Platinum", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
 
@@ -380,6 +394,17 @@ FAMILIES = [
         lesson="A target a fraction of the stop gives a win rate above 90% by construction, and the year still depends on a few weeks. Silver made three quarters of its year from January to March while the metal ran. Read the size of the average loss and the months the profit came from before the win rate.",
     ),
     dict(
+        slug="study-candidates", name="Candidates from the 325-variant study", status="exploratory", group="Portfolio",
+        markets="MNQ, MES, MYM, M2K, PL", scope="Two-year development window, then unseen weeks from 22 Oct 2026 · rules and settings unchanged",
+        idea="Strategies the study <a href=\"/research/profitable-backtests/\">Do Profitable Backtests Survive?</a> named as candidates for prospective validation and that were not on this page yet. Each one made money over the two-year window and on the three years before it. The study explains how they were chosen; exact rules and settings are not published.",
+        tested=["325 variants of 67 strategies across ten markets, one contract, after fees and slippage.",
+                "Checked on the three years before the development window: 108 of the 147 profitable backtests lost money there.",
+                "Shortlisted variants faced cost, random-entry, neighbouring-settings, Monte Carlo and correlation tests."],
+        results="",
+        verdict="Candidates for prospective validation. Exploratory, requires forward testing.",
+        lesson="A backtest that also made money on years it never saw is a better starting point, not a finished strategy. Three of these lost money in the first unseen weeks, and the page shows them as they are.",
+    ),
+    dict(
         slug="asian-range-breakout", name="Asian range breakout (gold)", status="exploratory", group="Opening range and session",
         markets="MGC", scope="1h chart · rules written before testing · split 2025 / 2026",
         idea="Mark the range of the Asian session. Trade the breakout during London and New York hours, stop at the other side of the range, target 1R, time exit in the afternoon.",
@@ -672,7 +697,8 @@ PICK_WINDOW = f"In-sample + forward, {RECORD} · 1 contract · after costs"
 # Short labels for the family card on the Strategy Lab page.
 FAM_LABEL = {"orb-two-window": "ORB Two-Window", "metals-stretch": "Metals stretch fades", "initial-balance": "Initial Balance",
              "orb-imbalance": "ORB Imbalance", "orb-break-and-hold": "ORB Break and Hold", "index-book": "Index Book B3",
-             "nightly-drift": "Nightly rule", "orb-overnight-bias": "ORB Overnight Bias"}
+             "nightly-drift": "Nightly rule", "orb-overnight-bias": "ORB Overnight Bias",
+             "study-candidates": "Study candidates"}
 MKT_SHORT = {"Micro Gold": "Gold", "Micro Silver": "Silver", "Platinum": "Platinum", "Micro WTI Crude": "Crude Oil",
              "Micro Russell 2000": "Russell 2000", "Micro Nasdaq": "Nasdaq 100", "Micro Copper": "Copper",
              "Micro EUR/USD": "Euro", "Micro Dow": "Dow Jones", "Micro S&amp;P 500": "S&amp;P 500"}
