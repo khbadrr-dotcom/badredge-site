@@ -13,3 +13,4 @@ Run from the repo root. The last three need Playwright; the clips also need ffmp
 - `node _src/clips/record.js` records the simulators' "See it run" clips into `assets/clips/`.
 - `python3 _src/check/seo_check.py` checks that every page in the sitemap has one title, description, canonical link and structured data in its head. Search titles for the simulators live in `_src/seo.py`.
 - `node _src/check/site_check.js` opens every page on phone and desktop, dark and light, and lists anything broken.
+- `_src/STUDIES.md` explains the research study pages (`/research/profitable-backtests/`): data, results updates, checks and how to add a study.

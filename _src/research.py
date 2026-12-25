@@ -11,6 +11,7 @@ import json
 import re
 
 import tracker
+import studies
 from viz import hbars, paired, split_bar, stepper, timeline, pipeline, gauge
 
 RESEARCH_UPDATED = "12 November 2026"
@@ -879,11 +880,12 @@ def research_index(page):
 </div></section>
 
 <section style="padding-top:12px"><div class="wrap">
+  {studies.feature()}
   <div class="stats reveal">
     <div><b>1</b><span>contract per backtest, after fees and slippage</span></div>
     <div><b>{len(FAMILIES)}</b><span>strategy families written up here</span></div>
     <div><b>10</b><span>futures markets, 1-minute data</span></div>
-    <div><b>1</b><span>idea in forward testing</span></div>
+    <div><b>1</b><span>desk idea in forward testing, next to the 37 variants of the study</span></div>
   </div>
   <div class="callout" style="margin-top:28px;max-width:860px"><p><strong>How to read this.</strong> Last year's numbers come from the year the settings were picked on, so they are in-sample. Every strategy here requires forward testing on new data before any real-money use. One idea is <a href="/research/under-observation/">in forward testing now</a>.</p></div>
 </div></section>

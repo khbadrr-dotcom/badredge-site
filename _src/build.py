@@ -10,6 +10,7 @@ import html
 import seo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import research
+import studies
 import tracker
 import guide_viz
 import lessons
@@ -170,6 +171,7 @@ def og_cards():
         "/research/method/": ("Two tracks,", "one gate.", "Research method", edu),
         "/research/backtested/": ("Strategy", "Lab.", "Exploratory · in forward testing", edu),
         "/research/under-observation/": ("Noise-area momentum", "on MNQ", "In forward testing", edu),
+        "/research/profitable-backtests/": ("Do profitable", "backtests survive?", "Working paper · 325 variants", "RESEARCH · NOT ADVICE"),
         "/pine/": ("Invite-only", "Pine Scripts", "Access on request", "TRADINGVIEW"),
         "/about/": ("Who is behind", "Badr Edge", "The desk behind the tools", free),
         "/about/videos/": ("How these videos", "are made", "One question, one count", edu),
@@ -280,6 +282,7 @@ def footer():
         <li><a href="/research/backtested/">Results after costs</a></li>
         <li><a href="/research/">Research</a></li>
         <li><a href="/research/method/">Method</a></li>
+        <li><a href="/research/profitable-backtests/">Study: 325 variants</a></li>
       </ul></details>
       <details class="ft-col" open><summary><a href="/tools/">Prop tools</a></summary><ul>
         <li><a href="/tools/pass/">Prop Pass Simulator</a></li>
@@ -929,6 +932,7 @@ def home():
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Research</span><h2>Research, tested <span class="gold">in the open.</span></h2>
       <p class="lede">A public log of a futures research desk: the method, every strategy family tested and last year's results after costs. All of it is research and requires forward testing.</p></div>
+    {studies.feature()}
     <div class="grid-3">
       <a class="card reveal" href="/research/method/">{research_art('method')}<h3>Method</h3><p>Explore, lock, validate. Random-direction nulls, unseen years and real costs.</p><span class="go">Read the method</span></a>
       <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Backtests</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
@@ -1595,7 +1599,7 @@ def statics(paths):
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
     # Old /research/graveyard/ URLs: server-side 301s, plus stub pages in case _redirects is not applied.
     open(os.path.join(ROOT, "_redirects"), "w").write(
-        "/indicators /tools/indicators/ 301\n/indicators/ /tools/indicators/ 301\n/research/graveyard /research/backtested/ 301\n/research/graveyard/ /research/backtested/ 301\n/research/graveyard/* /research/backtested/:splat 301\n/research/lessons /research/ 301\n/research/lessons/ /research/ 301\n"
+        "/indicators /tools/indicators/ 301\n/indicators/ /tools/indicators/ 301\n/research/graveyard /research/backtested/ 301\n/research/graveyard/ /research/backtested/ 301\n/research/graveyard/* /research/backtested/:splat 301\n/research/lessons /research/ 301\n/research/lessons/ /research/ 301\n/research/profitable-backtests/paper.pdf /research/profitable-backtests/files/do-profitable-backtests-survive.pdf 302\n"
         + "".join(f"/research/backtested/{f['slug']}/ {research.family_url(f['slug'])} 301\n" for f in research.FAMILIES if not research.has_results(f["slug"]))
         # Renamed families: old addresses keep working
         + "".join(f"/research/{sec}/{o}/ /research/{sec}/{n}/ 301\n" for o, n in tracker.SLUGS.items() for sec in ("families", "backtested"))
@@ -1637,7 +1641,7 @@ if __name__ == "__main__":
         article("/guides/initial-balance/", GUIDES[4][1], GUIDES[4][2], GUIDES[4][3], ARTICLE_IB, "/tools/sizing/", "Contract Sizing tool",
                 cta='A wide IB means a wide stop. The <a href="/tools/sizing/">Contract Sizing tool</a> shows how many contracts that stop allows under your max loss.'),
         pine(), about(), about_videos(), indicators(), clock(), legal_disclaimer(), legal_privacy(), faq(),
-    ] + research.build_all(page, ICONS)
+    ] + research.build_all(page, ICONS) + studies.build_all(page)
     not_found()
     statics(built)
     print("built", len(built), "pages")
