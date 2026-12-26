@@ -35,7 +35,8 @@ def rect(x, y, w, h, c="g", r=2):
 
 
 def dot(x, y, c="g", r=3):
-    return f'<circle class="la-{c}d" cx="{_f(x)}" cy="{_f(y)}" r="{_f(r)}"/>'
+    # A small square mark, never a round dot (Khaled, 26 Dec: no dots on any chart)
+    return f'<rect class="la-{c}d" x="{_f(x - r)}" y="{_f(y - r)}" width="{_f(2 * r)}" height="{_f(2 * r)}" rx="1"/>'
 
 
 def ring(x, y, c="g", r=3):
@@ -140,7 +141,7 @@ def curves(a_drop, b_drop, la, lb, ca="r", cb="g", up=False, steps=10):
         P, y = [], 24
         for k in range(steps + 1):
             P.append((24 + k * 25, y)); y += drop * (1 if not up else -1)
-        s += poly(P, c) + dot(*P[-1], c=c, r=2.5) + txt(P[-1][0] + 8, P[-1][1] + 4, lab, "l" + c)
+        s += poly(P, c) + txt(P[-1][0] + 8, P[-1][1] + 4, lab, "l" + c)
     return s
 
 
@@ -224,7 +225,7 @@ def average_down():
     P = [(20, 30), (80, 46), (120, 40), (170, 64), (210, 58), (260, 86), (340, 104)]
     s = poly(P, "f")
     for (x, y), r in zip([(80, 46), (170, 64), (260, 86)], (3, 5, 7)):
-        s += dot(x, y, "r", r)
+        s += line(x, y - 2 * r, x, y + 2 * r, "r")
     s += txt(200, 22, "size grows as the idea fails", "lr")
     return s
 
@@ -293,7 +294,7 @@ def fan(n=14, seed=40, gold=True):
 def daily_limit():
     P = [(20, 30), (60, 46), (90, 40), (130, 62), (170, 56), (210, 86)]
     s = line(20, 86, 340, 86, "r", dash=True) + txt(340, 100, "daily limit · 3 losses", "lr", "end")
-    s += poly(P, "g") + dot(210, 86, "r", 3) + line(210, 86, 340, 86, "t") + txt(220, 78, "done for the day", "lt")
+    s += poly(P, "g") + line(210, 86, 340, 86, "t") + txt(220, 78, "done for the day", "lt")
     return s
 
 
@@ -402,7 +403,7 @@ def oos():
 def news():
     s = line(200, 10, 200, 110, "r", dash=True) + txt(206, 20, "CPI", "lr")
     P = [(20, 70), (60, 68), (100, 72), (140, 69), (196, 70), (204, 30), (214, 96), (230, 52), (270, 60), (340, 56)]
-    return s + poly(P, "f") + line(20, 92, 180, 92, "g") + dot(180, 92, "g", 3) + txt(20, 108, "flat before the release", "lg")
+    return s + poly(P, "f") + line(20, 92, 180, 92, "g") + txt(20, 108, "flat before the release", "lg")
 
 
 def calendar():
@@ -504,7 +505,7 @@ def worst_first():
     for k, v in enumerate(vals):
         y -= v * 3.6
         P.append((20 + (k + 1) * 16, y))
-    s += poly(P[:11], "r") + poly(P[10:], "q") + dot(*P[10], c="r", r=3)
+    s += poly(P[:11], "r") + poly(P[10:], "q")
     return s + txt(20, 16, "worst ten days placed first", "lr") + txt(P[10][0] + 8, P[10][1] + 4, "still above?", "l")
 
 
@@ -516,8 +517,8 @@ def funded():
     Q = walk(78, 14, 170, 340, P[-1][1] + 10, .9, 3.5, 30, 98)
     s += poly(Q, "t")
     for x, y in Q[5::4]:
-        s += dot(x, y, "g", 4)
-    return s + txt(178, 38, "gold dots: payouts", "lg")
+        s += line(x, y - 9, x, y + 9, "g")
+    return s + txt(178, 38, "gold marks: payouts", "lg")
 
 
 ART = [
@@ -602,7 +603,7 @@ def before_click():
     s += rect(20, 30, 108, 56, "q", 5)
     for k in range(4):
         s += line(30, 42 + k * 11, 30 + (88 if k < 3 else 54), 42 + k * 11, "g")
-    s += line(150, 22, 150, 104, "g", dash=True) + dot(150, P[0][1], "g", 3.5)
+    s += line(150, 22, 150, 104, "g", dash=True)
     s += txt(74, 22, "written first", "lg", "middle") + txt(156, 22, "click", "lg")
     s += txt(344, 116, "P&amp;L comes last", anchor="end")
     return s

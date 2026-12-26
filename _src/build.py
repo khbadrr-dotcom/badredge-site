@@ -378,7 +378,6 @@ def hero_svg():
   <path d="{area}" fill="url(#g)"/>
   <path d="{path(pts_f)}" fill="none" stroke="#e07a6c" stroke-width="2" stroke-linejoin="round"/>
   <path d="{path(pts_b)}" fill="none" stroke="#d9b46c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="{x(days):.1f}" cy="{y(pts_b[-1][1]):.1f}" r="4" fill="#f3deb0"/>
 </svg>"""
 
 
@@ -687,9 +686,8 @@ def door_art(kind):
         body = (f'<line class="da-target" x1="{x0}" y1="{top}" x2="{W - 8}" y2="{top}"/>'
                 f'<line class="da-floor" x1="{x0}" y1="{floor}" x2="{W - 8}" y2="{floor}"/>'
                 + ''.join(f'<polyline class="da-faint" points="{pts(P)}"/>' for P in paths)
-                + f'<polyline class="da-down" points="{pts(lose)}"/><circle class="da-dot-down" cx="170" cy="{floor}" r="2.6"/>'
-                + f'<polyline class="da-gold" points="{pts(win)}"/><circle class="da-dot-gold" cx="238" cy="{top}" r="3"/>'
-                + f'<circle class="da-start" cx="{x0}" cy="{y0}" r="2.6"/>'
+                + f'<polyline class="da-down" points="{pts(lose)}"/>'
+                + f'<polyline class="da-gold" points="{pts(win)}"/>'
                 + f'<text class="da-lbl live" x="{x0}" y="{top - 6}">target</text>'
                 + f'<text class="da-lbl down" x="{x0}" y="{floor + 12}">max loss</text>')
     elif kind == 'research':
@@ -706,7 +704,6 @@ def door_art(kind):
                 f'<line class="da-split" x1="{split}" y1="6" x2="{split}" y2="{H - 6}"/>'
                 f'<polyline class="da-gold" points="{pts(P)}"/>'
                 f'<polyline class="da-live" points="{pts(F)}"/>'
-                f'<circle class="da-dot-gold" cx="{split}" cy="{P[-1][1]:.1f}" r="3"/>'
                 f'<text class="da-lbl" x="18" y="16">in-sample</text>'
                 f'<text class="da-lbl live" x="{split + 8}" y="16">forward</text>')
     else:
@@ -773,7 +770,7 @@ def test_art(kind):
         body = (bars
                 + f'<line class="da-split" x1="{p95}" y1="14" x2="{p95}" y2="96"/>'
                 + f'<text class="da-lbl" x="{p95 - 6}" y="16" text-anchor="end">95%</text>'
-                + f'<line class="da-real" x1="{real}" y1="30" x2="{real}" y2="92"/><circle class="da-dot-gold" cx="{real}" cy="30" r="3.4"/>'
+                + f'<line class="da-real" x1="{real}" y1="30" x2="{real}" y2="92"/>'
                 + f'<text class="da-lbl gold" x="{real}" y="18" text-anchor="middle">real pick</text>'
                 + f'<text class="da-lbl" x="{x0}" y="16">random picks</text>')
     elif kind == 'stress':
@@ -821,7 +818,8 @@ def research_art(kind):
         body += f'<line class="da-rail-on" x1="{xs[0]}" y1="52" x2="{xs[2]}" y2="52"/>'
         for i, (x, t) in enumerate(zip(xs, steps)):
             cls = 'da-node on' if i <= 2 else 'da-node'
-            body += f'<circle class="{cls}" cx="{x}" cy="52" r="{7 if i == 2 else 5}"/>'
+            h = 8 if i == 2 else 6
+            body += f'<line class="{cls}" x1="{x}" y1="{52 - h}" x2="{x}" y2="{52 + h}"/>'
             body += f'<text class="da-lbl{" gold" if i == 2 else ""}" x="{x}" y="80" text-anchor="middle">{t}</text>'
             body += f'<text class="da-lbl" x="{x}" y="30" text-anchor="middle">0{i + 1}</text>'
         body += f'<path class="da-lock" d="M{xs[2] - 2.5},51 v-2 a2.5,2.5 0 0 1 5,0 v2 M{xs[2] - 3.5},51 h7 v4 h-7 z"/>'
@@ -848,7 +846,6 @@ def research_art(kind):
                 f'<rect class="da-shade" x="14" y="10" width="{start - 14}" height="86" rx="3"/>'
                 f'<text class="da-lbl" x="22" y="56">fixed</text>'
                 f'<polyline class="da-live" points="{pts(P)}"/>'
-                f'<circle class="da-pulse" cx="{P[-1][0]:.1f}" cy="{P[-1][1]:.1f}" r="3.2"/>'
                 f'<text class="da-lbl live" x="{start + 8}" y="16">new data · no changes</text>')
     return (f'<div class="door-art" aria-hidden="true"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet">'
             f'{grid}{body}</svg></div>')

@@ -56,8 +56,6 @@ def home():
          '</g>',
          f'<line class="hf-target" x1="{L}" y1="{T}" x2="{R}" y2="{T}"/>',
          f'<line class="hf-floor" x1="{L}" y1="{B}" x2="{R}" y2="{B}"/>',
-         f'<circle class="hf-start" cx="{L}" cy="{y0}" r="3"/>',
-         f'<circle class="hf-end" cx="{med[-1][0]:.1f}" cy="{med[-1][1]:.1f}" r="3"/>',
          f'<text class="da-lbl live" x="{L}" y="{T - 10}">profit target</text>',
          f'<text class="da-lbl" x="{L}" y="{B + 16}">max loss</text>',
          f'<text class="da-lbl" x="{R}" y="{B + 16}" text-anchor="end">day 30</text>']
@@ -71,7 +69,7 @@ def home():
     bx, bw, yy = 254, 6, T
     for cls, cnt, lbl in (("pass", pas, "pass"), ("time", tim, "time out"), ("fail", fail, "fail")):
         h = (B - T) * cnt / n
-        s.append(f'<rect class="hf-seg {cls}" x="{bx}" y="{yy + 1.5:.1f}" width="{bw}" height="{max(h - 3, 4):.1f}" rx="3"/>')
+        s.append(f'<rect class="hf-seg {cls}" x="{bx}" y="{yy + 1.5:.1f}" width="{bw}" height="{max(h - 3, 4):.1f}" rx="1.5"/>')
         s.append(f'<text class="da-lbl hf-k {cls}" x="{bx + bw + 7}" y="{yy + h / 2 + 3:.1f}">{lbl}</text>')
         yy += h
     s.append(f'<text class="da-lbl" x="{bx}" y="{T - 10}">outcomes</text>')
@@ -99,7 +97,6 @@ def pass_():
          f'<polygon class="da-area" points="{_pts(P)} 266,108 16,108"/>',
          f'<polyline class="ta-trail" points="{_pts(trail)}"/>',
          f'<polyline class="da-gold" points="{_pts(P)}"/>',
-         f'<circle class="da-start" cx="16" cy="84" r="3"/>',
          '<line class="ta-pole" x1="266" y1="22" x2="266" y2="4"/><path class="ta-flag" d="M266,5 L282,10 L266,15 Z"/>',
          '<text class="da-lbl live" x="16" y="16">target</text>',
          '<text class="da-lbl dn" x="200" y="116">trailing max loss</text>']
