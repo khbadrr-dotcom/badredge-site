@@ -60,18 +60,9 @@ PICKS = [
     ("MNQ Kernel Band Momentum", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MYM Session Opening Range", "Micro Dow", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("M2K Session Opening Range", "Micro Russell 2000", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MNQ Opening Drive", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MNQ Last Hour Momentum", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MNQ London to New York Handoff", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("PL London to New York Handoff", "Platinum", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ Noise Area Momentum", "Micro Nasdaq", "30m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MES Noise Area Momentum", "Micro S&amp;P 500", "30m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MNQ Opening Gap", "Micro Nasdaq", "5m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ Previous Day High Low Sweep", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("MES Previous Day High Low Sweep", "Micro S&amp;P 500", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("M2K Daily Range Exhaustion", "Micro Russell 2000", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
     ("MNQ Two-Period RSI Pullback", "Micro Nasdaq", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
-    ("PL Two-Period RSI Pullback", "Platinum", "15m", "study-candidates", 0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0),
 ]
 PICKS_TOTAL = (2773, 75.5, 2.61, 89458, 1549, -31794, 34196)
 
