@@ -105,7 +105,12 @@ ON_SITE_INVITE = ["gold-hours", "value-area-desk", "orb-ib-desk", "trend-regime-
 SITE_INDICATORS = [i for i in INDICATORS if i[0] not in INVITE_ONLY or i[0] in ON_SITE_INVITE]
 FREE_INDICATORS = [i for i in SITE_INDICATORS if i[0] not in INVITE_ONLY]
 INVITE_INDICATORS = sorted((i for i in SITE_INDICATORS if i[0] in INVITE_ONLY), key=lambda i: ON_SITE_INVITE.index(i[0]))
-ACCESS_MAIL = "mailto:hello@badredge.com?subject=Invite-only%20access&amp;body=TradingView%20username%3A%20%0ATool%3A%20"
+# Free 5-day pass (Khaled 26 Dec: five days, one per trading session): every "request access" button goes to /desk/, which opens the request form.
+# The form is a Google Form so each request is counted and nothing depends on a mailbox.
+PASS_PAGE = "/desk/"
+PASS_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeKvIOY52AdeuRUXvV_wt8RQVK79MORlWU1RiV3yigKQxIoKg/viewform"
+PASS_BTN = f'<a class="btn primary" href="{PASS_PAGE}">Get the free 5-day pass</a>'
+PASS_SMALL = "<small>Five trading days of every invite-only tool. No card.</small>"
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
@@ -173,6 +178,7 @@ def og_cards():
         "/research/under-observation/": ("Noise-area momentum", "on MNQ", "In forward testing", edu),
         "/research/profitable-backtests/": ("Do profitable", "backtests survive?", "Working paper · 325 variants", "RESEARCH · NOT ADVICE"),
         "/pine/": ("Invite-only", "Pine Scripts", "Access on request", "TRADINGVIEW"),
+        "/desk/": ("Free", "5-day pass", "Every invite-only tool", "TRADINGVIEW"),
         "/about/": ("Who is behind", "Badr Edge", "The desk behind the tools", free),
         "/about/videos/": ("How these videos", "are made", "One question, one count", edu),
     }
@@ -277,6 +283,7 @@ def footer():
         <li><a href="/tools/clock/">Session clock</a></li>
         <li><a href="{TV_PROFILE}" target="_blank" rel="noopener">TradingView profile</a></li>
         <li><a href="/pine/">Pine Scripts <span class="ft-soon">Invite-only</span></a></li>
+        <li><a href="/desk/">Free 5-day pass</a></li>
       </ul></details>
       <details class="ft-col" open><summary><a href="/research/backtested/">Backtests</a></summary><ul>
         <li><a href="/research/backtested/">Results after costs</a></li>
@@ -997,8 +1004,8 @@ def invite_band(head=True, panel=False):
     top = f"""<div class="inv-head">
     <div><span class="eyebrow">{f"{len([i for i in INVITE_INDICATORS if i[3]])} tools" if panel else "On request"}</span>
     <h2>Invite-only <span class="gold">tools.</span></h2>
-    <p>Closed-source tools on TradingView. Each one counts what happened on the symbol and timeframe you are viewing. Access is added to your TradingView username on request.</p></div>
-    <div class="inv-act"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
+    <p>Closed-source tools on TradingView. Each one counts what happened on the symbol and timeframe you are viewing. The free pass adds all of them to your TradingView username for five trading days.</p></div>
+    <div class="inv-act">{PASS_BTN}{PASS_SMALL}</div>
   </div>""" if head else '<h2 class="eyebrow inv-count">Six tools</h2>'
     attrs = ' class="inv acc-panel" id="invite-only" role="tabpanel" aria-labelledby="tab-invite-only"' if panel else ' class="inv" id="invite-only"'
     return f"""<section{attrs}><div class="wrap">
@@ -1061,7 +1068,7 @@ def indicators():
 {ACCESS_TABS_JS}
 {launch_list()}
 """
-    return page("/tools/indicators/", "TradingView indicators", "Pine Script v6 indicators for futures traders on TradingView: free open-source tools for opening ranges, Initial Balance and key levels, and invite-only desk tools.", "/tools/indicators/", body)
+    return page("/tools/indicators/", "TradingView indicators", "Pine Script v6 indicators for futures traders: free open-source tools for opening ranges, Initial Balance and key levels, and invite-only desk tools.", "/tools/indicators/", body)
 
 
 def tools_index():
@@ -1363,24 +1370,24 @@ def pine():
   <h1>Pine <span class="gold">Scripts.</span></h1>
   <p class="lede">Closed-source Pine Script v6 tools on TradingView, built from the same research as the free indicators. Access is added to your TradingView username on request.</p>
   <div class="hero-actions">
-    <a class="btn primary" href="{ACCESS_MAIL}">Request access</a>
+    {PASS_BTN}
     <a class="hero-link" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView <i>&rarr;</i></a>
   </div>
-  <p class="note">Opens an email to hello@badredge.com. Send your TradingView username and the tool you want.</p>
+  <p class="note">The pass adds every invite-only tool to your TradingView username for five trading days. No card.</p>
 </div></section>
 {invite_band(head=False)}
 <section><div class="wrap">
   <h2 class="inv-steps-h">How access <span class="gold">works.</span></h2>
   <ol class="inv-steps">
-    <li><b>1</b><span>Email your TradingView username and the tool you want.</span></li>
-    <li><b>2</b><span>Access is added to that username.</span></li>
+    <li><b>1</b><span>Ask for the free pass with your TradingView username.</span></li>
+    <li><b>2</b><span>Access is added to that username within 12 hours.</span></li>
     <li><b>3</b><span>Open TradingView, Indicators, Invite-only scripts. Nothing to install.</span></li>
   </ol>
   <ul class="pine-points inv-points">
     <li class="reveal"><b>Measured on your chart</b><span>Each tool counts what happened on the symbol and timeframe you are viewing.</span></li>
     <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls, no alerts to follow and no promised results. Not financial advice.</span></li>
   </ul>
-  <div class="inv-close"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
+  <div class="inv-close">{PASS_BTN}{PASS_SMALL}</div>
 </div></section>
 """
     return page("/pine/", "Invite-only Pine Scripts", "Invite-only Pine Script v6 tools for TradingView: Gold Hours, Value Area Desk, ORB and IB Desk and more. Access on request.", "/pine/", body)
@@ -1496,6 +1503,39 @@ def legal_disclaimer():
     return page("/legal/disclaimer/", "Disclaimer", "Badr Edge disclaimer: educational content only, not investment advice; hypothetical simulations.", "", body)
 
 
+def desk():
+    n = len([i for i in INVITE_INDICATORS if i[3]])
+    form = f'<a class="btn primary" href="{PASS_FORM}" target="_blank" rel="noopener" data-ev="pass_request">Request the free pass</a>'
+    body = f"""
+<section class="page-head"><div class="wrap">
+  <span class="eyebrow">Free pass</span>
+  <h1>Five trading days of the <span class="gold">invite-only tools.</span></h1>
+  <p class="lede">Give your TradingView username and every invite-only tool is added to it for five trading days, Monday to Friday. No card and no account to create.</p>
+  <div class="hero-actions">
+    {form}
+    <a class="hero-link" href="{TV_PROFILE}" target="_blank" rel="noopener">See them on TradingView <i>&rarr;</i></a>
+  </div>
+  <p class="note">Opens a short form: your TradingView username, an email and two optional questions. Access is added within 12 hours.</p>
+</div></section>
+{invite_band(head=False)}
+<section><div class="wrap">
+  <h2 class="inv-steps-h">How the pass <span class="gold">works.</span></h2>
+  <ol class="inv-steps">
+    <li><b>1</b><span>Send the form with your TradingView username.</span></li>
+    <li><b>2</b><span>Access is added to that username within 12 hours.</span></li>
+    <li><b>3</b><span>Open TradingView, Indicators, Invite-only scripts. Nothing to install.</span></li>
+  </ol>
+  <ul class="pine-points inv-points">
+    <li class="reveal"><b>It ends by itself</b><span>After the fifth trading day the access stops. Nothing is charged and there is nothing to cancel.</span></li>
+    <li class="reveal"><b>Measured on your chart</b><span>Each tool counts what happened on the symbol and timeframe you are viewing.</span></li>
+    <li class="reveal"><b>A tool, not a signal service</b><span>No trade calls, no alerts to follow and no promised results. Not financial advice.</span></li>
+  </ul>
+  <div class="inv-close">{form}<small>Your username and email are used only to add access and to reply to you. See <a href="/legal/privacy/">Privacy</a>.</small></div>
+</div></section>
+"""
+    return page("/desk/", "Free 5-day pass to the invite-only tools", f"A free 5-day pass to the {n} invite-only Badr Edge tools on TradingView. Give your TradingView username; no card and no account.", "/pine/", body)
+
+
 def legal_privacy():
     body = f"""
 <header class="article-head"><div class="wrap"><span class="eyebrow">Legal</span><h1>Privacy</h1><p class="meta">Updated {UPDATED}</p></div></header>
@@ -1514,13 +1554,15 @@ def legal_privacy():
 <p>Some tool pages load fonts from Google Fonts and code libraries from a public CDN (cdnjs). Those providers receive standard request data when your browser fetches them.</p>
 <h2>Videos</h2>
 <p>Guide and indicator pages show a still image from YouTube for each video. The YouTube player loads only when you press play, using YouTube's privacy-enhanced mode (youtube-nocookie.com). From then on YouTube's own privacy policy applies to the video.</p>
+<h2>Free pass requests</h2>
+<p>The free 5-day pass is requested through a Google Form. It asks for your TradingView username and an email address, and optionally which market you trade and where you heard about us. The username is used to add access on TradingView. The email is used to reply to you about your access and about paid access when it opens. Neither is sold or shared. Google stores the answers under its own privacy policy. To have yours deleted, email hello@badredge.com.</p>
 <h2>Email</h2>
 <p>If you email hello@badredge.com, your message is used only to reply to you.</p>
 <h2>Contact</h2>
 <p><a href="mailto:hello@badredge.com">hello@badredge.com</a></p>
 </article>
 """
-    return page("/legal/privacy/", "Privacy", "Badr Edge privacy: no accounts, no ad trackers; tool data stays in your browser.", "", body)
+    return page("/legal/privacy/", "Privacy", "Badr Edge privacy: no accounts, no ad trackers; tool data stays in your browser; what the free pass form collects.", "", body)
 
 
 def faq():
@@ -1629,7 +1671,10 @@ def statics(paths):
         + "".join(f"/research/{sec}/{o}/ /research/{sec}/{n}/ 301\n" for o, n in tracker.SLUGS.items() for sec in ("families", "backtested"))
         # Short profile links (bio links), tagged for analytics
         + "".join(f"/{k} /?utm_source={v}&utm_medium=social&utm_campaign=profile 302\n" for k, v in
-                  (("yt", "youtube"), ("ig", "instagram"), ("tt", "tiktok"), ("x", "x"), ("th", "threads"), ("tv", "tradingview"))))
+                  (("yt", "youtube"), ("ig", "instagram"), ("tt", "tiktok"), ("x", "x"), ("th", "threads"), ("tv", "tradingview")))
+        # Short links to the free pass page, one per place the link is shown
+        + "".join(f"/desk/{k} /desk/?utm_source={v}&utm_medium={m}&utm_campaign=pass 302\n" for k, v, m in
+                  (("yt", "youtube", "video"), ("live", "youtube", "live"), ("ig", "instagram", "social"), ("tt", "tiktok", "social"), ("tv", "tradingview", "signature"), ("x", "x", "social"))))
     fam_new = lambda sl: f"/research/backtested/{sl}/" if research.has_results(sl) else research.family_url(sl)
     stubs = [("graveyard/", "/research/backtested/")] + [("graveyard/" + f["slug"] + "/", fam_new(f["slug"])) for f in research.FAMILIES]
     # Families without results moved from Backtested to Research
@@ -1664,7 +1709,7 @@ if __name__ == "__main__":
                 cta='The range height is your risk. The <a href="/tools/sizing/">Contract Sizing tool</a> turns a stop in points into a contract size your cushion can carry.'),
         article("/guides/initial-balance/", GUIDES[4][1], GUIDES[4][2], GUIDES[4][3], ARTICLE_IB, "/tools/sizing/", "Contract Sizing tool",
                 cta='A wide IB means a wide stop. The <a href="/tools/sizing/">Contract Sizing tool</a> shows how many contracts that stop allows under your max loss.'),
-        pine(), about(), about_videos(), indicators(), clock(), legal_disclaimer(), legal_privacy(), faq(),
+        pine(), desk(), about(), about_videos(), indicators(), clock(), legal_disclaimer(), legal_privacy(), faq(),
     ] + research.build_all(page, ICONS) + studies.build_all(page)
     not_found()
     statics(built)
