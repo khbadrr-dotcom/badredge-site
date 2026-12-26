@@ -52,7 +52,6 @@ PICKS = [
     ("M6E IB Multi-Session", "Micro EUR/USD", "1m", "initial-balance", 137, 73.7, 2.13, 1102, 168, -1064, 56.0, 0.88),
     ("MYM Nightly Rule", "Micro Dow", "1m", "nightly-drift", 240, 77.1, 1.15, 1338, 1228, 4509, 76.7, 1.15),
     ("MNQ Index Book B3", "Micro Nasdaq", "1m", "index-book", 43, 67.4, 1.79, 1182, 520, 5627, 75.1, 1.87),
-    ("MYM Index Book B3", "Micro Dow", "1m", "index-book", 32, 75.0, 1.79, 297, 208, 1600, 74.3, 1.94),
     ("SIL Exhaustion Fade", "Micro Silver", "15m", "metals-stretch", 128, 92.2, 2.37, 14419, 2495, 0, 0.0, 0.0),
     ("MGC RSI3 NY Short", "Micro Gold", "15m", "metals-stretch", 159, 91.8, 2.47, 3411, 618, 0, 0.0, 0.0),
     ("MNQ ORB Overnight Bias", "Micro Nasdaq", "15m", "orb-overnight-bias", 97, 52.6, 1.43, 3961, 1278, 0, 0.0, 0.0),
@@ -359,7 +358,7 @@ FAMILIES = [
     ),
     dict(
         slug="index-book", name="Index Book B3: three session rules on index micros", status="exploratory", group="Opening range and session",
-        markets="MNQ, MYM", scope="1m charts · long only · 1 contract per rule · rules written down before the 2021 to 2025 test",
+        markets="MNQ", scope="1m charts · long only · 1 contract per rule · rules written down before the 2021 to 2025 test",
         idea="Three fixed rules run together as one book. VWAP rebound: after a session that closed in its bottom quarter, buy the first 5-minute block between 10:00 and 10:55 New York that closes higher while still under VWAP, and exit at VWAP or 12:00. Gap-down rebound: when the prior day's RSI(5) is above 70 and the market opens 0.2 ATR or more under the prior close, buy the open and exit at 10:30. Afternoon momentum, Nasdaq only: when MNQ is up more than half an ATR from the open by 13:00 and the prior close is above the one before and above the 200-day average, buy and exit at 22:00 GMT+3. No stops.",
         tested=[
             "Each rule was written down and hashed before the 2021 to 2025 years were opened, with no parameter grid.",
