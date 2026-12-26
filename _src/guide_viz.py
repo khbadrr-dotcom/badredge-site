@@ -79,12 +79,10 @@ def dd_trailing():
     band = top + " " + " ".join(f"{x:.1f},{y:.1f}" for x, y in reversed(fl_pts))
     floor_path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in fl_pts)
     bal = "M" + " L".join(f"{sc.x(i):.1f},{sc.y(c):.1f}" for i, c in enumerate(closes))
-    dots = "".join(f'<circle cx="{sc.x(i):.1f}" cy="{sc.y(c):.1f}" r="3.6" class="gv-dot"/>' for i, c in enumerate(closes))
     xl = "".join(_t(sc.x(i), 272, "Start" if i == 0 else f"Day {i}", "gv-s", "middle") for i in range(n))
     lock_x, lock_y = sc.x(4), sc.y(50000)
     svg = (grid + f'<polygon points="{band}" class="gv-band"/>'
-           + f'<path d="{floor_path}" class="gv-floor"/>' + f'<path d="{bal}" class="gv-bal"/>' + dots
-           + f'<circle cx="{lock_x:.1f}" cy="{lock_y:.1f}" r="5" class="gv-lock"/>'
+           + f'<path d="{floor_path}" class="gv-floor"/>' + f'<path d="{bal}" class="gv-bal"/>'
            + _t(lock_x + 10, lock_y + 20, "Floor locks at $50,000", "gv-t gv-lt")
            + _t(sc.x(2), sc.y(49450) + 4, "Cushion", "gv-t gv-gt", "middle")
            + xl)
@@ -114,7 +112,6 @@ def dd_intraday():
     svg = (grid + f'<path d="{bal}" class="gv-bal"/>'
            + _line(sc.x(0), to(-2000), sc.x(n - 1), to(-2000), "gv-floor-eod")
            + f'<path d="{fl_path}" class="gv-floor"/>'
-           + f'<circle cx="{pk:.1f}" cy="{to(800):.1f}" r="4" class="gv-dot"/>'
            + _t(pk, to(800) - 10, "Open profit +$800", "gv-t gv-gt", "middle")
            + _t(sc.x(n - 1), to(0) + 20, "Trade closes flat", "gv-s", "end")
            + _t(sc.x(5), to(-1200) - 9, "Intraday floor: up $800, stays there", "gv-t gv-lt", "start")
@@ -223,8 +220,7 @@ def size_ladder():
 
     grid = "".join(_line(x0, Y(c), x1, Y(c), "gv-grid") + _t(x0 - 8, Y(c) + 4, str(c), "gv-s", "end") for c in range(0, cmax + 1, 2))
     xt = "".join(_t(X(b), y1 + 18, f"${b:,}", "gv-s", "middle") for b in range(0, bmax + 1, 1000))
-    marks = "".join(f'<circle cx="{X(b):.1f}" cy="{Y(max(1, b // 700)):.1f}" r="4" class="gv-dot"/>' for b in (1200, 2000, 3500))
-    svg = (grid + f'<path d="{steps(500)}" class="gv-floor"/>' + f'<path d="{steps(700)}" class="gv-bal"/>' + marks
+    svg = (grid + f'<path d="{steps(500)}" class="gv-floor"/>' + f'<path d="{steps(700)}" class="gv-bal"/>'
            + _t(X(3500) - 8, Y(5) - 9, "$3,500 buffer → 5", "gv-t gv-gt", "end")
            + _t(X(1200), Y(1) + 22, "$1,200 → 1", "gv-t gv-gt", "middle")
            + _t(x1, y1 + 36, "Buffer (balance minus floor)", "gv-s", "end") + _t(x0 - 8, y0 - 10, "Contracts", "gv-s", "start"))
@@ -273,7 +269,7 @@ def orb_breakout():
     svg, sc = _range_chart(ORB_BREAK, 3, 20975, 21085, "Range high", "Range low", "Opening range: first 15 minutes",
                            ORB_TIMES, [(6, 21079, "Breakout: a candle closes above the high", "gv-t gv-lt", "middle")],
                            hi_idx={6})
-    svg += f'<circle cx="{sc.x(6):.1f}" cy="{sc.y(21042):.1f}" r="4.5" class="gv-mark"/>' + _line(sc.x(6), sc.y(21077), sc.x(6), sc.y(21049), "gv-lead")
+    svg += _line(sc.x(6), sc.y(21077), sc.x(6), sc.y(21049), "gv-lead")
     # range height bracket
     svg += _bracket(sc, 5, 21030, 20990, 20995, "40 points")
     return _fig(svg, "An opening range breakout, step by step",
