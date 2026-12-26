@@ -132,3 +132,9 @@
   s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
 })();
+
+// Count clicks on links marked data-ev (for example the free pass request button).
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('[data-ev]');
+  if (a && window.gtag) window.gtag('event', a.getAttribute('data-ev'), { transport_type: 'beacon' });
+});
