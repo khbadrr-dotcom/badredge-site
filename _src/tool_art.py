@@ -69,7 +69,7 @@ def home():
     bx, bw, yy = 254, 6, T
     for cls, cnt, lbl in (("pass", pas, "pass"), ("time", tim, "time out"), ("fail", fail, "fail")):
         h = (B - T) * cnt / n
-        s.append(f'<rect class="hf-seg {cls}" x="{bx}" y="{yy + 1.5:.1f}" width="{bw}" height="{max(h - 3, 4):.1f}" rx="3"/>')
+        s.append(f'<rect class="hf-seg {cls}" x="{bx}" y="{yy + 1.5:.1f}" width="{bw}" height="{max(h - 3, 4):.1f}" rx="1.5"/>')
         s.append(f'<text class="da-lbl hf-k {cls}" x="{bx + bw + 7}" y="{yy + h / 2 + 3:.1f}">{lbl}</text>')
         yy += h
     s.append(f'<text class="da-lbl" x="{bx}" y="{T - 10}">outcomes</text>')
