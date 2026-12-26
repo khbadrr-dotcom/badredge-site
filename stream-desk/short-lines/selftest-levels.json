@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-22",
+ "source": "Gold: OANDA XAUUSD scan (Mon day H 3690.31 L 3612.22 C 3619.10; Tue open 3621.835 at 23:00 UTC), read via Mac 22:52-23:05 UTC 21 Dec. Nasdaq: OANDA:NAS100USD 5m via TradingView connector 00:05 UTC 22 Dec (Mon H 28076.4 L 27707.6 C 27907.4, Tue open 27911.4).",
+ "gold": {
+  "yday_high": 3690.31,
+  "yday_low": 3612.22,
+  "yday_close": 3619.1,
+  "prev_low": 3627.76,
+  "monthly_open": 3628.69,
+  "week_high_last": 3747.66,
+  "week_low_last": 3613.65,
+  "week_mid_last": 3680.65,
+  "daily_open": 3621.84,
+  "typical_day": 94,
+  "typical_day_n": 269,
+  "typical_asia": 50,
+  "typical_tokyo": 26.1,
+  "weekly_open": 3662.58
+ },
+ "nas": {
+  "yday_high": 28076.4,
+  "yday_low": 27707.6,
+  "yday_close": 27907.4,
+  "prev_low": 27097.7,
+  "monthly_open": 27023.1,
+  "week_high_last": 27878.4,
+  "week_low_last": 25533.6,
+  "week_mid_last": 26706.0,
+  "daily_open": 27911.4,
+  "weekly_open": 27833.1,
+  "typical_day": 488,
+  "typical_day_n": 270,
+  "typical_asia": 188,
+  "typical_tokyo": 110
+ },
+ "notes": [
+  "Gold daily open 3621.84 sits 0.4 below yesterday's close 3619.10 + 2.7; yesterday low 3612.22 and last week low 3613.65 are 1.4 apart: label opposite sides.",
+  "Gold prev low 3627.76 and monthly open 3628.69 are 0.9 apart: label opposite sides."
+ ],
+ "events": [
+  {
+   "label": "Desk ends",
+   "utc": "2026-12-22T02:00:00Z"
+  }
+ ],
+ "cal": {
+  "gold": {
+   "binance": -5.6
+  },
+  "nas": {
+   "hl": 38
+  }
+ }
+}
