@@ -121,8 +121,7 @@ def two_ways(indicators=None, tools_art=""):
     pout = "".join(f"{'M' if i == 0 else 'L'}{X(i + nIn):.1f},{Y(v):.1f}" for i, v in enumerate(eq[nIn:]))
     spark = f'''<svg class="tw-spark" viewBox="0 0 {W} {H}" preserveAspectRatio="none"><defs><linearGradient id="twg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
     <rect x="{X(nIn):.1f}" y="2" width="{W - X(nIn):.1f}" height="{H - 4}" rx="6" class="tw-fz"/>
-    <path d="{pin}L{X(nIn):.1f},{H}L0,{H}Z" fill="url(#twg)"/><path d="{pin}" class="tw-eq"/><path d="{pout}" class="tw-fw"/>
-    <circle cx="{W}" cy="{Y(eq[-1]):.1f}" r="3.5" class="tw-tip"/></svg>'''
+    <path d="{pin}L{X(nIn):.1f},{H}L0,{H}Z" fill="url(#twg)"/><path d="{pin}" class="tw-eq"/><path d="{pout}" class="tw-fw"/></svg>'''
     tools = [("Prop Pass Simulator", "/tools/pass/"), ("Payout Simulator", "/tools/payout/"), ("Contract Sizing", "/tools/sizing/")]
     tl = "".join(f'<a href="{h}">{a}</a>' for a, h in tools)
     ind = [x for x in (indicators or []) if x[3]]

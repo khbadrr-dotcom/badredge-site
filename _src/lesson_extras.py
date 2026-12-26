@@ -122,7 +122,7 @@ def e1a():
     s = line(30, 104, 330, 104) + poly(P, "r")
     for d in (10, 25, 50):
         x, y = 30 + d * 5.2, 104 - (d / (100 - d)) * 100 * .9
-        s += dot(x, y, "r", 3) + txt(x - 8, y + 4, f"+{_f(round(d / (100 - d) * 100, 1))}%", "lr", "end")
+        s += txt(x - 8, y + 4, f"+{_f(round(d / (100 - d) * 100, 1))}%", "lr", "end")
         s += txt(x, 117, f"−{d}%", anchor="middle")
     return s + txt(30, 14, "gain needed", "lr")
 
@@ -165,8 +165,8 @@ def e6b():
     x = lambda w: 30 + (w - .2) * 1000
     y = lambda e: 70 - e * .5
     P = [(x(w / 100), y(450 * w / 100 - 150)) for w in range(20, 52, 2)]
-    s = line(30, 70, 330, 70) + poly(P, "g") + dot(x(1 / 3), 70, "q", 3) + txt(x(1 / 3), 88, "33%: zero", anchor="middle")
-    return s + dot(x(.4), y(30), "t", 3.5) + txt(x(.4) + 8, y(30) + 4, "40%: +$30", "lt") + txt(30, 112, "win rate, same $300 / $150")
+    s = line(30, 70, 330, 70) + poly(P, "g") + txt(x(1 / 3), 88, "33%: zero", anchor="middle")
+    return s + txt(x(.4) + 8, y(30) + 4, "40%: +$30", "lt") + txt(30, 112, "win rate, same $300 / $150")
 
 def e7a():
     return hb([("2% a trade", 18.3, "r", "−18.3%"), ("1% a trade", 9.6, "r", "−9.6%"), ("0.5% a trade", 4.9, "r", "−4.9%")]) + txt(118, 116, "after ten losses in a row")
@@ -192,7 +192,7 @@ def e9a():
     P = [(30, 70), (70, 60), (110, 34), (150, 26), (190, 44), (230, 58), (290, 64)]
     s = poly(P, "g") + line(30, 104, 150, 104, "q", dash=True) + line(150, 88, 330, 88, "r", dash=True)
     s += line(30, 104, 290, 104, "t", dash=True) + line(290, 100, 330, 100, "t", dash=True)
-    return s + txt(334, 84, "intraday", "lr", "end") + txt(334, 116, "end of day", "lt", "end") + dot(290, 64, "g", 3) + txt(290, 56, "close", "lg", "middle")
+    return s + txt(334, 84, "intraday", "lr", "end") + txt(334, 116, "end of day", "lt", "end") + txt(290, 56, "close", "lg", "middle")
 
 def e9b():
     return hb([("intraday", 700, "r", "$700 room"), ("end of day", 2000, "t", "$2,000 room")]) + txt(118, 112, "same trade, closed at $50,200")
@@ -219,7 +219,7 @@ def e12a():
     P = [(xs(r / 10), ys(100 / (1 + r / 10))) for r in range(5, 31)]
     s = line(40, 108, 300, 108) + poly(P, "g")
     for r in (.5, 1, 2):
-        s += dot(xs(r), ys(100 / (1 + r)), "g", 3) + txt(xs(r) + 6, ys(100 / (1 + r)) - 4, f"{_f(round(100 / (1 + r), 1))}%", "lg")
+        s += txt(xs(r) + 6, ys(100 / (1 + r)) - 4, f"{_f(round(100 / (1 + r), 1))}%", "lg")
     return s + txt(300, 118, "reward ÷ risk", anchor="end")
 
 def e12b():
@@ -372,9 +372,6 @@ def e26a():
 def e26b():
     P = walk(31, 30, 20, 340, 50, 0, 9, 10, 110)
     s = line(20, 70, 340, 70, "r", dash=True) + poly(P, "q")
-    for x, y in P:
-        if y >= 70:
-            s += dot(x, y, "r", 3)
     return s + txt(340, 116, "wide range, tight stop", "lr", "end")
 
 def e27a():
@@ -526,8 +523,6 @@ def e43b():
 def e44a():
     P = steps([0, 1, -2, -1, -1, -1], y0=50, k=10)
     s = poly(P, "g")
-    for x, y in P:
-        s += dot(x, y, "g", 3)
     return s + txt(336, 116, "example: rule breaks per week", anchor="end")
 
 def e44b():
