@@ -9,6 +9,8 @@ Imported by build.py. Content rules (from Khaled, 2026-11-12):
 
 import json
 import re
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import tracker
 import studies
@@ -789,6 +791,17 @@ PAPER_NOTE = ('<p class="paper-note">Included in the public research paper '
               '<a href="/research/profitable-backtests/">Do Profitable Backtests Survive?</a></p>')
 
 
+def _shot(p):
+    """Sample-trade chart (real 15m bars, most recent trade in the study) for the paper candidates."""
+    if p[3] not in PAPER_SLUGS:
+        return ""
+    f = p[0].replace("&amp;", "and").lower().replace(" ", "-")
+    if not os.path.exists(os.path.join(ROOT, "assets", "bt", f + ".webp")):
+        return ""
+    return (f'<img class="pc-shot" src="/assets/bt/{f}.webp" alt="{p[0]}: most recent trade in the study on a 15-minute chart" '
+            'width="960" height="492" loading="lazy" decoding="async">')
+
+
 def pick_cards(slug):
     cards = []
     for p in PICKS:
@@ -796,7 +809,7 @@ def pick_cards(slug):
             continue
         cards.append(f"""<div class="pick-card">
   <div class="pc-head"><b>{p[0]}</b><span>{p[1]} · {p[2]} chart</span></div>
-  {PAPER_NOTE if p[3] in PAPER_SLUGS else ""}
+  {PAPER_NOTE if p[3] in PAPER_SLUGS else ""}{_shot(p)}
   {split_bar(p[5])}
   <dl class="pc-k">
     <div><dt>Profit factor</dt><dd>{p[6]:.2f}</dd></div>

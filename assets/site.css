@@ -2007,3 +2007,4 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 .paper-note { margin: 6px 0 0; color: var(--dim); font: 400 11px/1.4 var(--mono); letter-spacing: .02em; }
 .paper-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pick-card .paper-note { margin: 2px 0 8px; font-size: 10.5px; }
+.pick-card .pc-shot{display:block;width:100%;height:auto;margin:4px 0 10px;border-radius:8px;border:1px solid var(--line-2)}
