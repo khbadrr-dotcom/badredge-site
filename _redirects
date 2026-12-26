@@ -34,3 +34,9 @@
 /x /?utm_source=x&utm_medium=social&utm_campaign=profile 302
 /th /?utm_source=threads&utm_medium=social&utm_campaign=profile 302
 /tv /?utm_source=tradingview&utm_medium=social&utm_campaign=profile 302
+/desk/yt /desk/?utm_source=youtube&utm_medium=video&utm_campaign=pass 302
+/desk/live /desk/?utm_source=youtube&utm_medium=live&utm_campaign=pass 302
+/desk/ig /desk/?utm_source=instagram&utm_medium=social&utm_campaign=pass 302
+/desk/tt /desk/?utm_source=tiktok&utm_medium=social&utm_campaign=pass 302
+/desk/tv /desk/?utm_source=tradingview&utm_medium=signature&utm_campaign=pass 302
+/desk/x /desk/?utm_source=x&utm_medium=social&utm_campaign=pass 302
