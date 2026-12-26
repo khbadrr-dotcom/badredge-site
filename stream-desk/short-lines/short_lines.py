@@ -103,9 +103,10 @@ def compose(f, mins_to_update, rnd):
                 f"The day has moved {f['rng']} so far, out of a typical {f['typ']}.",
                 f"Range so far {f['rng']}, about {f['rng_pct']} percent of a normal day."]))
     unit = 'minute' if mins_to_update == 1 else 'minutes'
-    parts.append(rnd.choice([f"Full update in {mins_to_update} {unit}.",
-                             f"The full {name} update is {mins_to_update} {unit} away.",
-                             f"More in the full update, {mins_to_update} {unit} from now."]))
+    parts.append(f"Full update in {mins_to_update} {unit}.")
+    # keep it under ~19 s at the clone's pace (~2.4 words/s): drop the range sentence if long
+    if len(' '.join(parts).split()) > 42 and 'typ' in f:
+        parts.pop(-2)
     return ' '.join(parts)
 
 
@@ -161,7 +162,7 @@ def selftest():
             words = len(txt.split())
             worst = max(worst, words)
             print(f"{sched} {h} [{m}] {words} words, {len(txt)} chars: {txt}")
-    assert worst <= 60, 'line too long for 20 s'
+    assert worst <= 42, 'line too long for 20 s'
     print('selftest ok')
 
 
