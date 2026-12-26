@@ -2012,3 +2012,4 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 /* 26 Dec (Khaled): no dot on any chart line, anywhere on the site. Lines end clean; the method steps are short ticks. */
 .door-art .da-node { stroke-width: 2; stroke-linecap: round; }
 .door-art .da-node.on { stroke-width: 2.4; }
+.fx-now::after, .hb-bar::after { content: none; display: none; }
