@@ -161,7 +161,7 @@ def og_cards():
         "/tools/pass/": ("Prop Pass", "Simulator", "Free tool · pass odds", free),
         "/tools/payout/": ("Payout", "Simulator", "Free tool · payout timing", free),
         "/tools/sizing/": ("Contract", "Sizing", "Free tool · size against the max loss", free),
-        "/tools/indicators/": ("Free", "indicators.", "Open-source · TradingView", free),
+        "/tools/indicators/": ("TradingView", "indicators.", "Open source and invite-only", "TRADINGVIEW"),
         "/guides/": ("Guides for", "prop traders.", "Free guides", free),
         "/guides/trailing-drawdown/": ("Trailing", "drawdown", "Guide · 8 min read", free),
         "/guides/prop-evaluation-math/": ("Evaluation", "math", "Guide · 9 min read", free),
@@ -992,20 +992,34 @@ def ind_cards(items):
 LOCK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7V5.2a3 3 0 0 1 6 0V7"/><rect x="3.2" y="7" width="9.6" height="7" rx="1.6"/></svg>'
 
 
-def invite_band(head=True):
+def invite_band(head=True, panel=False):
     """Invite-only tools: the same cards as the free gallery, with a request-access action."""
     top = f"""<div class="inv-head">
-    <div><span class="eyebrow">On request</span>
+    <div><span class="eyebrow">{f"{len([i for i in INVITE_INDICATORS if i[3]])} tools" if panel else "On request"}</span>
     <h2>Invite-only <span class="gold">tools.</span></h2>
     <p>Closed-source tools on TradingView. Each one counts what happened on the symbol and timeframe you are viewing. Access is added to your TradingView username on request.</p></div>
     <div class="inv-act"><a class="btn primary" href="{ACCESS_MAIL}">Request access</a><small>Opens an email to hello@badredge.com</small></div>
   </div>""" if head else '<h2 class="eyebrow inv-count">Six tools</h2>'
-    return f"""<section class="inv" id="invite-only"><div class="wrap">
+    attrs = ' class="inv acc-panel" id="invite-only" role="tabpanel" aria-labelledby="tab-invite-only"' if panel else ' class="inv" id="invite-only"'
+    return f"""<section{attrs}><div class="wrap">
   {top}
   <div class="ind-grid inv-grid">
     {ind_cards(INVITE_INDICATORS)}
   </div>
 </div></section>"""
+
+
+# Free / invite-only switch on the Indicators page (Khaled 26 Dec: tell the two apart at a glance).
+# Without JavaScript the tabs are plain anchor links and both panels stay visible.
+ACCESS_TABS_JS = '''<script>(function(){var tabs=document.querySelectorAll('.acc-tab');if(!tabs.length)return;
+var ids=['free','invite-only'];document.querySelector('.acc').classList.add('js');
+function pick(id,push){if(ids.indexOf(id)<0)id='free';tabs.forEach(function(t){var on=t.getAttribute('data-tab')===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+ids.forEach(function(i){var p=document.getElementById(i);if(p)p.hidden=i!==id});if(push&&history.replaceState)history.replaceState(null,'','#'+id);
+if(push&&acc.classList.contains('stuck')){var h=document.querySelector('.page-head');scrollTo(0,h.offsetTop+h.offsetHeight-64)}}
+var acc=document.querySelector('.acc');function st(){acc.classList.toggle('stuck',acc.getBoundingClientRect().top<=65)}addEventListener('scroll',st,{passive:true});st();
+tabs.forEach(function(t,n){t.addEventListener('click',function(e){e.preventDefault();pick(t.getAttribute('data-tab'),true)});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var o=tabs[(n+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];o.focus();pick(o.getAttribute('data-tab'),true)}})});
+pick(location.hash.slice(1),false);window.addEventListener('hashchange',function(){pick(location.hash.slice(1),false)})})();</script>'''
 
 
 def indicators():
@@ -1018,11 +1032,23 @@ def indicators():
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">On TradingView</span>
   <h1><span class="gold">Indicators.</span></h1>
-  <p class="lede">Pine Script v6 indicators built from the research families. {live} are free and open source, {inv} are invite-only.</p>
+  <p class="lede">Pine Script v6 indicators built from the research families. Open-source ones are free to add from TradingView. Invite-only ones are closed-source and added to your username on request.</p>
   <div class="hero-actions"><a class="btn primary" href="{TV_PROFILE}" target="_blank" rel="noopener">Follow on TradingView</a></div>
 </div></section>
-<section><div class="wrap">
-  <div class="inv-head free-head"><div><span class="eyebrow">Free on TradingView</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
+<div class="acc"><div class="wrap">
+  <div class="acc-tabs" role="tablist" aria-label="Indicator access">
+    <a class="acc-tab" href="#free" role="tab" id="tab-free" data-tab="free" aria-controls="free" aria-selected="true">
+      <span class="acc-k">Free on TradingView</span>
+      <span class="acc-t">Open source <b>{live}</b></span>
+      <span class="acc-d">Add from the script page. Code is public.</span></a>
+    <a class="acc-tab inv-tab" href="#invite-only" role="tab" id="tab-invite-only" data-tab="invite-only" aria-controls="invite-only" aria-selected="false">
+      <span class="acc-k">{LOCK_SVG}Access on request</span>
+      <span class="acc-t">Invite-only <b>{inv}</b></span>
+      <span class="acc-d">Closed-source desk tools, added to your TradingView username.</span></a>
+  </div>
+</div></div>
+<section class="acc-panel" id="free" role="tabpanel" aria-labelledby="tab-free"><div class="wrap">
+  <div class="inv-head free-head"><div><span class="eyebrow">{live} indicators</span><h2>Open-source <span class="gold">indicators.</span></h2></div></div>
   <div class="ind-filter" role="group" aria-label="Filter indicators by family">{"".join(chips)}</div>
   <div class="ind-grid" id="free-grid">
     {ind_cards(FREE_INDICATORS)}
@@ -1031,7 +1057,8 @@ def indicators():
   {IND_FILTER_JS}
   <p class="note" style="margin-top:28px;max-width:820px">Markers show what happened on a closed bar. They are not signals, and nothing here is financial advice. Charts are illustrations drawn from each script's own values on real bars.</p>
 </div></section>
-{invite_band()}
+{invite_band(panel=True)}
+{ACCESS_TABS_JS}
 {launch_list()}
 """
     return page("/tools/indicators/", "TradingView indicators", "Pine Script v6 indicators for futures traders on TradingView: free open-source tools for opening ranges, Initial Balance and key levels, and invite-only desk tools.", "/tools/indicators/", body)

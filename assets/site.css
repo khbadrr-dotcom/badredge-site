@@ -2013,3 +2013,33 @@ html[data-theme="light"] .ft-mail { color: var(--accent); }
 .door-art .da-node { stroke-width: 2; stroke-linecap: round; }
 .door-art .da-node.on { stroke-width: 2.4; }
 .fx-now::after, .hb-bar::after { content: none; display: none; }
+
+/* Indicators: free / invite-only switch (26 Dec). Without JS the tabs are anchors and both panels show. */
+.acc { position: sticky; top: 64px; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.acc-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.acc-tab { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 24px 18px 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; }
+.acc-tab + .acc-tab { padding-left: 24px; border-left: 1px solid var(--line); }
+.acc-k { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.acc-k svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.acc-t { font: 600 22px/1.15 var(--sans); letter-spacing: -.01em; color: var(--text-2); }
+.acc-t b { font: 500 14px/1 var(--mono); color: var(--dim); margin-left: 6px; vertical-align: 3px; }
+.acc-d { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.acc-tab:hover .acc-t { color: var(--text); }
+.acc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.acc.js .acc-tab[aria-selected="true"] { border-bottom-color: var(--text-2); }
+.acc.js .acc-tab[aria-selected="true"] .acc-t { color: var(--text); }
+.acc.js .inv-tab[aria-selected="true"] { border-bottom-color: var(--accent); }
+.acc.js .inv-tab[aria-selected="true"] .acc-k, .acc.js .inv-tab[aria-selected="true"] .acc-t b { color: var(--accent-2); }
+.acc + .acc-panel { padding-top: 56px; }
+.acc.js ~ .inv.acc-panel { padding-top: 56px; }
+.acc-panel[hidden] { display: none; }
+.acc.stuck .acc-tab { padding-top: 12px; padding-bottom: 12px; gap: 4px; }
+.acc.stuck .acc-d { display: none; }
+.acc.stuck .acc-t { font-size: 18px; }
+@media (max-width: 720px) {
+  .acc-tab { padding: 14px 12px 14px 0; gap: 4px; }
+  .acc-tab + .acc-tab { padding-left: 14px; }
+  .acc-t { font-size: 18px; }
+  .acc-d { display: none; }
+  .acc-k { font-size: 10px; letter-spacing: .08em; }
+}
