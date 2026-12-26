@@ -161,8 +161,7 @@ def _spark(eq, w, h, cls, area=False):
     pts = [(i / n * w, 2 + (hi - v) / ((hi - lo) or 1) * (h - 4)) for i, v in enumerate(eq)]
     d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     fill = f'<path class="pk-area" d="{d}L{w},{h}L0,{h}Z"/>' if area else ""
-    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{fill}<path class="pk-ln" d="{d}"/>'
-            f'<circle class="pk-tip" cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="2.5"/></svg>')
+    return (f'<svg class="{cls}" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{fill}<path class="pk-ln" d="{d}"/></svg>')
 
 
 # Strategy table: sort pills, a Ranked / By market view, and the family filter from the cards above.
