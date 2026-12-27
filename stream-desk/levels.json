@@ -1,52 +1,53 @@
 {
- "date": "2026-12-24",
- "source": "Built 22:15 UTC 23 Dec by the Wed day thread. Gold: Mac pack (Binance XAUUSDT -5.6) Wed O 3601.54 H 3627.89 L 3569.49 C 3626.81; Thu daily open provisional 3626.81 (22:00Z), refresh at 23:00Z reopen. Nasdaq: NQ=F -262.0 (basis +-10) Wed H 27943.0 L 27323.0 C 27919.2; daily open provisional = Wed close; verify with OANDA:NAS100USD 1D via TV connector after 00:00Z. Value area (yday_poc/vah/val): CME GC=F/NQ=F 5m volume 23:00Z Tue-22:00Z Wed, 70% VA, gold bins $1 basis GC-12.1, nas bins 5 pts basis NQ-262.",
+ "date": "2026-12-28",
+ "source": "Built 28 Dec ~02:05 Riyadh by the Mon day session. New week. OANDA:XAUUSD and OANDA:NAS100USD via TradingView connector (1h + 5m). Yesterday = Thu 24 Dec session (23:00Z Wed to the early close; no Fri trading). Prev low = Wed 23. Last week = 21-24 Dec. Weekly + daily open = first bar after the 23:00Z Sunday reopen. Value area: gold from OANDA 5m tick volume (Yahoo GC=F 5m had no bars 05:00-14:00Z), $1 bins, 70% VA; Nasdaq from Yahoo NQ=F 5m volume (London hours missing, US session complete), 5 pt bins, basis NQ-255 (H and L both matched OANDA at 255).",
  "gold": {
-  "yday_high": 3627.89,
-  "yday_low": 3569.49,
-  "yday_close": 3626.81,
-  "prev_low": 3567.93,
+  "yday_high": 3662.57,
+  "yday_low": 3606.64,
+  "yday_close": 3637.04,
+  "prev_low": 3567.98,
   "monthly_open": 3628.69,
-  "week_high_last": 3747.66,
-  "week_low_last": 3613.65,
-  "week_mid_last": 3680.65,
-  "daily_open": 3626.81,
+  "week_high_last": 3690.31,
+  "week_low_last": 3567.93,
+  "week_mid_last": 3629.12,
+  "daily_open": 3637.04,
   "typical_day": 94,
   "typical_day_n": 269,
   "typical_asia": 50,
   "typical_tokyo": 26.1,
-  "weekly_open": 3662.58,
-  "yday_poc": 3608.4,
-  "yday_vah": 3612.9,
-  "yday_val": 3583.9
+  "weekly_open": 3637.04,
+  "yday_poc": 3633.5,
+  "yday_vah": 3650.0,
+  "yday_val": 3621.0
  },
  "nas": {
-  "yday_high": 27944.3,
-  "yday_low": 27327.0,
-  "yday_close": 27941.3,
-  "prev_low": 27316.4,
+  "yday_high": 28134.2,
+  "yday_low": 27803.2,
+  "yday_close": 27987.2,
+  "prev_low": 27327.0,
   "monthly_open": 27023.1,
-  "week_high_last": 27878.4,
-  "week_low_last": 25533.6,
-  "week_mid_last": 26706.0,
-  "daily_open": 27943.5,
-  "weekly_open": 27833.1,
+  "week_high_last": 28134.2,
+  "week_low_last": 27316.4,
+  "week_mid_last": 27725.3,
+  "daily_open": 27953.2,
+  "weekly_open": 27953.2,
   "typical_day": 488,
   "typical_day_n": 270,
   "typical_asia": 188,
   "typical_tokyo": 110,
-  "yday_poc": 27665.5,
-  "yday_vah": 27778.0,
-  "yday_val": 27463.0
+  "yday_poc": 28087.5,
+  "yday_vah": 28120.0,
+  "yday_val": 27995.0
  },
  "notes": [
-  "Prev low = Tue low (gold 3567.93, nas 27316.4). Monthly open, weekly open, last week H/L/50% unchanged. Thu 24 Dec: US cash closes 18:00Z, NQ halts 18:15Z, GC 18:45Z.",
-  "Thu thread 02:10 Riyadh: gold daily open confirmed 3626.81 (Mac pack, 22:00Z bar). Nasdaq daily open set 27926.6 (OANDA widget at 23:02Z reopen, Mac check). Nasdaq yday close kept 27919.2 (Yahoo pre-halt 27936.5 differs; TV connector over limit)."
+  "Mon 28 Dec: Nasdaq last week high = Thu high 28134.2 (same line). Gold last week 50% 3629.12 sits next to monthly open 3628.69.",
+  "Thu close gold 3637.04 / Nasdaq 27987.2 (last bar before the early-close halt).",
+  "02:05 Riyadh: Nasdaq weekly + daily open 27953.2 = OANDA 23:00Z bar. Gold OANDA had printed no new bar by 23:05Z; weekly + daily open PROVISIONAL = Thu close 3637.04, recheck at first gold bar."
  ],
  "events": [
   {
    "label": "Desk ends",
-   "utc": "2026-12-24T18:00:00Z"
+   "utc": "2026-12-28T02:00:00Z"
   }
  ],
  "cal": {
