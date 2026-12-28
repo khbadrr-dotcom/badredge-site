@@ -188,9 +188,9 @@ function tick(){
   $('clk').innerHTML=[['Tokyo','Asia/Tokyo'],['London','Europe/London'],['New York','America/New_York']].map(([n,z])=>`<span>${n}<b>${hm(z)}</b></span>`).join('');
   if(!S)return;const now=Date.now();
   const all=[...(S.events||[]),...((S.events_next||[]).filter(e=>e.high))].filter(e=>Date.parse(e.utc)>now).sort((a,b)=>Date.parse(a.utc)-Date.parse(b.utc));
-  const hiSoon=all.find(e=>e.high&&Date.parse(e.utc)-now<3*3600000);const ev=hiSoon||all[0];
+  const hiSoon=all.find(e=>e.high&&Date.parse(e.utc)-now<3*3600000);const ev=hiSoon;
   if(ev){const m=Math.round((Date.parse(ev.utc)-now)/60000),h=Math.floor(m/60);$('cd').className='cd'+(ev.high?' hi':'');
-    $('cd').innerHTML=`${ev.high?'<span class="hb">High impact</span>':''}<span>${ev.label} in</span> ${h?h+' h ':''}${m%60} min`}else $('cd').innerHTML='';
+    $('cd').innerHTML=`${ev.high?'<span class="hb">High impact</span>':''}<span>${ev.label} in</span> ${h?h+' h ':''}${m%60} min`}else{const t=new Date(),sl=300-((t.getUTCMinutes()%5)*60+t.getUTCSeconds())+5,r=sl>300?sl-300:sl;$('cd').className='cd';$('cd').innerHTML=`<span>Voice update every 5 minutes</span> \u00b7 next in ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`}
 }
 function bar(up,lean,cls){const a=lean?'#4FB8A0':'#5A5F66',b=lean?'#E07A6C':'#3A3F45';return `<div class="bar ${cls||''}"><i style="width:${up}%;background:${a}"></i><u style="background:${b}"></u></div>`}
 function render(){
