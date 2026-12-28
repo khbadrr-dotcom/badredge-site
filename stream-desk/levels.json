@@ -1,53 +1,51 @@
 {
- "date": "2026-12-28",
- "source": "Built 28 Dec ~02:05 Riyadh by the Mon day session. New week. OANDA:XAUUSD and OANDA:NAS100USD via TradingView connector (1h + 5m). Yesterday = Thu 24 Dec session (23:00Z Wed to the early close; no Fri trading). Prev low = Wed 23. Last week = 21-24 Dec. Weekly + daily open = first bar after the 23:00Z Sunday reopen. Value area: gold from OANDA 5m tick volume (Yahoo GC=F 5m had no bars 05:00-14:00Z), $1 bins, 70% VA; Nasdaq from Yahoo NQ=F 5m volume (London hours missing, US session complete), 5 pt bins, basis NQ-255 (H and L both matched OANDA at 255).",
+ "date": "2026-12-29",
+ "source": "Built 29 Dec ~02:10 Riyadh by the Tue day session. TradingView connector at its daily cap, so: gold H/L = OANDA:XAUUSD from the Mon desk's connector reads (3648.85/3582.17); gold close + daily open from the Mac OANDA tick log (rt-log; open = first moving tick 23:05Z, 3591.80, provisional). Nasdaq low = OANDA NAS100USD 15m (Mac file), high = Yahoo NQ=F 28283 minus basis 240 (estimate), close + open from Mac PEPPERSTONE:NAS100 ticks (tracks OANDA within ~2 pts at the low). VA/POC = Yahoo GC=F / NQ=F 5m volume, 70% VA, minus basis 12 (gold) / 240 (Nasdaq). Prev low = Thu 24. Weekly/last week/monthly unchanged.",
  "gold": {
-  "yday_high": 3662.57,
-  "yday_low": 3606.64,
-  "yday_close": 3637.04,
-  "prev_low": 3567.98,
+  "yday_high": 3648.85,
+  "yday_low": 3582.17,
+  "yday_close": 3594.39,
+  "prev_low": 3606.64,
   "monthly_open": 3628.69,
   "week_high_last": 3690.31,
   "week_low_last": 3567.93,
   "week_mid_last": 3629.12,
-  "daily_open": 3636.18,
+  "daily_open": 3591.8,
   "typical_day": 94,
   "typical_day_n": 269,
   "typical_asia": 50,
   "typical_tokyo": 26.1,
   "weekly_open": 3636.18,
-  "yday_poc": 3633.5,
-  "yday_vah": 3650.0,
-  "yday_val": 3621.0
+  "yday_poc": 3592.5,
+  "yday_vah": 3606.0,
+  "yday_val": 3586.0
  },
  "nas": {
-  "yday_high": 28134.2,
-  "yday_low": 27803.2,
-  "yday_close": 27987.2,
-  "prev_low": 27327.0,
+  "yday_high": 28043.0,
+  "yday_low": 27620.7,
+  "yday_close": 27963.8,
+  "prev_low": 27803.2,
   "monthly_open": 27023.1,
   "week_high_last": 28134.2,
   "week_low_last": 27316.4,
   "week_mid_last": 27725.3,
-  "daily_open": 27953.2,
+  "daily_open": 27967.7,
   "weekly_open": 27953.2,
   "typical_day": 488,
   "typical_day_n": 270,
   "typical_asia": 188,
   "typical_tokyo": 110,
-  "yday_poc": 28087.5,
-  "yday_vah": 28120.0,
-  "yday_val": 27995.0
+  "yday_poc": 27837.5,
+  "yday_vah": 27915.0,
+  "yday_val": 27755.0
  },
  "notes": [
-  "Mon 28 Dec: Nasdaq last week high = Thu high 28134.2 (same line). Gold last week 50% 3629.12 sits next to monthly open 3628.69.",
-  "Thu close gold 3637.04 / Nasdaq 27987.2 (last bar before the early-close halt).",
-  "02:15 Riyadh: weekly + daily open = OANDA 23:00Z bar open, gold 3636.18, Nasdaq 27953.2 (TradingView connector)."
+  "Tue 29 Dec: yesterday = Mon 28 session (23:00Z Sun to 22:00Z Mon). Recheck yday_high Nasdaq and gold daily open against OANDA when the TradingView connector is back."
  ],
  "events": [
   {
    "label": "Desk ends",
-   "utc": "2026-12-28T02:00:00Z"
+   "utc": "2026-12-29T02:00:00Z"
   }
  ],
  "cal": {
