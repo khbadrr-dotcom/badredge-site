@@ -1,7 +1,7 @@
 {
  "desk": "london",
- "text": "Does gold climb toward 3,606, or come back down to test 582?",
- "nas": "Does Nasdaq hold above 803 and push toward 888, or slip back under it?",
+ "text": "Does Nasdaq hold above 803 and push back toward 882, or slip back under 803?",
+ "nas": "Does Nasdaq hold above 803 and push back toward 882, or slip back under 803?",
  "gold": "Does gold climb toward 3,606, or come back down to test 582?",
  "tokyo": "Does gold climb back to 3,612, or slip back under 3,600?"
 }
