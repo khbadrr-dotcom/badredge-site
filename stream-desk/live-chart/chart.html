@@ -383,7 +383,7 @@ function mergeSnapshot(rows) {
 var adapter = null, conn = null, busy = false, fails = 0, lastPollAt = 0, lastSyncAt = 0, lastConnAt = 0, backoff = 1000;
 
 function setCaption() {
-  var parts = ['5-minute candles', 'Riyadh time (GMT+3)'.replace('+3', (TZ_H >= 0 ? '+' : '') + TZ_H).replace('Riyadh time', TZ_H === 3 ? 'Riyadh time' : 'Time')];
+  var parts = ['5-minute candles'];
   if (adapter) {
     var s = 'Price: ' + adapter.label;
     if (offset) s += ', shifted ' + (offset > 0 ? '+' : '\u2212') + Math.abs(offset).toFixed(MK.dp) + ' to match OANDA';
