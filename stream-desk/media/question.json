@@ -1,7 +1,7 @@
 {
  "desk": "ny",
- "text": "After the spike, which way does gold settle?",
- "nas": "Before the cash open, does Nasdaq get back to yesterday's close at 963?",
+ "text": "At the cash open, does Nasdaq break one side of the first box, or both?",
+ "nas": "At the cash open, does Nasdaq break one side of the first box, or both?",
  "gold": "After the spike, which way does gold settle?",
  "tokyo": "Does gold climb back to 3,612, or slip back under 3,600?"
 }
