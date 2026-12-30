@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper trade panel</title>
+<!-- Badr Edge live paper desk panel v3, 30 Dec 2026. OBS browser source, local file, transparent.
+     Market: ?mk=gold or ?mk=nas, or "nas" in the file name.
+     Size:   default 560x230. ?size=lg, or "-lg" in the file name, gives 680x300.
+     Reads paper-state.json (written by paper_engine.py in this folder) every 5 s, falls back to paper-state.js.
+     Paper only. No times or time zones shown. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{
+  --w:560px; --h:230px; --px:16px; --pt:10px; --pb:8px;
+  --tag:11px; --hero:35px; --heroL:15px; --day:37px;
+  --rowh:42px; --pill:17px; --pillw:74px; --lab:10.5px; --lv:25px; --pl:31px;
+  --bar:5px; --bl:14px; --msg:21px; --nx:14px; --chip:15.5px; --chipn:19px; --chiph:30px; --foot:10.5px;
+  --g1:7px; --g2:5px;
+  --up:#4FB8A0; --dn:#E07A6C; --gold:#C9A44C; --ink:#ECE9E2; --mut:#9A9EA6; --dim:#7C8088;
+}
+html.lg{
+  --w:680px; --h:300px; --px:20px; --pt:14px; --pb:11px;
+  --tag:13px; --hero:45px; --heroL:19px; --day:48px;
+  --rowh:54px; --pill:21px; --pillw:92px; --lab:12.5px; --lv:32px; --pl:40px;
+  --bar:6px; --bl:16px; --msg:26px; --nx:17px; --chip:18px; --chipn:21px; --chiph:35px; --foot:12.5px;
+  --g1:10px; --g2:7px;
+}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);width:var(--w);height:var(--h);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.card{position:absolute;left:0;top:0;width:var(--w);height:var(--h);box-sizing:border-box;border-radius:14px;
+  background:linear-gradient(180deg,rgba(22,25,31,.93),rgba(12,14,18,.93));backdrop-filter:blur(10px);
+  border:1px solid rgba(201,164,76,.5);box-shadow:0 8px 28px rgba(0,0,0,.5);
+  padding:var(--pt) var(--px) var(--pb);display:flex;flex-direction:column;overflow:hidden}
+.pos{color:var(--up)}.neg{color:var(--dn)}.flat{color:var(--ink)}
+.hidden{display:none !important}
+/* header: tag line, then the day score and day P&L as the hero */
+.tagrow{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--tag);letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;line-height:1.2;white-space:nowrap}
+.tag{color:var(--gold)}.scope{color:var(--dim);font-weight:500}
+.hero{display:flex;justify-content:space-between;align-items:baseline;line-height:1.08;margin-top:1px;white-space:nowrap}
+.wl{font-size:var(--hero);font-weight:700;letter-spacing:-.01em}
+.wl .lbl{font-size:var(--heroL);font-weight:600;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;margin-right:.6em}
+.wl .l{margin-left:.32em}
+.day{font-size:var(--day);font-weight:700;letter-spacing:-.01em}
+.rule{height:1px;background:linear-gradient(90deg,rgba(201,164,76,.55),rgba(201,164,76,.12));margin-top:var(--g2);flex:none}
+/* middle: open trades, or the last closed trade and the next setup */
+.mid.center{justify-content:center;padding-bottom:var(--chiph)}
+.mid{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:var(--g1);display:flex;flex-direction:column;gap:var(--g2)}
+.tr{display:flex;align-items:center;gap:12px;height:var(--rowh);flex:none}
+.pill{flex:none;width:var(--pillw);box-sizing:border-box;text-align:center;font-size:var(--pill);font-weight:700;
+  letter-spacing:.08em;padding:.42em 0;border-radius:7px;line-height:1}
+.pill.short{background:rgba(224,122,108,.16);color:#F0A397;border:1px solid rgba(224,122,108,.55)}
+.pill.long{background:rgba(79,184,160,.16);color:#86D6C2;border:1px solid rgba(79,184,160,.55)}
+.pill.closed{background:transparent;color:#B9B4AA;border:1px solid rgba(185,180,170,.4)}
+.tm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.lab{display:flex;gap:.7em;font-size:var(--lab);letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  line-height:1.25;white-space:nowrap;color:var(--mut)}
+.lab .st{flex:none;color:var(--gold)}
+.lab .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#CFCBC2}
+.lab .tl{flex:none;font-weight:500}
+.lv{font-size:var(--lv);font-weight:600;line-height:1.12;white-space:nowrap;letter-spacing:-.01em}
+.lv i{font-style:normal;color:var(--dim);font-weight:400;margin:0 .32em}
+.lv .txt{font-size:.74em;color:#C9C4BA;font-weight:500;letter-spacing:0}
+.pl{flex:none;font-size:var(--pl);font-weight:700;text-align:right;letter-spacing:-.01em;line-height:1}
+.track{flex:none;margin-top:2px}
+.bar{position:relative;height:var(--bar);border-radius:3px;
+  background:linear-gradient(90deg,rgba(224,122,108,.6),rgba(143,147,155,.25) 50%,rgba(79,184,160,.6))}
+.bar .px{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.bar .en{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--gold)}
+.bl{display:flex;justify-content:space-between;font-size:var(--bl);color:var(--mut);margin-top:5px;line-height:1.2;white-space:nowrap}
+.bl b{color:var(--ink);font-weight:600}
+.msg{font-size:var(--msg);font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.nx{font-size:var(--nx);color:#C9C4BA;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:none}
+.nx.one{-webkit-line-clamp:1}
+.nx b{color:var(--gold);font-weight:600}
+/* today's closed trades */
+.chips{display:flex;gap:8px;flex:none;margin-top:var(--g2);height:var(--chiph);overflow:hidden}
+.chip{flex:0 0 auto;min-width:0;display:flex;align-items:center;gap:.5em;box-sizing:border-box;height:100%;padding:0 .7em;
+  border-radius:7px;font-size:var(--chip);font-weight:500;white-space:nowrap;color:#D5D1C8;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.chip.w{border-color:rgba(79,184,160,.5);background:rgba(79,184,160,.11)}
+.chip.l{border-color:rgba(224,122,108,.55);background:rgba(224,122,108,.12)}
+.chip .cn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chip .cs{flex:none;color:var(--mut)}
+.chip b{flex:none;font-size:var(--chipn);font-weight:700}
+.chip.note{border-color:transparent;background:none;color:var(--dim);padding:0 0 0 .2em}
+.chips.fit .chip{flex-shrink:1}
+.foot{flex:none;margin-top:var(--g2);font-size:var(--foot);color:var(--dim);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="tagrow"><span class="tag" id="tag">Paper trade</span><span class="scope" id="scope"></span></div>
+  <div class="hero" id="hero"><div class="wl" id="wl"></div><div class="day" id="day"></div></div>
+  <div class="rule"></div>
+  <div class="mid" id="mid"></div>
+  <div class="chips" id="chips"></div>
+  <div class="foot" id="foot">Paper trade, no real money.</div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), FILE = decodeURIComponent(location.pathname.split('/').pop() || '');
+  var MK = (q.get('mk') === 'nas' || (!q.get('mk') && /nas/i.test(FILE))) ? 'nas' : 'gold';
+  var LG = q.get('size') === 'lg' || (!q.get('size') && /-lg/i.test(FILE));
+  if (LG) document.documentElement.className = 'lg';
+  var NAME = MK === 'gold' ? 'Gold' : 'Nasdaq', DP = MK === 'gold' ? 1 : 0;
+  var MINUS = '\u2212', ARROW = '\u2192', DOT = '\u00b7';
+  function $(id){ return document.getElementById(id); }
+  function num(v){ v = Number(v); return isFinite(v) ? v : null; }
+  function has(v){ return v !== null && v !== undefined && v !== '' && isFinite(Number(v)); }
+  function fmt(v){ return has(v) ? Number(v).toLocaleString('en-US', {minimumFractionDigits: DP, maximumFractionDigits: DP}) : '\u2013'; }
+  function money(v){ v = Math.round(num(v) || 0); return (v > 0 ? '+$' : v < 0 ? MINUS + '$' : '$') + Math.abs(v).toLocaleString('en-US'); }
+  function cls(v){ v = Math.round(num(v) || 0); return v > 0 ? 'pos' : v < 0 ? 'neg' : 'flat'; }
+  function el(tag, c, text){ var e = document.createElement(tag); if (c) e.className = c; if (text !== undefined && text !== null) e.textContent = text; return e; }
+  function full(s){ return String(s || '').replace(/^M(GC|NQ) /, '').replace(/^(Gold|Nasdaq) /i, ''); }
+  function shortName(t){
+    var s = full(t.strategy);
+    if (t.strat === 'band' || /^band call/i.test(s)) return 'Band';
+    if (/\bORB\b/i.test(s)) return 'ORB';
+    if (/kernel/i.test(s)) return 'Kernel';
+    return s.split(/\s+/).slice(0, 2).join(' ');
+  }
+  function sideOf(t){ return /short/i.test(t.side || '') ? 'Short' : 'Long'; }
+
+  // one trade as one line: side, name, entry -> target (or exit), P&L
+  function tradeRow(t, kind, tail){
+    var row = el('div', 'tr'), side = sideOf(t);
+    row.appendChild(el('div', 'pill ' + (kind === 'Open' ? side.toLowerCase() : 'closed'), side.toUpperCase()));
+    var tm = el('div', 'tm'), lab = el('div', 'lab');
+    lab.appendChild(el('span', 'st', kind));
+    lab.appendChild(el('span', 'nm', full(t.strategy) || 'Paper trade'));
+    if (tail) lab.appendChild(el('span', 'tl', tail));
+    var lv = el('div', 'lv');
+    lv.appendChild(el('span', '', fmt(t.entry)));
+    lv.appendChild(el('i', '', ARROW));
+    if (kind === 'Open') lv.appendChild(has(t.target) ? el('span', '', fmt(t.target)) : el('span', 'txt', 'Time exit'));
+    else lv.appendChild(el('span', '', fmt(t.exit)));
+    tm.appendChild(lab); tm.appendChild(lv); row.appendChild(tm);
+    row.appendChild(el('div', 'pl ' + cls(t.pnl), money(t.pnl)));
+    return row;
+  }
+  // stop on the left, target on the right, tick = live price, thin gold line = entry
+  function track(t, px){
+    var entry = num(t.entry), stop = has(t.stop) ? num(t.stop) : null, tgt = has(t.target) ? num(t.target) : null;
+    var lo = stop, hi = tgt;
+    if (lo === null && hi === null) return null;
+    if (hi === null) hi = entry + 2 * (entry - lo);
+    if (lo === null) lo = entry - (hi - entry);
+    if (!(hi - lo)) return null;
+    var f = function(v){ return Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 100 + '%'; };
+    var w = el('div', 'track'), bar = el('div', 'bar'), e = el('div', 'en'), p = el('div', 'px');
+    e.style.left = f(entry); bar.appendChild(e);
+    if (has(px)){ p.style.left = f(num(px)); bar.appendChild(p); }
+    w.appendChild(bar);
+    var bl = el('div', 'bl'), a = el('span'), b = el('span');
+    if (stop !== null){ a.appendChild(document.createTextNode('Stop ')); a.appendChild(el('b', '', fmt(stop))); }
+    else a.textContent = has(t.left) ? t.left + ' candles left' : 'No fixed stop';
+    if (tgt !== null){ b.appendChild(document.createTextNode('Target ')); b.appendChild(el('b', '', fmt(tgt))); }
+    else b.textContent = 'No fixed target';
+    bl.appendChild(a); bl.appendChild(b); w.appendChild(bl);
+    return w;
+  }
+  function chip(t){
+    var c = el('div', 'chip ' + (Math.round(num(t.pnl) || 0) < 0 ? 'l' : 'w'));
+    c.appendChild(el('span', 'cn', shortName(t)));
+    c.appendChild(el('span', 'cs', sideOf(t)));
+    c.appendChild(el('b', cls(t.pnl), money(t.pnl)));
+    return c;
+  }
+  function nextLines(mid, nx, max){
+    nx.slice(0, max).forEach(function(n){
+      var d = el('div', 'nx' + (nx.length > 1 && max > 1 ? ' one' : ''));
+      d.appendChild(el('b', '', (nx.length > 1 ? full(n.strategy) + ': ' : 'Next setup: ')));
+      d.appendChild(document.createTextNode(n.text || '')); mid.appendChild(d); });
+  }
+
+  function render(s){
+    var m = s && s.markets && s.markets[MK];
+    var mid = $('mid'), chips = $('chips');
+    $('tag').textContent = 'Paper trade ' + DOT + ' ' + NAME;
+    mid.innerHTML = ''; chips.innerHTML = ''; mid.className = 'mid';
+    if (!m || !m.ok){
+      $('hero').className = 'hero hidden'; chips.className = 'chips hidden'; $('scope').textContent = '';
+      mid.className = 'mid center';
+      mid.appendChild(el('div', 'msg', 'Paper trade feed reconnecting'));
+      var d = el('div', 'nx'); d.textContent = 'Today\u2019s score and trades return as soon as the feed is back.'; mid.appendChild(d);
+      $('foot').textContent = 'Paper trade, no real money.'; return;
+    }
+    var today = m.today || [], wins = num(m.wins) || 0, losses = num(m.losses) || 0;
+    var day = has(m.today_pnl) ? num(m.today_pnl) : today.reduce(function(a, t){ return a + (num(t.pnl) || 0); }, 0);
+    // hero: Today 6W 1L ........ +$142  (all strategies)
+    $('hero').className = 'hero'; chips.className = 'chips';
+    $('scope').textContent = 'All strategies';
+    var wl = $('wl'); wl.innerHTML = '';
+    wl.appendChild(el('span', 'lbl', 'Today'));
+    wl.appendChild(el('span', wins ? 'pos' : 'flat', wins + 'W'));
+    wl.appendChild(el('span', 'l ' + (losses ? 'neg' : 'flat'), losses + 'L'));
+    $('day').textContent = money(day); $('day').className = 'day ' + cls(day);
+
+    var stale = num(m.data_age_s) > (MK === 'gold' ? 1500 : 2100);
+    var ots = m.open_trades || (m.open_trade ? [m.open_trade] : []);
+    var nx = m.next || [], shown = 0, maxChips = 3;
+    if (ots.length && !stale){
+      if (ots.length === 1){
+        var t = ots[0];
+        mid.appendChild(tradeRow(t, 'Open', has(t.left) && has(t.stop) ? t.left + ' candles left' : ''));
+        var tk = track(t, m.last_price); if (tk) mid.appendChild(tk);
+      } else {
+        ots.slice(0, 2).forEach(function(t){
+          mid.appendChild(tradeRow(t, 'Open', has(t.stop) ? 'Stop ' + fmt(t.stop) : (has(t.left) ? t.left + ' candles left' : ''))); });
+      }
+    } else {
+      var off = m.carry_txt && m.offair && m.offair.length ? m.offair[m.offair.length - 1] : null;
+      var last = off || (today.length ? today[today.length - 1] : null);
+      var WHY = {'Target': 'Closed at target', 'Stop': 'Closed at stop', 'Time exit': 'Closed at time exit'};
+      if (stale) mid.appendChild(el('div', 'msg', 'Market closed or feed paused'));
+      if (last && !stale){
+        mid.appendChild(tradeRow(last, off ? 'Off air' : 'Last trade', WHY[last.why] || 'Closed'));
+        if (!off) shown = 1;
+        nextLines(mid, nx, 2);
+      } else if (stale){
+        nextLines(mid, nx, 1);
+      } else {
+        mid.appendChild(el('div', 'msg', 'No trade open'));
+        nextLines(mid, nx, 2);
+      }
+    }
+    // chips: today's closed trades, newest first, skipping the one already shown as a full line
+    var list = today.slice(0, today.length - shown).slice(-maxChips).reverse();
+    if (list.length) list.forEach(function(t){ chips.appendChild(chip(t)); });
+    else chips.appendChild(el('div', 'chip note', today.length ? 'No earlier closed trades today' : 'No closed trades yet today'));
+    var more = today.length - shown - list.length;
+    if (more > 0 && list.length) chips.appendChild(el('div', 'chip note', '+' + more + ' earlier'));
+    // never squeeze a chip: drop the "+N earlier" note first, then the oldest chip, until the line fits
+    while (chips.children.length > 1 && chips.scrollWidth > chips.clientWidth + 1) chips.removeChild(chips.lastChild);
+    chips.className = 'chips fit';
+    $('foot').textContent = 'Paper trade, no real money.' + (m.delayed ? ' Futures data, about 10 min delayed.' : '') + ' 1 micro contract per trade.';
+  }
+  function viaScript(){
+    var s = document.createElement('script'); s.src = 'paper-state.js?' + Date.now();
+    s.onload = function(){ try { render(window.PAPER_STATE); } catch (e) {} s.remove(); };
+    s.onerror = function(){ if (!window.__painted) render(null); s.remove(); };
+    document.body.appendChild(s);
+  }
+  function tick(){
+    fetch('paper-state.json?' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); })
+      .then(function(j){ render(j); window.__painted = true; }).catch(viaScript);
+  }
+  tick(); setInterval(tick, 5000);
+})();
+</script>
+</body>
+</html>
