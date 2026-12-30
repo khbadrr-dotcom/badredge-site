@@ -938,7 +938,7 @@ def home():
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Research</span><h2>Research, tested <span class="gold">in the open.</span></h2>
       <p class="lede">A public log of a futures research desk: the method, every strategy family tested and last year's results after costs. All of it is research and requires forward testing.</p></div>
-    {studies.feature()}
+    {studies.feature_pair()}
     <div class="grid-3">
       <a class="card reveal" href="/research/method/">{research_art('method')}<h3>Method</h3><p>Explore, lock, validate. Random-direction nulls, unseen years and real costs.</p><span class="go">Read the method</span></a>
       <a class="card reveal" href="/research/backtested/">{research_art('backtested')}<h3>Backtests</h3><p>Opening ranges, Initial Balance and more, with last year's results after costs.</p><span class="go">See the backtests</span></a>
