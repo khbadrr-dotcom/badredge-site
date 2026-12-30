@@ -45,3 +45,7 @@ Keep the variant IDs forever. Never reuse the ID of a removed variant.
 - No variant is recommended.
 - Entry rules, settings, code and raw market data are never published.
 - A DOI, SSRN number or index is mentioned only once it exists.
+
+## Second study: What Survives a Wider Search?
+
+`/research/wider-search/` is built by `_src/study_wider.py` (content and layout) and `wider_page()` in `studies.py`. It has no dataset and no live tracker: the paper PDF in `research/wider-search/files/` is the record, and the numbers on the page are copied from it. The first forward-test review is after 23 June 2027. The home page and the research index show this study as the newest; the research index also keeps the first study's card.

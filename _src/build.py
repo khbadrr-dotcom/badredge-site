@@ -177,6 +177,7 @@ def og_cards():
         "/research/backtested/": ("Strategy", "Lab.", "Exploratory · in forward testing", edu),
         "/research/under-observation/": ("Noise-area momentum", "on MNQ", "In forward testing", edu),
         "/research/profitable-backtests/": ("Do profitable", "backtests survive?", "Working paper · 325 variants", "RESEARCH · NOT ADVICE"),
+        "/research/wider-search/": ("What survives", "a wider search?", "Working paper · 48M settings", "RESEARCH · NOT ADVICE"),
         "/pine/": ("Invite-only", "Pine Scripts", "Access on request", "TRADINGVIEW"),
         "/desk/": ("Free", "5-day pass", "Every invite-only tool", "TRADINGVIEW"),
         "/about/": ("Who is behind", "Badr Edge", "The desk behind the tools", free),
@@ -290,6 +291,7 @@ def footer():
         <li><a href="/research/">Research</a></li>
         <li><a href="/research/method/">Method</a></li>
         <li><a href="/research/profitable-backtests/">Study: 325 variants</a></li>
+        <li><a href="/research/wider-search/">Study: 48M settings</a></li>
       </ul></details>
       <details class="ft-col" open><summary><a href="/tools/">Prop tools</a></summary><ul>
         <li><a href="/tools/pass/">Prop Pass Simulator</a></li>

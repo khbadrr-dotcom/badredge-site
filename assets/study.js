@@ -84,7 +84,7 @@
   });
 
   /* ---------- data ---------- */
-  fetch(root.dataset.src).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  if (root.dataset.src) fetch(root.dataset.src).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
     const V = d.r.map(r => Object.fromEntries(d.c.map((c, i) => [c, r[i]])));
     V.forEach(v => { v.id = v.variant_id; v.q = (v.id + ' ' + v.id.replace('-', '') + ' ' + v.strategy + ' ' + v.market + ' ' + v.family).toLowerCase(); });
     const by = Object.fromEntries(V.map(v => [v.id, v]));
