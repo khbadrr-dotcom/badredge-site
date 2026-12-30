@@ -287,6 +287,11 @@ def feature_first():
     return feature(STUDIES[0][0], "First study")
 
 
+def feature_pair():
+    """Both studies as two cards: side by side on desktop, one under the other on phones."""
+    return f'<div class="st-pair">{feature()}{feature_first()}</div>'
+
+
 def build_all(page):
     return [study_page(page, s, f) for s, f in STUDIES] + [wider_page(page)]
 
