@@ -162,3 +162,10 @@
 .hw dl { grid-column: 3; grid-row: 1 / 3; margin: 0; display: grid; gap: 8px; align-content: start; } .hw dl div { display: grid; grid-template-columns: 60px 1fr; gap: 10px; font-size: 15px; } .hw dt { color: var(--muted); } .hw dd { margin: 0; }
 @media (max-width: 720px) { .hw li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; } .hw dl { grid-column: 2; grid-row: auto; margin-top: 10px; } .hw li::before { grid-row: 1 / 4; } }
 .st-tw:has(.sg-t) { max-width: 760px; } .st-t.sg-t th { white-space: normal; } .sg-t .sg-h th { background: var(--pn); font-weight: 600; } .sg-n { margin-bottom: 28px; }
+/* Study 2 (/research/wider-search/): split bar of the 512 combinations, candidate table marks, limits list */
+.ws-sp { --c2: #bf8a2a; --c3: #86bcae; --c4: color-mix(in srgb, var(--text) 26%, transparent); --c5: #b2452f; --c6: #5d7690; max-width: 980px; margin: 0 0 44px; }
+.ws-bar { display: flex; gap: 2px; height: 22px; } .ws-bar i { display: block; border-radius: 3px; min-width: 3px; }
+.ws-lg { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 28px; } .ws-lg li { color: var(--text-2); font-size: 15px; } .ws-lg b { font-size: 22px; letter-spacing: -.03em; margin-right: 8px; color: var(--text); } .ws-lg li:last-child b { color: var(--accent-2); }
+.st-t td.ws-neg { color: var(--down); } .st-t td.ws-gold { color: var(--accent-2); font-weight: 600; }
+.ws-li { margin: 0; padding-left: 20px; max-width: 80ch; } .ws-li li { color: var(--text-2); line-height: 1.6; margin: 0 0 10px; }
+@media (max-width: 640px) { .ws-lg { grid-template-columns: 1fr; } }

@@ -6,6 +6,7 @@ Guide: _src/STUDIES.md. Styles: assets/study.css. Behaviour: assets/study.js.
 import html, json, os
 import seo
 import study_backtests
+import study_wider
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SITE = "https://badredge.com"
@@ -50,6 +51,26 @@ def register():
              "license": url + "#terms", "temporalCoverage": "2021-10-22/2026-12-23", "isPartOf": {"@id": url + "#paper"},
              "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f + s["files"]["csv"]},
                               {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": f + s["files"]["xlsx"]}]}]
+
+
+def register_wider():
+    s = study_wider.STUDY; url = SITE + s["path"]
+    author = {"@type": "Person", "name": "Khaled Badr", "url": SITE + "/about/", "sameAs": [TV, YT], "affiliation": seo.ORG}
+    seo.EXTRA[s["path"]] = [{"@type": "ScholarlyArticle", "@id": url + "#paper", "headline": s["title"], "alternativeHeadline": s["subtitle"], "abstract": s["abstract"], "keywords": ", ".join(s["keywords"]),
+        "url": url, "mainEntityOfPage": url, "creativeWorkStatus": "Working paper, not peer reviewed", "image": f"{SITE}/assets/og/{s['path'].strip('/').replace('/', '-')}.jpg",
+        "encoding": {"@type": "MediaObject", "contentUrl": url + "files/" + s["paper"], "encodingFormat": "application/pdf"},
+        "author": author, "publisher": seo.ORG, "datePublished": s["date"], "dateModified": s["date"], "version": s["version"], "inLanguage": "en", "isAccessibleForFree": True}]
+
+
+def wider_page(page):
+    s = study_wider.STUDY; url = SITE + s["path"]
+    m = [("citation_title", f"{s['title']} {s['subtitle']}"), ("citation_author", "Badr, Khaled"), ("citation_publication_date", "2026/12"),
+         ("citation_technical_report_institution", "Badr Edge"), ("citation_pdf_url", f"{url}files/{s['paper']}"), ("citation_abstract_html_url", url), ("citation_language", "en")]
+    m += [("citation_keywords", k) for k in s["keywords"]]
+    head = "".join(f'<meta name="{a}" content="{e(b)}">\n' for a, b in m) + f'<link rel="alternate" type="application/pdf" href="{s["path"]}files/{s["paper"]}">\n<link rel="stylesheet" href="/assets/study.css">\n<script src="/assets/study.js" defer></script>\n'
+    b = os.path.getsize(os.path.join(ROOT, s["path"].strip("/"), "files", s["paper"]))
+    body = study_wider.page_body(s, sec, steps, f"{b / 1048576:.1f} MB", study_wider.cite(s, SITE, ct_html), TV, YT)
+    return page(s["path"], s["seo_title"], s["desc"], "/research/", body, head)
 
 
 def meta(s):
@@ -192,6 +213,10 @@ def cite(s):
          ("Chicago", f"Badr, Khaled. {y}. “{full}.” Working paper, Badr Edge, December 25. {url}."),
          ("BibTeX", f"@techreport{{badr{y}backtests,\n  author      = {{Badr, Khaled}},\n  title       = {{{full}}},\n  institution = {{Badr Edge}},\n  type        = {{Working paper}},\n  year        = {{{y}}},\n  month       = dec,\n  url         = {{{url}}}\n}}"),
          ("Dataset", f"Badr, K. ({y}). Dataset of 325 futures strategy variants [Data set]. Badr Edge. {url}")]
+    return ct_html(C)
+
+
+def ct_html(C):
     return '<div class="ct">' + "".join(f'<div class="ct-i"><div><h4>{t}</h4><button type="button" class="cp" data-copy="ct-{i}" data-kind="{t}">Copy</button></div><pre id="ct-{i}">{e(x)}</pre></div>' for i, (t, x) in enumerate(C)) + "</div>"
 
 
@@ -249,14 +274,22 @@ def study_page(page, s, folder):
     return page(P_, s["seo_title"], s["desc"], "/research/", body, meta(s))
 
 
-def feature(s=None):
-    """Card that links to the newest study, used on the home page and the research index."""
-    s = s or STUDIES[0][0]
-    return f"""<a class="st-feat reveal" href="{s['path']}"><span class="st-fi"><img src="{s['path']}paper-preview.webp" width="1105" height="1430" alt="" loading="lazy" decoding="async"></span><span class="st-ft"><span class="eyebrow">New study</span><strong>{e(s['title'])}</strong><span class="st-fd">325 day trading strategy variants, 10 futures markets, full costs. 73.5% of the profitable backtests lost money on the three years before, and 23 variants qualify for a test on new data. The paper and all results are free.</span><span class="go">Read the study</span></span></a>"""
+FEAT_1 = "325 day trading strategy variants, 10 futures markets, full costs. 73.5% of the profitable backtests lost money on the three years before, and 23 variants qualify for a test on new data. The paper and all results are free."
+
+
+def feature(s=None, tag="New study"):
+    """Card that links to a study. With no argument: the newest study, used on the home page and the research index."""
+    s = s or study_wider.STUDY
+    return f"""<a class="st-feat reveal" href="{s['path']}"><span class="st-fi"><img src="{s['path']}paper-preview.webp" width="1105" height="1430" alt="" loading="lazy" decoding="async"></span><span class="st-ft"><span class="eyebrow">{tag}</span><strong>{e(s['title'])}</strong><span class="st-fd">{s.get('feat', FEAT_1)}</span><span class="go">Read the study</span></span></a>"""
+
+
+def feature_first():
+    return feature(STUDIES[0][0], "First study")
 
 
 def build_all(page):
-    return [study_page(page, s, f) for s, f in STUDIES]
+    return [study_page(page, s, f) for s, f in STUDIES] + [wider_page(page)]
 
 
 register()
+register_wider()

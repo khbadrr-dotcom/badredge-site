@@ -920,6 +920,7 @@ def research_index(page):
 
 <section style="padding-top:12px"><div class="wrap">
   {studies.feature()}
+  {studies.feature_first()}
   <div class="stats reveal">
     <div><b>1</b><span>contract per backtest, after fees and slippage</span></div>
     <div><b>{len(FAMILIES)}</b><span>strategy families written up here</span></div>
