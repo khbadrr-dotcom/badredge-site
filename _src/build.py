@@ -1382,7 +1382,7 @@ def pine():
   <h2 class="inv-steps-h">How access <span class="gold">works.</span></h2>
   <ol class="inv-steps">
     <li><b>1</b><span>Ask for the free pass with your TradingView username.</span></li>
-    <li><b>2</b><span>Access is added to that username within 12 hours.</span></li>
+    <li><b>2</b><span>Access is added to that username within 2 trading days.</span></li>
     <li><b>3</b><span>Open TradingView, Indicators, Invite-only scripts. Nothing to install.</span></li>
   </ol>
   <ul class="pine-points inv-points">
@@ -1517,14 +1517,14 @@ def desk():
     {form}
     <a class="hero-link" href="{TV_PROFILE}" target="_blank" rel="noopener">See them on TradingView <i>&rarr;</i></a>
   </div>
-  <p class="note">Opens a short form: your TradingView username, an email and two optional questions. Access is added within 12 hours.</p>
+  <p class="note">Opens a short form: your TradingView username, an email and two optional questions. Access is added within 2 trading days.</p>
 </div></section>
 {invite_band(head=False)}
 <section><div class="wrap">
   <h2 class="inv-steps-h">How the pass <span class="gold">works.</span></h2>
   <ol class="inv-steps">
     <li><b>1</b><span>Send the form with your TradingView username.</span></li>
-    <li><b>2</b><span>Access is added to that username within 12 hours.</span></li>
+    <li><b>2</b><span>Access is added to that username within 2 trading days.</span></li>
     <li><b>3</b><span>Open TradingView, Indicators, Invite-only scripts. Nothing to install.</span></li>
   </ol>
   <ul class="pine-points inv-points">
