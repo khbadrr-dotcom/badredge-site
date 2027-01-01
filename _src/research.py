@@ -97,10 +97,10 @@ PICKS_TOTAL = _stats(_record(tracker.STRATS)) + PICKS_TOTAL[5:]
 LAST_YEAR = tracker.IN_WIN.replace(" – ", " to ")
 RECORD = tracker.ALL_WIN.replace(" – ", " to ")
 def _in_share(strats):
-    """Share of the record's net result earned on in-sample days (before the freeze, or before a later strategy's own date)."""
+    """Share of the record's net result earned in the in-sample year (days before the freeze)."""
     tot = ins = 0.0
+    fz = tracker.DATA["freeze"]
     for st in strats:
-        fz = st.get("fz", tracker.DATA["freeze"])
         for d in st["days"]:
             tot += d[1]
             if d[0] < fz:
