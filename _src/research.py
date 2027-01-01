@@ -667,6 +667,7 @@ FAMILIES = [
         lesson="Many small losers add up to one large loser. Diversification reduces noise; it cannot turn a zero edge into a positive one.",
     ),
 ]
+_FAM_STATUS = {f["slug"]: f["status"] for f in FAMILIES}
 
 ALSO_TESTED = [
     "Round numbers, Donchian channels, floor-pivot crosses and prior-day value area",
@@ -749,7 +750,7 @@ def family_card():
                 f'<div class="fm-x"><dt>Profit factor</dt><dd>{r["pf"]:.2f}</dd></div></dl>')
 
     body = "".join(f'''<div class="fm-row fm-card" role="button" tabindex="0" aria-pressed="false" data-fam="{r["sl"]}" data-label="{r["lab"]}" data-name="{r["lab"]}" data-net="{r["net"]}" data-dd="{r["dd"]}" data-ratio="{r["ratio"]}" data-w="{r["w"]}" data-pf="{r["pf"]}" data-t="{r["t"]}">
-  <div class="fm-nm"><b>{r["lab"]}</b><small class="fm-mk">{" ".join(f"<i>{m}</i>" for m in r["mk"].split(" &middot; "))}</small></div>
+  <div class="fm-nm"><b>{r["lab"]}</b><small class="fm-vd">{STATUS[_FAM_STATUS.get(r["sl"], "exploratory")][0]}</small><small class="fm-mk">{" ".join(f"<i>{m}</i>" for m in r["mk"].split(" &middot; "))}</small></div>
   <div class="fm-hl"><small>Net after costs</small><b>{_usd(r["net"])}</b></div>
   <span class="fm-cv" data-s="{r["sl"]}"><svg aria-hidden="true"></svg></span>
   {mets(r)}
@@ -884,12 +885,13 @@ def family_page(page, f, prev_f, next_f):
 def result_page(page, f):
     """Backtested side: results, charts and tracker only. Explanations link back to Research."""
     results, _, _ = family_view(f)
-    trk = tracker.card(f["slug"])
+    trk = tracker.card(f["slug"], STATUS[f["status"]][0])
     body = f"""
 <header class="article-head"><div class="wrap">
   <a class="eyebrow" href="/research/backtested/" style="text-decoration:none">&larr; Backtests</a>
   <h1>{f['name']}</h1>
   <p class="meta">Markets: {f['markets']} · <a href="{family_url(f['slug'])}">How it works</a></p>
+  <p>{badge(f['status'])}</p>
   {PAPER_NOTE if f.get('paper') else ""}
 </div></header>
 <article class="prose rs">
