@@ -111,6 +111,33 @@ PASS_PAGE = "/desk/"
 PASS_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeKvIOY52AdeuRUXvV_wt8RQVK79MORlWU1RiV3yigKQxIoKg/viewform"
 PASS_BTN = f'<a class="btn primary" href="{PASS_PAGE}">Get the free 5-day pass</a>'
 PASS_SMALL = "<small>Five trading days of every invite-only tool. No card.</small>"
+# Paid plans (prices: Khaled's card 26 Dec 2026, $29 a month or $249 for 12 months, no founding offer).
+# The checkout links come from Whop once Khaled has signed up; while they are empty the plans section is not shown.
+CHECKOUT_MONTHLY = ""
+CHECKOUT_YEARLY = ""
+
+
+def desk_plans():
+    if not (CHECKOUT_MONTHLY and CHECKOUT_YEARLY):
+        return ""
+    def plan(name, price, per, text, url, ev):
+        return (f'<li><b>{name}</b><span><strong class="gold">{price}</strong> {per}. {text}</span>'
+                f'<a class="btn primary" href="{url}" target="_blank" rel="noopener" data-ev="{ev}">Choose {name.lower()}</a></li>')
+    return f"""
+<section id="plans"><div class="wrap">
+  <h2 class="inv-steps-h">Keep the tools after <span class="gold">the pass.</span></h2>
+  <ol class="inv-steps">
+    {plan("Monthly", "$29", "a month", "Every invite-only tool on your TradingView username. Stop any time; access ends with the paid month.", CHECKOUT_MONTHLY, "checkout_monthly")}
+    {plan("12 months", "$249", "for 12 months", "The same tools for a full year, paid once.", CHECKOUT_YEARLY, "checkout_yearly")}
+  </ol>
+  <ul class="pine-points inv-points">
+    <li class="reveal"><b>After you pay</b><span>Checkout asks for your TradingView username. Access is added to it within 2 trading days. Open TradingView, Indicators, Invite-only scripts.</span></li>
+    <li class="reveal"><b>Refunds</b><span>Full refund within 7 days of the first payment. Ask from your order page at checkout; access is removed on refund.</span></li>
+    <li class="reveal"><b>What you get</b><span>Measurement tools for your chart. No trade calls, no signals, no promised results. Not financial advice.</span></li>
+  </ul>
+  <div class="inv-close"><small>Payments are handled by Whop. We never see your card details. See <a href="/legal/privacy/">Privacy</a>.</small></div>
+</div></section>
+"""
 
 # Gallery filter: family name -> indicator slugs, in display order.
 IND_FAMILIES = [
@@ -1534,7 +1561,7 @@ def desk():
   </ul>
   <div class="inv-close">{form}<small>Your username and email are used only to add access and to reply to you. See <a href="/legal/privacy/">Privacy</a>.</small></div>
 </div></section>
-"""
+{desk_plans()}"""
     return page("/desk/", "Free 5-day pass to the invite-only tools", f"A free 5-day pass to the {n} invite-only Badr Edge tools on TradingView. Give your TradingView username; no card and no account.", "/pine/", body)
 
 
